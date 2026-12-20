@@ -1,0 +1,4 @@
+interface:
+  display_name: "Word 報告設計與圖解"
+  short_description: "整合 MECE 結構審查、圖示設計、逐頁重排與 Word、PDF 前後對照驗收"
+  default_prompt: "請用 $word-report 整理這份報告，依讀者任務重構內容、設計圖表、比對前後稿並逐頁驗收，交付 Word 與 PDF。逐一對標舊圖與內含圖示，未達標必須重畫，盤點缺圖並保留對照紀錄。製圖前先打開三張標竿和反例，完成後並排目視驗收，未達標就重畫。"
