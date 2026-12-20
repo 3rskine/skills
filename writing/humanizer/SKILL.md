@@ -32,12 +32,25 @@ Write the condition and the consequence as a complete sentence (…了，就會�
 - Hedge claims that are not always true: 「也可能放不下」, not 「放不下」.
 - Do not overstate to sound punchy.
 
-## 5. Checklist before delivering
+## 5. Explain with the gap → causes → total pattern
+
+Do not copy example sentences. Rebuild every explanation from this structure:
+
+1. **Gap first**: state what it looks like versus what actually happens (雖然…，實際／卻…).
+2. **Each cause as a unit**: what it is, why it is needed or who imposes it, and what it costs (a number when one exists). Explain a term by its function in the sentence instead of defining it in brackets.
+3. **Judge the cost**: say whether that part is useful, wasted or risky.
+4. **Close the loop**: add the causes back up so the numbers reconcile with the gap (因而總共…). The reader never has to infer.
+5. **Evidence last**: after the explanation, say what will be run or measured. Program output follows the same order: result line, then a 量法 line saying how it was measured.
+
+Applies to paragraphs, program output and figure text alike.
+
+Self-test: could someone who never saw the work repeat the reason in their own words after one read?
+
+## 6. Checklist before delivering
 
 1. Who reads this? Remove anything meant for the presenter or operator.
 2. Any "你", chatty verbs, or "我們" where a neutral phrasing works?
 3. Any clipped fragment that should be a full condition → consequence sentence?
 4. Is every claim at its true strength (contrast, 即使, 可能)?
-5. Typos and homophones (放部下 → 放不下, 名面上 → 名義上).
-E
-ls ~/.claude/skills/humanizer
+5. Can someone who did not take part understand the point without inferring it? Conclusion and cause before evidence?
+6. Typos and homophones (放部下 → 放不下, 名面上 → 名義上).
