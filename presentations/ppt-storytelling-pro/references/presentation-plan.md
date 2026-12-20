@@ -1,5 +1,7 @@
 # Presentation Plan v5 — the single source of truth
 
+For a short, one-route briefing with one state and one evidence scope per page, [Briefing](../scripts/briefing.py) builds this same v5 structure directly. See [three authored entries](../examples/seats/author.py). Each entry needs a literal evidence token outside the headline, a named object in the actual PPTX, a source, limit, script and retest. An illustrative example requires an on-slide label. Leave dependencies empty unless supported. Use the full plan for more complex work. This helper creates no alternative plan format.
+
 Use `templates/presentation-plan.json` as a valid starter (a small linear lesson), `examples/lesson/plan.json` for instruction, and `examples/product-proposal/plan.json` for multi-depth decisions. Replace all illustrative content, IDs and timings with project-specific data. A plan is a design specification, not evidence of successful delivery. The validators use Python 3.10+ standard library.
 
 | Field | Meaning |

@@ -1,0 +1,16 @@
+{
+  "title": "斷線時，觀測值先留在站端",
+  "description": "連線時直接上傳。離線時寫入本機佇列，復線後依序補傳。接收服務用站號與序號排除重送，保留原採樣時間。",
+  "heading": "FIELD NOTES    /    01",
+  "columns": [
+    [["station","antenna","潮位站","每筆附站號與序號"]],
+    [["live","cloud-upload","直接上傳","傳送當筆讀值"],["cache","archive","本機佇列","保留原採樣時間"]],
+    [["receive","server","接收服務","依站號與序號去重"]],
+    [["store","database","觀測資料庫","記錄首次收件時間"]]
+  ],
+  "edges": [["station","live"],["station","cache"],["live","receive"],["cache","receive"],["receive","store"]],
+  "labels": ["連線","離線","即時送出","復線補傳","寫入"],
+  "note": "示意流程   /   連線狀態決定傳送路徑。準時與否取決於採樣到首次收件的時間差。",
+  "accent": ["cache"],
+  "profile": "trace"
+}

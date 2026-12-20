@@ -1,0 +1,17 @@
+{
+  "title": "同一批讀值，要算兩個比率",
+  "description": "將應收清單與首收紀錄按站號、序號對齊。以同一批 360 筆為分母，120 秒內收到 300 筆，結算前收到全部 360 筆。",
+  "heading": "FIELD NOTES    /    02",
+  "columns": [
+    [["expected","clipboard-check","應收清單","三站各 120 筆"],["seen","database","首收紀錄","每個序號只算一次"]],
+    [["join","stack","逐筆對齊","站號與序號"]],
+    [["limit","bolt","準時送達","120 秒內收到"],["end","archive","結算前送達","含逾時補傳"]],
+    [["rate","83.3%","準時率","300 / 360"],["all","100%","收齊率","360 / 360"]]
+  ],
+  "edges": [["expected","join"],["seen","join"],["join","limit"],["join","end"],["limit","rate"],["end","all"]],
+  "labels": ["","","","","",""],
+  "note": "模擬案例   /   逾時的 60 筆計入收齊率，但不計入準時率的分子。",
+  "accent": ["limit","rate"],
+  "values": ["rate","all"],
+  "profile": "trace"
+}

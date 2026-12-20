@@ -1,0 +1,18 @@
+{
+  "profile":"trace",
+  "theme":"night",
+  "heading":"RETRIEVAL    /    QUERY PATH",
+  "title":"檢索分兩路，引用來自同一份候選清單",
+  "description":"查詢同時送到詞彙及向量索引。依名次合併去重後，回答附文件段落。獨立校核若找不到引文，須回到候選清單重選，禁止直接發布未經核對的答案。",
+  "columns":[
+    [["question","message","使用者提問","同一個查詢"]],
+    [["term","search","詞彙索引","依字詞比對"],["vector","brain","向量索引","依語意距離排序"]],
+    [["merge","layers-linked","合併候選","按文件與段落去重"]],
+    [["answer","file-text","產生草稿","保留段落定位"]],
+    [["check","clipboard-check","校核引文","通過後才發布"]]
+  ],
+  "edges":[["question","term"],["question","vector"],["term","merge"],["vector","merge"],["merge","answer"],["answer","check"]],
+  "labels":["關鍵詞","查詢向量","名次","名次","候選段落","逐句核對"],
+  "feedback":["check","merge","無法支持主張，退回重選"],
+  "note":"示意流程   /   並行檢索共用同一個查詢。若候選資料不足，應保留未答項目。"
+}

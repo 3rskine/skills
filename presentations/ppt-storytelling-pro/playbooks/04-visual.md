@@ -2,6 +2,14 @@
 
 **Output:** shared `visual_vocabulary`, actual object instances, frame specifications and representative rendered comparisons. The visual system must carry the reasoning, not decorate it. Read `references/visual-recipes.md` for precise practices and `references/reconstruction.md` for the iterative loop.
 
+## The first proof
+
+Choose the page most likely to be misunderstood and open a rendered reference first. For evidence, inspect [two alternate openings](../examples/coast/revision.png). Write the lookup question in the audience’s language. Make one part of the answer obvious before explanation. Compare actual pixels at presentation size, then zoom to check the evidence. If alternatives compete, render another composition with the same facts. Pick the layout that answers the question without losing context. An old slide needs the same test.
+
+- Verify visual arithmetic. Count the data marks, compare bar lengths to their values, and check elapsed-time spacing. Put the relevant denominator, cutoff and boundary near the value. Test a zero and a value exactly at the limit. A change in unit, time period or population needs a visible signal.
+- For architecture, identify entities by silhouette. Use authorized assets. For missing icons check a professional library such as [Tabler](https://tabler.io/icons) and record the license. If unavailable, use an image generator for a consistent isolated illustration. Keep text and edges editable. Do not hand-assemble substitute icons with code. For data, native marks encode quantity. Consult icon-flowchart when installed for complex routing. This skill also works independently.
+- Preserve names for objects that persist. Hide color and trace both outcomes. In a redesign, match the baseline by meaning, even if frame numbers changed. Compare each final frame with the selected reference or its original at equal size, then view all final frames in route order. Repair issues and repeat. In a projection, small print cannot carry the critical qualifier. Record any viewing or playback limit.
+
 ## Whole deck, sequence, frame
 
 First establish the deck-wide visual dictionary: semantic ID → real concept/role → recognizable visual form → first definition → later use → permitted changes. Examples: one robot for a model, waveform for data, vector strip for output, neutral symbol for an unknown sample. Do not reuse the model icon for its output or color an unknown identity as the answer. Reuse user-supplied authorized imagery, original figures and logos when they clarify, not for ornament; crop or annotate original evidence instead of redrawing it inaccurately. Identify source and rights. If a precise illustration is unavailable, label the schematic and distinguish it from data. Choose theme and typography roles appropriate to audience and setting, not mandatory fixed colors or point sizes.

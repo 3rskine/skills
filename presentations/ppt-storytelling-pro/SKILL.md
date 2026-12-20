@@ -2,12 +2,18 @@
 name: ppt-storytelling-pro
 description: Design, audit, revise, reconstruct and deliver understanding-first presentations, editable PPTX decks, storylines and speaker notes. Use for proposals, research, competition reports, technical explanations, teaching, visual storytelling, and interactive PowerPoint. Build evidence-backed MECE arguments, audience understanding states, visual vocabulary, and complete playback routes at appropriate depths; verify the actual deliverable.
 metadata:
-  version: '1.0.0'
+  version: '1.1.0'
   methodology: Logic-First Presentation (LFP)
 ---
 # PPT Storytelling Pro
 
-**Don't just generate slides. Engineer understanding.**
+**For an actual deck, save one v5 plan before building.** For a simple linear talk, open [a one-minute revision](examples/seats/revision.png), adapt [the short Python authoring example](examples/seats/author.py) and use [Briefing](scripts/briefing.py) to emit that same plan. Copy the reasoning structure, never the data. For complex decks use the full contract below. Keep the editable presentation, plan, notes and real exported proof together in the working directory. Name a real evidence object or group on every applicable slide. Never bind a title to stand in for its proof. If a check fails, repair the actual visual or text and keep the intended claim. Do not relax a check to match a deficient render. Run the exported-file checks below before reporting completion. Deliver only what was requested.
+
+Start with the audience's next decision. Before building or redrawing visuals, open one relevant **rendered** example with an image viewer. For a short evidence briefing start with [four frames](examples/coast/preview.png) and [two alternative openings](examples/coast/revision.png). For navigation use [the multi-depth proposal](examples/product-proposal/Preview.png). For teaching use [the lesson](examples/lesson/lesson.jpg). Adapt the relationship between message and evidence. Leave example facts, page counts, icons and palette behind.
+
+For system and process slides, follow [the visual playbook](playbooks/04-visual.md) and use icon-flowchart when installed. Trace one normal case, one exception and any return. Use licensed library icons first, generated illustrations only for gaps. Do not assemble pictograms with code. A native chart mark, connector or data label is a different kind of object.
+
+Make a first proof of the hardest slide, compare it against the example at matching size, then check it with its neighbors. For existing decks test original frames too. If the old visual hides a denominator, exception or mechanism, rebuild the actual visual before polishing. Preserve protected originals and real observations. Keep a brief observable record of the reading problem, the change, evidence preserved, retest and remaining limit. See [the worked revision](examples/coast/README.md).
 
 Easy for the audience to absorb, easy for the speaker to explain, worth remembering. A presentation is a sequence of audience judgments, not a collection of pictures. Design the minimum complete communication first; deepen it only to answer consequential questions. A five-minute talk is not necessarily five slides. Native interactions are tools, not objectives.
 
@@ -42,18 +48,20 @@ P0 truth, rights, scope and explicit requirements > P1 mechanism, evidence and u
 
 ## Execution and gates
 
-For a complete deck, use one plan with explicit state and visit IDs. Run:
+For a complete deck, use one plan with explicit state and visit IDs. Run the first two commands for the plan and PPTX. With a static PDF export, use the third command to check the same plan, create a cue sheet and get real frames. Open all generated frame sheets. Run the package test suite when changing this skill.
 
 ```sh
 python3 scripts/validate_plan.py PATH/plan.json
 python3 scripts/audit_pptx.py PATH/deck.pptx --plan PATH/plan.json
-python3 tests/run_all.py
+python3 scripts/proof_deck.py PATH/plan.json PATH/deck.pptx PATH/deck.pdf NEW_PROOF_DIR
 ```
 
 See [checks and boundaries](references/checks.md). The plan validator checks declared structure; the artifact scanner checks actual OOXML, literal anchors, links and Zoom destinations, not what a human sees or real runtime behavior. Review each actual frame, spoken cue and route independently. For public distribution also use `python3 scripts/audit_public_assets.py` and the [publication checklist](docs/publication.md). Never infer rights from hashes. No invented human reviewer, real playback or timed rehearsal. Any required failure/blocker precludes a full-pass claim. Deliver usable files and distinguish pass, fail, blocked and irrelevant.
 
-## Reference material, not fixed templates
+## More worked examples
 
+- [One-minute field test](examples/seats/README.md) · [three native slides](examples/seats/seats.pptx). Separate estimates from attendance and protect the denominator.
+- [Short decision briefing](examples/coast/README.md) · [editable PPTX](examples/coast/coast.pptx) · [v5 plan](examples/coast/plan.json) · [speaker cues](examples/coast/speaker-notes.md). Test a cutoff, denominator, priority and next action.
 - [Multi-depth proposal](examples/product-proposal/README.md): one decision, 30 s / 2 min / 5 min, shared entry pages and real native Zoom objects. Learn the pattern, not the numbers or mandatory dual hubs.
 - [Linear lesson](examples/lesson/lesson.jpg): prediction, evidence, changed judgment and transfer; a separate teaching application of the same plan.
 - [Mechanism example](examples/mechanism/README.md), [visual workshop](examples/visual/README.md), [transfer examples](examples/transfer.md): semantic continuity, original visual design and cross-domain use.

@@ -1,5 +1,13 @@
 # 並排目視驗收
 
+1. **先看再畫。** 每次製圖任務開工前用看圖工具實際開啟以下三張原圖及反例，讓圖像進入當前製圖者的視覺上下文。不可用讀檔名、雜湊、OCR 或上次印象代替。若分派製圖，每位製圖者都須自行看圖。
+   - [01 多角色、工具與回路](../assets/visual-references/01-agents.png)
+   - [02 多路模型與分數融合](../assets/visual-references/02-fusion.png)
+   - [03 雙輸入、分流與數值輸出](../assets/visual-references/03-metrics.png)
+   - [反例｜不同實體共用三點方框](../assets/anti-examples/ambiguous.png)
+2. 每張圖先記「圖號、讀者問題、主標竿、採用的兩個具體視覺特徵、不沿用的情境細節、必要節點與連線」。依題材選擇，不能把範例數字、品牌或流程當作本次事實。標竿只供內部設計對照。
+3. 依[製圖細則](page-and-figures.md)取得圖示並製圖。完稿必須用 scripts/compare_visual.py 或等效工具產生標竿與成圖並排畫面，實際開圖逐項驗收。Word 另查最終 PDF 內的圖。任一項未達標就重畫、重新嵌入並再次並排檢查。無法看圖或未達標只能標示未驗收與具體原因，不可宣稱完成。
+
 在技能目錄執行下列命令。需 Python 和 PyMuPDF。輸入原尺寸成圖 PNG 或 JPG，輸出到工作區新檔。左側標竿，右側成圖。比較檔只用於工作紀錄。
 
     python scripts/compare_visual.py 03 "D:/work/figure.png" "D:/work/check-v1.png"
@@ -39,6 +47,12 @@
 製圖前先從原稿列出所有圖號與頁碼，含未變動圖。完稿後獨立從最終 PDF 重新清點，新增、刪除、合拆逐一交代。每次用下列工具對標，單圖委託亦同。已完全相同的原圖和成圖可共用對照檔，但兩份清單均應列出。
 
     python scripts/audit_figures.py figures.csv evidence
-    python scripts/audit_figures.py figures.csv evidence --check
+    python scripts/audit_figures.py figures.csv evidence --check --expected-before 3 --expected-after 4
 
 UTF-8 CSV 表頭為 phase,page,id,ref,image,review，每列代表一張圖。phase 填 before 或 after，ref 填 01 至 07，image 為相對 CSV 的單圖 PNG 或 JPG，review 初留空。可先加入 before 再追加 after。逐一用看圖工具開啟 evidence 下的並排圖，才填 review，寫兩項可見判據及實際查找答案。失敗就改圖重跑並重新檢視。交付前執行 --check，核對 index.csv 兩組數量與獨立清點一致，提供清單與對照資料夾路徑。檔案核驗不能證明目視或自動判斷美感。缺工具時手動製作等效清單與每一張對照，不得省略。
+
+上例 3 和 4 換成獨立清點的張數。新寫文件沒有原始圖可填 0。只有文字的文件保留逐頁盤點，不捏造空圖。圖解、圖中的重要實體及數據圖逐項看，禁止把一張混排頁當成所有圖的驗收。
+
+- 產圖時程式在工作夾留下成對圖與 index.csv。用看圖工具打開實圖，填寫**輸入的 figures.csv** 的 review。必須包含兩項可見依據與一次查找結果。不可只填「通過」。
+- 最後的 --check 只核對檔案，不改輸入 CSV 和索引。一起保留兩者及並排圖。原圖、成圖或標竿變更時清空對應評語，重產並重看。刪除、重新編號或對照圖遭替換時，保留舊紀錄，改用新資料夾重做。遇到上版無 pair_sha256 的索引也用新資料夾。
+- 核對圖表前後對應以來源、章題與圖號為準。相同輸出可共用對照檔，每次出現仍獨立登記。不要依賴自動影像計數，因為同一張列表可能由數十個原生物件形成。

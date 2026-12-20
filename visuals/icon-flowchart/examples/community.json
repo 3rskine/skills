@@ -1,0 +1,84 @@
+{
+  "profile": "trace",
+  "heading": "社區維修平台",
+  "title": "照片與地址並行核對，收齊結果後建立工單",
+  "description": "居民上傳照片後，系統同時進行影像分類與地址核對。派工中心收齊分類與核對結果後建立工單並交給派工員。派工員發現資料矛盾時，將工單退回派工中心重查。",
+  "columns": [
+    [
+      [
+        "resident",
+        "user",
+        "居民",
+        "上傳照片"
+      ]
+    ],
+    [
+      [
+        "classify",
+        "photo",
+        "影像分類",
+        "辨識照片內容"
+      ],
+      [
+        "address",
+        "building",
+        "地址核對",
+        "核對通報地址"
+      ]
+    ],
+    [
+      [
+        "center",
+        "server",
+        "派工中心",
+        "收齊結果後建單"
+      ]
+    ],
+    [
+      [
+        "staff",
+        "headset",
+        "派工員",
+        "檢查工單資料"
+      ]
+    ]
+  ],
+  "edges": [
+    [
+      "resident",
+      "classify"
+    ],
+    [
+      "resident",
+      "address"
+    ],
+    [
+      "classify",
+      "center"
+    ],
+    [
+      "address",
+      "center"
+    ],
+    [
+      "center",
+      "staff"
+    ]
+  ],
+  "labels": [
+    "照片",
+    "啟動核對",
+    "分類結果",
+    "核對結果",
+    "工單"
+  ],
+  "feedback": [
+    "staff",
+    "center",
+    "資料矛盾時退回工單重查"
+  ],
+  "accent": [
+    "staff"
+  ],
+  "note": "並行處理  /  兩項結果皆到齊才建立工單。派工員發現矛盾時，退回派工中心重查。"
+}

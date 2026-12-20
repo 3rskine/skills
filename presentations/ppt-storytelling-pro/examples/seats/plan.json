@@ -1,0 +1,399 @@
+{
+  "version": 5,
+  "brief": {
+    "audience": "系辦活動承辦人",
+    "intent": "下場活動是否加席？",
+    "scope": "單場虛構活動",
+    "takeaway": "先維持 120 席，同時查候補意願與實際出席。",
+    "strategy": "分清場地、名單和未滿足的需求。",
+    "acceptance": "能解釋為何 30 人候補與 18 席空位可同時發生。"
+  },
+  "concepts": [],
+  "known_concepts": [],
+  "contract": {
+    "required_claims": [
+      "empty",
+      "list",
+      "next"
+    ],
+    "required_evidence": [
+      "E-empty",
+      "E-list",
+      "E-next"
+    ],
+    "opening_claims": [
+      "empty"
+    ],
+    "closing_claims": [
+      "next"
+    ]
+  },
+  "claims": [
+    {
+      "id": "empty",
+      "statement": "150 人報名，當天仍有 18 席空位",
+      "boundary": "單場結果無法預測下一場的需求。",
+      "evidence": [
+        "E-empty"
+      ],
+      "parent": null
+    },
+    {
+      "id": "list",
+      "statement": "名單推算有 117 人，實到 102 人",
+      "boundary": "差額無法證明是哪些人缺席或為何未到。",
+      "evidence": [
+        "E-list"
+      ],
+      "parent": null
+    },
+    {
+      "id": "next",
+      "statement": "下一場先維持 120 席，試辦出席確認",
+      "boundary": "這是待測提案，沒有成效數據。",
+      "evidence": [
+        "E-next"
+      ],
+      "parent": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E-empty",
+      "source": "題設有 150 人報名，120 人取得名額，30 人候補。當天 102 人出席，場地 120 席。",
+      "kind": "illustration",
+      "boundary": "單場結果無法預測下一場的需求。",
+      "scope": "單場虛構活動"
+    },
+    {
+      "id": "E-list",
+      "source": "原有 120 人，18 人取消，候補依次遞補 15 人。若無其他異動，名單推算 117 人，與出席數差 15 人。",
+      "kind": "illustration",
+      "boundary": "差額無法證明是哪些人缺席或為何未到。",
+      "scope": "單場虛構活動"
+    },
+    {
+      "id": "E-next",
+      "source": "本例提出會前詢問正取及候補意願、會後比對實到的方案。若仍有需求未滿足，再核算增加座位的成本。",
+      "kind": "design",
+      "boundary": "這是待測提案，沒有成效數據。",
+      "scope": "單場虛構活動"
+    }
+  ],
+  "threads": [
+    "decision"
+  ],
+  "mechanism": {
+    "nodes": [
+      {
+        "id": "empty",
+        "type": "illustration",
+        "definition": "題設有 150 人報名，120 人取得名額，30 人候補。當天 102 人出席，場地 120 席。",
+        "evidence": "E-empty"
+      },
+      {
+        "id": "list",
+        "type": "illustration",
+        "definition": "原有 120 人，18 人取消，候補依次遞補 15 人。若無其他異動，名單推算 117 人，與出席數差 15 人。",
+        "evidence": "E-list"
+      },
+      {
+        "id": "next",
+        "type": "design",
+        "definition": "本例提出會前詢問正取及候補意願、會後比對實到的方案。若仍有需求未滿足，再核算增加座位的成本。",
+        "evidence": "E-next"
+      }
+    ],
+    "edges": [
+      {
+        "id": "empty-to-list",
+        "from": "empty",
+        "to": "list",
+        "type": "derivation",
+        "condition": "名單沒有其他異動",
+        "meaning": "重建名單，另和實到人數比較。",
+        "evidence": "E-list"
+      }
+    ]
+  },
+  "visual_vocabulary": [
+    {
+      "id": "empty",
+      "node": "empty",
+      "visual": "每點一席。102 個實心圓、18 個空心方格。",
+      "meaning": "座位真的不夠嗎？",
+      "role": "evidence"
+    },
+    {
+      "id": "list",
+      "node": "list",
+      "visual": "逐步列示名單加減，實到另列。",
+      "meaning": "取消和遞補後，名單如何變化？",
+      "role": "evidence"
+    },
+    {
+      "id": "next",
+      "node": "next",
+      "visual": "會前、會後兩步，底部列出加席條件。",
+      "meaning": "何時值得重新評估加席？",
+      "role": "evidence"
+    }
+  ],
+  "instances": [
+    {
+      "id": "item-empty",
+      "semantic": "empty",
+      "page": "empty",
+      "shape": "evidence-empty"
+    },
+    {
+      "id": "item-list",
+      "semantic": "list",
+      "page": "list",
+      "shape": "evidence-list"
+    },
+    {
+      "id": "item-next",
+      "semantic": "next",
+      "page": "next",
+      "shape": "evidence-next"
+    }
+  ],
+  "segments": [
+    {
+      "id": "empty",
+      "thread": "decision",
+      "question": "座位真的不夠嗎？",
+      "answer": "150 人報名，當天仍有 18 席空位",
+      "test": "使用率的分母是誰？"
+    },
+    {
+      "id": "list",
+      "thread": "decision",
+      "question": "取消和遞補後，名單如何變化？",
+      "answer": "名單推算有 117 人，實到 102 人",
+      "test": "兩個 15 可否當成同一群人？"
+    },
+    {
+      "id": "next",
+      "thread": "decision",
+      "question": "何時值得重新評估加席？",
+      "answer": "下一場先維持 120 席，試辦出席確認",
+      "test": "座位用滿還要再看哪項資訊？"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "main",
+      "pages": [
+        "empty",
+        "list",
+        "next"
+      ],
+      "entry": "empty",
+      "entry_claims": [
+        "empty"
+      ],
+      "question": "下場活動是否加席？"
+    }
+  ],
+  "pages": [
+    {
+      "id": "empty",
+      "chapter": "main",
+      "role": "required",
+      "title": "150 人報名，當天仍有 18 席空位",
+      "clicks": 0,
+      "visible_tokens": [
+        "150 人報名，當天仍有 18 席空位",
+        "85%"
+      ],
+      "note_tokens": [
+        "一百五十人報名，比座位多"
+      ]
+    },
+    {
+      "id": "list",
+      "chapter": "main",
+      "role": "required",
+      "title": "名單推算有 117 人，實到 102 人",
+      "clicks": 0,
+      "visible_tokens": [
+        "名單推算有 117 人，實到 102 人",
+        "−18"
+      ],
+      "note_tokens": [
+        "原名單有一百二十人，十八"
+      ]
+    },
+    {
+      "id": "next",
+      "chapter": "main",
+      "role": "close",
+      "title": "下一場先維持 120 席，試辦出席確認",
+      "clicks": 0,
+      "visible_tokens": [
+        "下一場先維持 120 席，試辦出席確認",
+        "候補意願"
+      ],
+      "note_tokens": [
+        "會前確認正取和候補的出席"
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "id": "frame-empty",
+      "page": "empty",
+      "click": 0,
+      "segment": "empty",
+      "phase": "show",
+      "focus": "指向空心方格，強調這是當日空席。",
+      "say": "一百五十人報名，比座位多三十人。但當天只有一百零二人到場，空了十八席。我建議下一場先維持一百二十席。",
+      "delta": "150 人報名，當天仍有 18 席空位",
+      "events": [],
+      "visible_instances": [
+        "item-empty"
+      ],
+      "required_clues": [
+        "item-empty"
+      ],
+      "withheld_instances": [],
+      "bindings": [
+        {
+          "instance": "item-empty",
+          "semantic": "empty"
+        }
+      ],
+      "claims": [
+        "empty"
+      ],
+      "evidence": [
+        "E-empty"
+      ],
+      "closes_threads": [],
+      "example_label": "模擬案例"
+    },
+    {
+      "id": "frame-list",
+      "page": "list",
+      "click": 0,
+      "segment": "list",
+      "phase": "show",
+      "focus": "先讀算式，再指出名單和實到是兩種紀錄。",
+      "say": "原名單有一百二十人，十八人取消，候補補上十五人。若沒有其他異動，名單推算是一百一十七人，比實到多十五人。沒有逐人紀錄，不能說少來的就是候補者。",
+      "delta": "名單推算有 117 人，實到 102 人",
+      "events": [],
+      "visible_instances": [
+        "item-list"
+      ],
+      "required_clues": [
+        "item-list"
+      ],
+      "withheld_instances": [],
+      "bindings": [
+        {
+          "instance": "item-list",
+          "semantic": "list"
+        }
+      ],
+      "claims": [
+        "list"
+      ],
+      "evidence": [
+        "E-list"
+      ],
+      "closes_threads": [],
+      "example_label": "模擬案例"
+    },
+    {
+      "id": "frame-next",
+      "page": "next",
+      "click": 0,
+      "segment": "next",
+      "phase": "recap",
+      "focus": "停在重新評估條件，請承辦人確認。",
+      "say": "會前確認正取和候補的出席意願，依序遞補。活動後再比對實到。如果座位用滿，還有人願意來卻沒名額，再評估加席。",
+      "delta": "下一場先維持 120 席，試辦出席確認",
+      "events": [],
+      "visible_instances": [
+        "item-next"
+      ],
+      "required_clues": [
+        "item-next"
+      ],
+      "withheld_instances": [],
+      "bindings": [
+        {
+          "instance": "item-next",
+          "semantic": "next"
+        }
+      ],
+      "claims": [
+        "next"
+      ],
+      "evidence": [
+        "E-next"
+      ],
+      "closes_threads": [
+        "decision"
+      ],
+      "example_label": "模擬案例"
+    }
+  ],
+  "hubs": [],
+  "navigation": [],
+  "routes": [
+    {
+      "id": "brief",
+      "kind": "complete",
+      "limit_seconds": 60,
+      "reserve_seconds": 5,
+      "required_claims": [],
+      "required_evidence": [],
+      "required_pages": [
+        "empty",
+        "list",
+        "next"
+      ],
+      "visits": [
+        {
+          "id": "visit-empty",
+          "page": "empty",
+          "frames": [
+            "frame-empty"
+          ],
+          "seconds": 17,
+          "say": "一百五十人報名，比座位多三十人。但當天只有一百零二人到場，空了十八席。我建議下一場先維持一百二十席。",
+          "cue": "指向空心方格，強調這是當日空席。",
+          "action": "next",
+          "target": "list"
+        },
+        {
+          "id": "visit-list",
+          "page": "list",
+          "frames": [
+            "frame-list"
+          ],
+          "seconds": 22,
+          "say": "原名單有一百二十人，十八人取消，候補補上十五人。若沒有其他異動，名單推算是一百一十七人，比實到多十五人。沒有逐人紀錄，不能說少來的就是候補者。",
+          "cue": "先讀算式，再指出名單和實到是兩種紀錄。",
+          "action": "next",
+          "target": "next"
+        },
+        {
+          "id": "visit-next",
+          "page": "next",
+          "frames": [
+            "frame-next"
+          ],
+          "seconds": 16,
+          "say": "會前確認正取和候補的出席意願，依序遞補。活動後再比對實到。如果座位用滿，還有人願意來卻沒名額，再評估加席。",
+          "cue": "停在重新評估條件，請承辦人確認。",
+          "action": "stop",
+          "target": null
+        }
+      ]
+    }
+  ]
+}

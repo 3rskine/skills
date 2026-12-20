@@ -1,8 +1,20 @@
-# PPT Storytelling Pro v1.0.0
+# PPT Storytelling Pro v1.1.0
 
 [English README](README.md) · [Skill](SKILL.md) · [產品提案展示](examples/product-proposal/README.md)
 
-觀眾好消化、我們好解釋、觀眾帶得走。英文為主要維護語言，簡報語言則依聽眾和需求決定。首次正式發布，完整整合 L1–L6，採單一 Presentation Plan v5（內部資料格式，與發布版號獨立） 串連聽眾、主張、證據、機制、理解狀態、視覺語彙、章節、播放造訪與時間，不再維護平行的深度契約。短路徑和完整路徑都需保留必要決策；只有能補足理解或決策的細節才展開。
+觀眾好消化、我們好解釋、觀眾帶得走。英文為主要維護語言，簡報語言則依聽眾和需求決定。完整整合 L1–L6，採單一 Presentation Plan v5（內部資料格式，與發布版號獨立） 串連聽眾、主張、證據、機制、理解狀態、視覺語彙、章節、播放造訪與時間，不再維護平行的深度契約。短路徑和完整路徑都需保留必要決策；只有能補足理解或決策的細節才展開。
+
+## 新增短講示範
+
+[一分鐘提案的三頁前後對照](examples/seats/README.md) · [活動座位決策簡報](examples/seats/seats.pptx) · [快速建立 v5 計畫](examples/seats/author.py)。以同一份虛構題目說明名單、場地和實際到場的差別。
+
+[完整案例](examples/coast/README.md) · [可編輯簡報](examples/coast/coast.pptx) · [開場設計比較](examples/coast/revision.png) · [逐頁講稿](examples/coast/speaker-notes.md)
+
+![四頁示範，從同一批讀值說明收齊與準時的差別、哪個站值得先查、下一輪如何驗收](examples/coast/preview.png)
+
+計畫講述時間 90 秒，尚未做真人計時。可用 `scripts/proof_sheet.py` 以兩份 PDF 產生同寬前後對照，再逐張開圖檢查。檔案檢查會另測範例的時間刻度、數量和比例。
+
+## 多路徑提案
 
 ![產品提案展示](examples/product-proposal/Preview.png)
 

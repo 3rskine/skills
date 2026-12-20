@@ -80,6 +80,9 @@ PASS actual deep cue removed
 PASS actual intermediate return removed
 PASS actual native return flag changed
 22 artifact checks passed
+PASS Coast fixture, marks, time axis, bars, target arithmetic, notes and four negative cases
+PASS Short v5 authoring, deck, 120 seat marks, budget, reserve, empty input and overwrite protection
+PASS Renamed title, hidden evidence and duplicated object labels flagged
 PASS reviewed public asset inventory
 PASS injected embedded media rejected
 PASS injected external relationship rejected
@@ -95,7 +98,9 @@ PASS examples/product-proposal/routes.json retired
 PASS examples/product-proposal/depth-contract.json retired
 PASS Markdown local links resolve
 PASS skill version
+PASS examples/coast/plan.json
 PASS examples/lesson/plan.json
 PASS examples/product-proposal/plan.json
-12 package checks passed
+PASS examples/seats/plan.json
+14 package checks passed
 All v5 suites completed. No desktop playback or human validation implied.

@@ -1,38 +1,45 @@
 # Skills
 
-我自己寫、自己在用的 agent skills，依用途分類。每個 skill 是一個資料夾，裡面有 `SKILL.md`，可以直接放進 Claude Code（`~/.claude/skills/`）或 Codex（`~/.codex/skills/`）使用。
+把技術流程、書面報告和現場簡報做成可查證、可編輯的成品。每一套都能獨立安裝。三套一起使用時，以同一份來源為準，按各媒介的閱讀方式重新編排。
 
-## 分類
+| 你要交付的東西 | 使用哪一套 | 可以直接看什麼 |
+|---|---|---|
+| 架構圖、流程圖、技術文件插圖 | [icon-flowchart](visuals/icon-flowchart/) | [復線補傳](visuals/icon-flowchart/examples/coast/) · [圖書預約兩版](visuals/icon-flowchart/examples/library.md) · [檢索回路](visuals/icon-flowchart/examples/retrieval.png) |
+| 草稿重整、技術報告、Word 和 PDF | [word-report](documents/word-report/) | [初稿與成稿](documents/word-report/examples/coast/) · [可編輯 DOCX](documents/word-report/examples/coast/coast.docx) · [PDF](documents/word-report/examples/coast/coast.pdf) |
+| 短講、提案、研究說明與多路徑簡報 | [ppt-storytelling-pro 1.1](presentations/ppt-storytelling-pro/) | [一分鐘前後對照](presentations/ppt-storytelling-pro/examples/seats/) · [四頁可編輯 PPTX](presentations/ppt-storytelling-pro/examples/coast/coast.pptx) · [多路徑導覽](presentations/ppt-storytelling-pro/examples/product-proposal/) |
 
-### documents：文件與報告
+## 同一批資料，三種讀法
 
-| Skill | 用途 |
-|---|---|
-| [word-report](documents/word-report/) | 整理 Word 報告：依讀者任務重構內容、設計圖解、比對前後稿，逐頁驗收後交付 Word 與 PDF |
+虛構的三站觀測網在結算時收到全部 360 筆讀值，其中 300 筆在兩分鐘內送達。這一組例子專門展示如何保留同一個分母，改變讀者查找資料的方式。
 
-### presentations：簡報與敘事設計
+**架構圖要能沿線追蹤。** 讀者要找斷線時資料存在哪裡、復線後從哪裡去重。條件放在箭頭旁，統計圖另做。
 
-| Skill | 用途 |
-|---|---|
-| [ppt-storytelling-pro](presentations/ppt-storytelling-pro/) | 以觀眾理解與決策為核心，規劃論點、證據、機制、視覺敘事與多深度 PowerPoint 播放路徑，並驗證實際交付物（v1.0.0） |
+![直接上傳和本機暫存都經接收服務去重，再寫進資料庫](visuals/icon-flowchart/examples/coast/flow.png)
 
-### visuals｜獨立圖解
+**報告要能重算。** 用第一頁核對站別數值及全網門檻，第二頁追補傳流程與含截止點的判定。保留可編輯表格、同版 PDF、初版與視覺修改紀錄。
 
-| Skill | 用途 |
-|---|---|
-| [icon](visuals/icon/) | 畫系統架構、資料流、分支與審查回路。內建 62 個 Tabler 圖示與四組可執行範例，輸出 SVG 或 PNG。 |
+![兩頁 Word 報告，含達標比較、原生表格、傳送路徑和截止時間示例](documents/word-report/examples/coast/preview.png)
+
+**簡報要能跟著主講者做決定。** 開場說明逾時規模，接著用一筆讀值解釋時限，最後決定先查哪裡、如何複測。
+
+![四張原生投影片，說明收齊與準時的差別、單筆時間、調查順序及差 24 筆的門檻](presentations/ppt-storytelling-pro/examples/coast/preview.png)
+
+各案例附設計來源、修改前後、採用理由、限制和複查方法。這些示範使用合成情境，沒有量測真人理解率或承諾特定模型每次都能產出相同品質。
 
 ## 安裝
 
+複製要用的完整目錄到 Codex 的 `~/.codex/skills/` 或 Claude Code 的 `~/.claude/skills/`。有舊版時先將舊目錄備份到技能資料夾外。原先名為 `icon` 的圖解技能已統一為 `icon-flowchart`。更新後重開工作階段。
+
 ```bash
 git clone https://github.com/3rskine/skills
-mkdir -p ~/.codex/skills ~/.claude/skills
-cp -r skills/visuals/icon ~/.codex/skills/
-cp -r skills/visuals/icon ~/.claude/skills/
-cp -r skills/documents/word-report ~/.claude/skills/
-cp -r skills/presentations/ppt-storytelling-pro ~/.claude/skills/
+mkdir -p ~/.codex/skills
+cp -r skills/visuals/icon-flowchart ~/.codex/skills/
+cp -r skills/documents/word-report ~/.codex/skills/
+cp -r skills/presentations/ppt-storytelling-pro ~/.codex/skills/
 ```
+
+用 `$icon-flowchart`、`$word-report` 或 `$ppt-storytelling-pro` 指定工作。套件、字型和執行指令見各自的 README。[跨技能驗證步驟](VERIFY.md)包含重製與目視驗收。
 
 ## 授權
 
-MIT
+本倉庫原創內容採 [MIT](LICENSE)。Tabler 圖示隨附[原始授權](visuals/icon-flowchart/assets/tabler/LICENSE)。外部網站、參考圖與商標各依原權利條款，使用前請核對。

@@ -15,6 +15,11 @@ def units(s):
 
 
 def render(spec):
+    if spec.get('profile') in ('trace','decision'):
+        from runpy import run_path
+        return run_path(str(ROOT / "scripts" / "trace.py"))['render'](spec)
+    if spec.get('profile', 'compact') != 'compact' or any(k in spec for k in ['labels','values','accent','heading','note','theme']):
+        raise ValueError("Use profile trace for labelled connectors and value nodes")
     cols = spec["columns"]
     if not 2 <= len(cols) <= 6 or any(not 1 <= len(c) <= 4 for c in cols):
         raise ValueError("Use 2–6 columns of 1–4 nodes. Split larger diagrams.")
@@ -37,6 +42,8 @@ def render(spec):
     used = set()
     pad = {n[0]:max(56,units(n[2])*11+10,units(n[3])*8.5+10) for c in cols for n in c}
     for a, b in spec["edges"]:
+        if a not in pos or b not in pos:
+            raise ValueError("Missing edge endpoint")
         i, x, y = pos[a]
         k, X, Y = pos[b]
         if k != i+1 or (a,b) in used:
@@ -81,7 +88,17 @@ if __name__ == '__main__':
     p.add_argument('input',type=Path)
     p.add_argument('output',type=Path,help='New .svg path')
     p.add_argument('--png',action='store_true')
+    p.add_argument('--compare',type=Path,help='Also create a side-by-side proof with this PNG/JPEG reference')
+    p.add_argument('--width',type=int,default=760,help='Width of each image in the proof')
     a = p.parse_args()
+    if a.compare:
+        a.png = True
+        pair = a.output.with_name(a.output.stem+'-proof.png')
+        if not a.compare.is_file() or pair.exists() or not 240<=a.width<=2400:
+            p.error('Check the reference, new proof name and 240–2400 px width')
+        import pymupdf
+        from runpy import run_path
+        compare = run_path(str(ROOT/'scripts'/'compare.py'))['compare']
     if a.output.suffix.lower() != '.svg':
         p.error('Expected .svg')
     svg = render(json.loads(a.input.read_text(encoding='utf-8-sig')))
@@ -91,6 +108,13 @@ if __name__ == '__main__':
     png = a.output.with_suffix('.png')
     if a.output.exists() or (a.png and png.exists()):
         p.error('Choose a fresh output path')
-    a.output.write_text(svg,encoding='utf8')
+    with a.output.open('x',encoding='utf8') as f:
+        f.write(svg)
     if a.png:
-        png.write_bytes(data)
+        with png.open('xb') as f:
+            f.write(data)
+    if a.compare:
+        compare(a.compare,png,pair,a.width)
+        print('Open and inspect the proof:',pair)
+    elif a.png:
+        print('PNG exported. Compare at target size with --compare or scripts/compare.py before delivery.')

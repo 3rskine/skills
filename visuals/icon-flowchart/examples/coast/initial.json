@@ -1,0 +1,65 @@
+{
+  "title": "斷線時，觀測值先留在站端",
+  "columns": [
+    [
+      [
+        "station",
+        "antenna",
+        "潮位站",
+        "每筆附站號與序號"
+      ]
+    ],
+    [
+      [
+        "live",
+        "cloud-upload",
+        "直接上傳",
+        "傳送當筆讀值"
+      ],
+      [
+        "cache",
+        "archive",
+        "本機佇列",
+        "保留原採樣時間"
+      ]
+    ],
+    [
+      [
+        "receive",
+        "server",
+        "接收服務",
+        "依站號與序號去重"
+      ]
+    ],
+    [
+      [
+        "store",
+        "database",
+        "觀測資料庫",
+        "記錄首次收件時間"
+      ]
+    ]
+  ],
+  "edges": [
+    [
+      "station",
+      "live"
+    ],
+    [
+      "station",
+      "cache"
+    ],
+    [
+      "live",
+      "receive"
+    ],
+    [
+      "cache",
+      "receive"
+    ],
+    [
+      "receive",
+      "store"
+    ]
+  ]
+}

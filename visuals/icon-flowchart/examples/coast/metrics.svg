@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="586" viewBox="0 0 1200 586" role="img" aria-labelledby="title desc" font-family="Microsoft JhengHei, Noto Sans CJK TC, Noto Sans TC, PingFang TC, Arial, sans-serif">
+<title id="title">同一批讀值，要算兩個比率</title>
+<desc id="desc">將應收清單與首收紀錄按站號、序號對齊。以同一批 360 筆為分母，120 秒內收到 300 筆，結算前收到全部 360 筆。</desc>
+<metadata>Icons: Tabler Icons (MIT), Paweł Kuna. See assets/tabler/LICENSE.</metadata>
+<rect width="100%" height="100%" fill="#FBFBF8"/>
+<defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#486474"/></marker></defs>
+<text x="34" y="35" text-anchor="start" fill="#007269" font-size="17" font-weight="700">FIELD NOTES    /    02</text>
+<text x="32" y="87" text-anchor="start" fill="#102E40" font-size="35" font-weight="700">同一批讀值，要算兩個比率</text>
+<path d="M34 111H1166" stroke="#B7C9CE" stroke-width="1.4"/>
+<path d="M353 279.0H384" fill="none" stroke="#486474" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M184 183.5H353V279.0" fill="none" stroke="#486474" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M184 374.5H353V279.0" fill="none" stroke="#486474" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M500 279.0H531" fill="none" stroke="#486474" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M531 279.0V183.5H700" fill="none" stroke="#486474" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M531 279.0V374.5H700" fill="none" stroke="#486474" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M816 183.5H893.0V183.5H970" fill="none" stroke="#486474" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M816 374.5H893.0V374.5H970" fill="none" stroke="#486474" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<g transform="translate(94 151.5) scale(2.66667)" fill="none" stroke="#126599" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2" />
+  <path d="M9 3m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z" />
+  <path d="M9 14l2 2l4 -4" />
+</g>
+<text x="126" y="246.5" text-anchor="middle" fill="#102E40" font-size="24" font-weight="700">應收清單</text>
+<text x="126" y="275.5" text-anchor="middle" fill="#405969" font-size="19" font-weight="500">三站各 120 筆</text>
+<g transform="translate(94 342.5) scale(2.66667)" fill="none" stroke="#126599" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M12 6m-8 0a8 3 0 1 0 16 0a8 3 0 1 0 -16 0" />
+  <path d="M4 6v6a8 3 0 0 0 16 0v-6" />
+  <path d="M4 12v6a8 3 0 0 0 16 0v-6" />
+</g>
+<text x="126" y="437.5" text-anchor="middle" fill="#102E40" font-size="24" font-weight="700">首收紀錄</text>
+<text x="126" y="466.5" text-anchor="middle" fill="#405969" font-size="19" font-weight="500">每個序號只算一次</text>
+<g transform="translate(410 247) scale(2.66667)" fill="none" stroke="#126599" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M12 6l-8 4l8 4l8 -4l-8 -4" />
+  <path d="M4 14l8 4l8 -4" />
+</g>
+<text x="442" y="342" text-anchor="middle" fill="#102E40" font-size="24" font-weight="700">逐筆對齊</text>
+<text x="442" y="371" text-anchor="middle" fill="#405969" font-size="19" font-weight="500">站號與序號</text>
+<g transform="translate(726 151.5) scale(2.66667)" fill="none" stroke="#AA4627" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11" />
+</g>
+<text x="758" y="246.5" text-anchor="middle" fill="#102E40" font-size="24" font-weight="700">準時送達</text>
+<text x="758" y="275.5" text-anchor="middle" fill="#405969" font-size="19" font-weight="500">120 秒內收到</text>
+<g transform="translate(726 342.5) scale(2.66667)" fill="none" stroke="#126599" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M3 4m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <path d="M10 12l4 0" />
+</g>
+<text x="758" y="437.5" text-anchor="middle" fill="#102E40" font-size="24" font-weight="700">結算前送達</text>
+<text x="758" y="466.5" text-anchor="middle" fill="#405969" font-size="19" font-weight="500">含逾時補傳</text>
+<text x="1074" y="200.5" text-anchor="middle" fill="#AA4627" font-size="48" font-weight="700">83.3%</text>
+<text x="1074" y="246.5" text-anchor="middle" fill="#102E40" font-size="24" font-weight="700">準時率</text>
+<text x="1074" y="275.5" text-anchor="middle" fill="#405969" font-size="19" font-weight="500">300 / 360</text>
+<text x="1074" y="391.5" text-anchor="middle" fill="#007269" font-size="48" font-weight="700">100%</text>
+<text x="1074" y="437.5" text-anchor="middle" fill="#102E40" font-size="24" font-weight="700">收齊率</text>
+<text x="1074" y="466.5" text-anchor="middle" fill="#405969" font-size="19" font-weight="500">360 / 360</text>
+<path d="M34 518H1166" stroke="#B7C9CE" stroke-width="1.4"/>
+<text x="34" y="559" text-anchor="start" fill="#405969" font-size="19" font-weight="500">模擬案例   /   逾時的 60 筆計入收齊率，但不計入準時率的分子。</text>
+</svg>

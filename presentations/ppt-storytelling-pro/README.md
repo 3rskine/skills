@@ -6,6 +6,14 @@ A logic-first Agent Skill for transforming complex ideas into clear, persuasive,
 
 [繁體中文](README.zh-TW.md) · [Skill entry](SKILL.md) · [Flagship showcase](examples/product-proposal/README.md) · [Evaluation](evals/benchmark.md)
 
+## New in 1.1.0
+
+[One-minute redesign](examples/seats/README.md) · [55-second deck](examples/seats/seats.pptx) · [short v5 authoring example](examples/seats/author.py). Compare all three draft and revised slides. The plan, notes and renders are checked together with the optional proof utility.
+
+[Four-slide Traditional Chinese decision briefing](examples/coast/README.md) · [Editable PowerPoint](examples/coast/coast.pptx) · [Opening alternatives](examples/coast/revision.png). Includes a v5 plan, speaker notes, a build script, a PDF comparison tool, and tests for the visual arithmetic of the actual example.
+
+![A synthetic telemetry briefing about arrivals, elapsed time, investigation priority and the next threshold](examples/coast/preview.png)
+
 ## Language and release
 
 Version 1.0.0 is the first official release, with all six playbooks organized around one Presentation Plan v5 (the internal data format, independent of the release number). Teaching, research and multi-depth decisions now share claims, evidence, concept states, object identities and real playback routes. There is no second depth contract or legacy schema in the active skill. English remains the canonical skill language. The presentation itself should match the audience and the user’s requirements. A Traditional Chinese README is available.

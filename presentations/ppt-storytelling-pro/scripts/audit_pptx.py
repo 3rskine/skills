@@ -19,6 +19,29 @@ def children(x, name):
 def text(x):
     return ''.join(e.text or '' for e in children(x, 't')).strip()
 
+def evidence_shapes(slide, title):
+    # Names can match even if a heading or a hidden shape was renamed as evidence.
+    inventory = defaultdict(list)
+    def walk(parent, hidden=False):
+        for obj in parent:
+            tag = local(obj.tag)
+            if tag not in ('sp','pic','grpSp','graphicFrame','cxnSp'):
+                continue
+            nv = obj.find('./*/{*}cNvPr')
+            if nv is None:
+                continue
+            invisible = hidden or nv.get('hidden') in ('true','1')
+            title_box = any(part.get('type') in ('title','ctrTitle') for part in obj.findall('./*/{*}nvPr/{*}ph'))
+            exact_title = re.sub(r'\s+', '', text(obj)) == re.sub(r'\s+', '', title)
+            heading = tag=='sp' and (title_box or exact_title)
+            inventory[nv.get('name')].append((heading,invisible))
+            if tag=='grpSp':
+                walk(obj,invisible)
+    tree = slide.find('./{*}cSld/{*}spTree')
+    if tree is not None:
+        walk(tree)
+    return inventory
+
 def xml(z, name):
     if z.getinfo(name).file_size > 32 * 1024**2:
         raise ValueError('XML too large: '+name)
@@ -151,6 +174,8 @@ def inspect_deck(path, physical=False, steps=None, plan=None):
                 compact=lambda v: re.sub(r'\s+','',v)
                 shape_names={x.get('name') for x in children(slide,'cNvPr')}
                 instances={x['id']:x for x in plan.get('instances',[])}
+                evidence_ids={v['id'] for v in plan.get('visual_vocabulary',[]) if v.get('role')=='evidence'}
+                objects=evidence_shapes(slide,expected['title'])
                 for frame in plan.get('frames',[]):
                     if frame['page']!=expected['id']:continue
                     if plan.get('check_script',True) and compact(frame['say']) not in compact(notes):
@@ -160,6 +185,14 @@ def inspect_deck(path, physical=False, steps=None, plan=None):
                     for k in frame['visible_instances']:
                         if instances[k]['shape'] not in shape_names or instances[k].get('absent'):
                             flag('MISSING_VISIBLE_OBJECT',i,k)
+                        elif instances[k]['semantic'] in evidence_ids:
+                            named=objects.get(instances[k]['shape'],[])
+                            if len(named)!=1:
+                                flag('AMBIGUOUS_EVIDENCE_BINDING',i,k,'review')
+                            elif named[0][0]:
+                                flag('EVIDENCE_IS_TITLE',i,k)
+                            elif named[0][1]:
+                                flag('HIDDEN_EVIDENCE',i,k)
                     if frame['phase']=='predict':
                         # This does not infer temporal visibility of animated text.
                         speech=' '.join(v['say'] for r in plan['routes'] for v in r['visits'] if frame['id'] in v['frames'] and len(v['frames'])==1)

@@ -1,0 +1,609 @@
+{
+  "version": 5,
+  "brief": {
+    "audience": "潮位觀測網值班主管",
+    "intent": "決定先查哪一站並確認複測門檻",
+    "scope": "虛構三站，單次演練",
+    "takeaway": "先查南堤，下輪同為 360 筆時需 324 筆準時。",
+    "strategy": "區分兩種結果，以單筆教時間，依分布決定調查順序。",
+    "acceptance": "能重算差距，且不把逾時歸屬當成根因。"
+  },
+  "concepts": [
+    "準時",
+    "分母"
+  ],
+  "known_concepts": [
+    "分母"
+  ],
+  "contract": {
+    "required_claims": [
+      "coverage",
+      "deadline",
+      "location",
+      "action"
+    ],
+    "required_evidence": [
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "opening_claims": [
+      "coverage"
+    ],
+    "closing_claims": [
+      "action"
+    ]
+  },
+  "claims": [
+    {
+      "id": "coverage",
+      "statement": "360 筆讀值全數收齊，仍有 60 筆逾時",
+      "boundary": "僅為單次模擬，不能推估現場可靠度。",
+      "evidence": [
+        "E1"
+      ],
+      "parent": null
+    },
+    {
+      "id": "deadline",
+      "statement": "09:00 採樣，09:07 收到，晚了 5 分鐘",
+      "boundary": "單筆時間為教學示意，不代表其他讀值。",
+      "evidence": [
+        "E2"
+      ],
+      "parent": null
+    },
+    {
+      "id": "location",
+      "statement": "每 10 筆逾時讀值，就有 6 筆來自南堤",
+      "boundary": "站別歸屬不等於故障原因。",
+      "evidence": [
+        "E3"
+      ],
+      "parent": null
+    },
+    {
+      "id": "action",
+      "statement": "要達到 90%，還差 24 筆準時送達",
+      "boundary": "差距是算術門檻，沒有預測修復效果。",
+      "evidence": [
+        "E4"
+      ],
+      "parent": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "illustration",
+      "source": "三站各應收 120 筆。結算前共收到 360 個不同的站號、序號組合，其中 300 筆在採樣後 120 秒內首次送達。演練規格為至少 90%。",
+      "scope": "模擬演練 A",
+      "boundary": "僅為單次模擬，不能推估現場可靠度。"
+    },
+    {
+      "id": "E2",
+      "kind": "illustration",
+      "source": "示例採樣 09:00，截止 09:02，首次送達 09:07。計時起點固定為原採樣時間。等於 120 秒算準時。",
+      "scope": "模擬演練 A",
+      "boundary": "單筆時間為教學示意，不代表其他讀值。"
+    },
+    {
+      "id": "E3",
+      "kind": "illustration",
+      "source": "北岬、東灣、南堤各 120 筆，準時 120、96、84 筆。三站逾時 0、24、36 筆。南堤占逾時 36/60。",
+      "scope": "模擬演練 A",
+      "boundary": "站別歸屬不等於故障原因。",
+      "rows": [
+        [
+          "北岬",
+          120,
+          120
+        ],
+        [
+          "東灣",
+          120,
+          96
+        ],
+        [
+          "南堤",
+          120,
+          84
+        ]
+      ]
+    },
+    {
+      "id": "E4",
+      "kind": "illustration",
+      "source": "分母固定為 360，門檻為 0.9 × 360 = 324，與目前 300 筆相差 24 筆。",
+      "scope": "模擬演練 A",
+      "boundary": "差距是算術門檻，沒有預測修復效果。"
+    }
+  ],
+  "threads": [
+    "準時",
+    "調查"
+  ],
+  "mechanism": {
+    "nodes": [
+      {
+        "id": "coverage",
+        "type": "result",
+        "definition": "三站各應收 120 筆。結算前共收到 360 個不同的站號、序號組合，其中 300 筆在採樣後 120 秒內首次送達。演練規格為至少 90%。",
+        "evidence": "E1"
+      },
+      {
+        "id": "deadline",
+        "type": "rule",
+        "definition": "示例採樣 09:00，截止 09:02，首次送達 09:07。計時起點固定為原採樣時間。等於 120 秒算準時。",
+        "evidence": "E2"
+      },
+      {
+        "id": "location",
+        "type": "data",
+        "definition": "北岬、東灣、南堤各 120 筆，準時 120、96、84 筆。三站逾時 0、24、36 筆。南堤占逾時 36/60。",
+        "evidence": "E3"
+      },
+      {
+        "id": "action",
+        "type": "decision",
+        "definition": "分母固定為 360，門檻為 0.9 × 360 = 324，與目前 300 筆相差 24 筆。",
+        "evidence": "E4"
+      }
+    ],
+    "edges": [
+      {
+        "id": "deadline-coverage",
+        "from": "deadline",
+        "to": "coverage",
+        "type": "derivation",
+        "condition": "同一批唯一讀值",
+        "meaning": "依時間差判定準時",
+        "evidence": "E1"
+      },
+      {
+        "id": "coverage-location",
+        "from": "coverage",
+        "to": "location",
+        "type": "derivation",
+        "condition": "同一批唯一讀值",
+        "meaning": "逾時按站別拆分",
+        "evidence": "E3"
+      },
+      {
+        "id": "coverage-action",
+        "from": "coverage",
+        "to": "action",
+        "type": "derivation",
+        "condition": "同一批唯一讀值",
+        "meaning": "扣除已準時筆數",
+        "evidence": "E4"
+      },
+      {
+        "id": "location-action",
+        "from": "location",
+        "to": "action",
+        "type": "derivation",
+        "condition": "同一批唯一讀值",
+        "meaning": "設定優先調查對象",
+        "evidence": "E3"
+      }
+    ]
+  },
+  "visual_vocabulary": [
+    {
+      "id": "coverage",
+      "node": "coverage",
+      "meaning": "收齊是否就符合通報時限？",
+      "visual": "矩陣表示 360 筆",
+      "role": "evidence"
+    },
+    {
+      "id": "deadline",
+      "node": "deadline",
+      "meaning": "補傳回來的一筆讀值怎麼計算？",
+      "visual": "時間線標截止點",
+      "role": "evidence"
+    },
+    {
+      "id": "location",
+      "node": "location",
+      "meaning": "哪一站有最多逾時讀值？",
+      "visual": "站別逾時條圖",
+      "role": "evidence"
+    },
+    {
+      "id": "action",
+      "node": "action",
+      "meaning": "下一步要查哪裡，如何驗收？",
+      "visual": "達標計算式",
+      "role": "evidence"
+    }
+  ],
+  "instances": [
+    {
+      "id": "item-coverage",
+      "semantic": "coverage",
+      "page": "coverage",
+      "shape": "evidence-coverage"
+    },
+    {
+      "id": "item-deadline",
+      "semantic": "deadline",
+      "page": "deadline",
+      "shape": "evidence-deadline"
+    },
+    {
+      "id": "item-location",
+      "semantic": "location",
+      "page": "location",
+      "shape": "evidence-location"
+    },
+    {
+      "id": "item-action",
+      "semantic": "action",
+      "page": "action",
+      "shape": "evidence-action"
+    }
+  ],
+  "segments": [
+    {
+      "id": "coverage",
+      "thread": "準時",
+      "question": "收齊是否就符合通報時限？",
+      "answer": "360 筆讀值全數收齊，仍有 60 筆逾時",
+      "test": "能否分別說出收齊和準時筆數？"
+    },
+    {
+      "id": "deadline",
+      "thread": "準時",
+      "question": "補傳回來的一筆讀值怎麼計算？",
+      "answer": "09:00 採樣，09:07 收到，晚了 5 分鐘",
+      "test": "在 120 秒整收到怎麼分類？"
+    },
+    {
+      "id": "location",
+      "thread": "調查",
+      "question": "哪一站有最多逾時讀值？",
+      "answer": "每 10 筆逾時讀值，就有 6 筆來自南堤",
+      "test": "六成的分母究竟是哪一批？"
+    },
+    {
+      "id": "action",
+      "thread": "調查",
+      "question": "下一步要查哪裡，如何驗收？",
+      "answer": "要達到 90%，還差 24 筆準時送達",
+      "test": "說出複測分母和最低準時筆數。"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "A",
+      "pages": [
+        "coverage",
+        "deadline"
+      ],
+      "entry": "coverage",
+      "entry_claims": [
+        "coverage"
+      ],
+      "question": "收齊是否就符合通報時限？"
+    },
+    {
+      "id": "B",
+      "pages": [
+        "location",
+        "action"
+      ],
+      "entry": "location",
+      "entry_claims": [
+        "location"
+      ],
+      "question": "哪一站有最多逾時讀值？"
+    }
+  ],
+  "pages": [
+    {
+      "id": "coverage",
+      "chapter": "A",
+      "role": "required",
+      "title": "360 筆讀值全數收齊，仍有 60 筆逾時",
+      "slide_id": 256,
+      "clicks": 0,
+      "visible_tokens": [
+        "360 筆讀值全數收齊，仍有 60 筆逾時",
+        "模擬演練",
+        "83.3%"
+      ],
+      "note_tokens": [
+        "三個潮位站的三百六"
+      ]
+    },
+    {
+      "id": "deadline",
+      "chapter": "A",
+      "role": "required",
+      "title": "09:00 採樣，09:07 收到，晚了 5 分鐘",
+      "slide_id": 257,
+      "clicks": 0,
+      "visible_tokens": [
+        "09:00 採樣，09:07 收到，晚了 5 分鐘",
+        "模擬演練",
+        "09:07"
+      ],
+      "note_tokens": [
+        "假設一筆讀值九點採"
+      ]
+    },
+    {
+      "id": "location",
+      "chapter": "B",
+      "role": "required",
+      "title": "每 10 筆逾時讀值，就有 6 筆來自南堤",
+      "slide_id": 258,
+      "clicks": 0,
+      "visible_tokens": [
+        "每 10 筆逾時讀值，就有 6 筆來自南堤",
+        "模擬演練",
+        "60%"
+      ],
+      "note_tokens": [
+        "先看每站相同的一百"
+      ]
+    },
+    {
+      "id": "action",
+      "chapter": "B",
+      "role": "close",
+      "title": "要達到 90%，還差 24 筆準時送達",
+      "slide_id": 259,
+      "clicks": 0,
+      "visible_tokens": [
+        "要達到 90%，還差 24 筆準時送達",
+        "模擬演練",
+        "324"
+      ],
+      "note_tokens": [
+        "下輪若維持三百六十"
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "id": "frame-coverage",
+      "page": "coverage",
+      "segment": "coverage",
+      "click": 0,
+      "phase": "show",
+      "delta": "收齊是否就符合通報時限？",
+      "focus": "指向下方兩列逾時記號，停一拍。",
+      "say": "三個潮位站的三百六十筆讀值，結算前全部收齊。但只有三百筆在採樣後兩分鐘內到達，沒達到九成目標。都收齊了，為什麼還算逾時？",
+      "events": [
+        {
+          "action": "use",
+          "concept": "分母"
+        },
+        {
+          "action": "define",
+          "concept": "準時"
+        }
+      ],
+      "visible_instances": [
+        "item-coverage"
+      ],
+      "required_clues": [
+        "item-coverage"
+      ],
+      "withheld_instances": [],
+      "bindings": [
+        {
+          "instance": "item-coverage",
+          "semantic": "coverage"
+        }
+      ],
+      "claims": [
+        "coverage"
+      ],
+      "evidence": [
+        "E1"
+      ],
+      "example_label": "模擬演練",
+      "closes_threads": []
+    },
+    {
+      "id": "frame-deadline",
+      "page": "deadline",
+      "segment": "deadline",
+      "click": 0,
+      "phase": "show",
+      "delta": "補傳回來的一筆讀值怎麼計算？",
+      "focus": "沿時間軸指過截止點，再指向首次收件。",
+      "say": "假設一筆讀值九點採樣。九點零二分整收到也算準時。若復線後九點零七分才補到，檔案雖然完整，這筆仍晚了五分鐘。補傳不能重設採樣時間。",
+      "events": [
+        {
+          "action": "use",
+          "concept": "分母"
+        },
+        {
+          "action": "use",
+          "concept": "準時"
+        }
+      ],
+      "visible_instances": [
+        "item-deadline"
+      ],
+      "required_clues": [
+        "item-deadline"
+      ],
+      "withheld_instances": [],
+      "bindings": [
+        {
+          "instance": "item-deadline",
+          "semantic": "deadline"
+        }
+      ],
+      "claims": [
+        "deadline"
+      ],
+      "evidence": [
+        "E2"
+      ],
+      "example_label": "模擬演練",
+      "closes_threads": [
+        "準時"
+      ]
+    },
+    {
+      "id": "frame-location",
+      "page": "location",
+      "segment": "location",
+      "click": 0,
+      "phase": "show",
+      "delta": "哪一站有最多逾時讀值？",
+      "focus": "先看各站逾時筆數，再說明六成的分母。",
+      "say": "先看每站相同的一百二十筆。北岬都準時，東灣晚了二十四筆，南堤晚了三十六筆。南堤占全部逾時的六成，值得先查，但光靠這張圖還找不到原因。",
+      "events": [
+        {
+          "action": "use",
+          "concept": "分母"
+        },
+        {
+          "action": "use",
+          "concept": "準時"
+        }
+      ],
+      "visible_instances": [
+        "item-location"
+      ],
+      "required_clues": [
+        "item-location"
+      ],
+      "withheld_instances": [],
+      "bindings": [
+        {
+          "instance": "item-location",
+          "semantic": "location"
+        }
+      ],
+      "claims": [
+        "location"
+      ],
+      "evidence": [
+        "E3"
+      ],
+      "example_label": "模擬演練",
+      "closes_threads": []
+    },
+    {
+      "id": "frame-action",
+      "page": "action",
+      "segment": "action",
+      "click": 0,
+      "phase": "recap",
+      "delta": "下一步要查哪裡，如何驗收？",
+      "focus": "停在門檻與複測條件，請值班主管確認。",
+      "say": "下輪若維持三百六十筆，至少要有三百二十四筆準時，比這次多二十四筆。請先核對南堤的採樣、斷線和收件時間，再以相同的兩分鐘條件複測。",
+      "events": [
+        {
+          "action": "use",
+          "concept": "分母"
+        },
+        {
+          "action": "use",
+          "concept": "準時"
+        }
+      ],
+      "visible_instances": [
+        "item-action"
+      ],
+      "required_clues": [
+        "item-action"
+      ],
+      "withheld_instances": [],
+      "bindings": [
+        {
+          "instance": "item-action",
+          "semantic": "action"
+        }
+      ],
+      "claims": [
+        "action"
+      ],
+      "evidence": [
+        "E4"
+      ],
+      "example_label": "模擬演練",
+      "closes_threads": [
+        "調查"
+      ]
+    }
+  ],
+  "hubs": [],
+  "navigation": [],
+  "routes": [
+    {
+      "id": "brief",
+      "kind": "complete",
+      "limit_seconds": 110,
+      "reserve_seconds": 12,
+      "required_claims": [],
+      "required_evidence": [],
+      "required_pages": [
+        "coverage",
+        "deadline",
+        "location",
+        "action"
+      ],
+      "visits": [
+        {
+          "id": "visit-coverage",
+          "page": "coverage",
+          "frames": [
+            "frame-coverage"
+          ],
+          "seconds": 19,
+          "say": "三個潮位站的三百六十筆讀值，結算前全部收齊。但只有三百筆在採樣後兩分鐘內到達，沒達到九成目標。都收齊了，為什麼還算逾時？",
+          "cue": "指向下方兩列逾時記號，停一拍。",
+          "action": "next",
+          "target": "deadline"
+        },
+        {
+          "id": "visit-deadline",
+          "page": "deadline",
+          "frames": [
+            "frame-deadline"
+          ],
+          "seconds": 23,
+          "say": "假設一筆讀值九點採樣。九點零二分整收到也算準時。若復線後九點零七分才補到，檔案雖然完整，這筆仍晚了五分鐘。補傳不能重設採樣時間。",
+          "cue": "沿時間軸指過截止點，再指向首次收件。",
+          "action": "next",
+          "target": "location"
+        },
+        {
+          "id": "visit-location",
+          "page": "location",
+          "frames": [
+            "frame-location"
+          ],
+          "seconds": 24,
+          "say": "先看每站相同的一百二十筆。北岬都準時，東灣晚了二十四筆，南堤晚了三十六筆。南堤占全部逾時的六成，值得先查，但光靠這張圖還找不到原因。",
+          "cue": "先看各站逾時筆數，再說明六成的分母。",
+          "action": "next",
+          "target": "action"
+        },
+        {
+          "id": "visit-action",
+          "page": "action",
+          "frames": [
+            "frame-action"
+          ],
+          "seconds": 24,
+          "say": "下輪若維持三百六十筆，至少要有三百二十四筆準時，比這次多二十四筆。請先核對南堤的採樣、斷線和收件時間，再以相同的兩分鐘條件複測。",
+          "cue": "停在門檻與複測條件，請值班主管確認。",
+          "action": "stop",
+          "target": null
+        }
+      ]
+    }
+  ]
+}
