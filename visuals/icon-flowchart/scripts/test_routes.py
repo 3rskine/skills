@@ -1,7 +1,7 @@
 """Check paired templates, semantic changes and independent role names."""
 from pathlib import Path
 from xml.etree import ElementTree as ET
-from check_routes import load, rename, svg
+from check_routes import load, rename, svg, parallel
 
 
 def reject(run):
@@ -38,3 +38,21 @@ for old,new in [('lab vault','lab other'),(' data-flow="lab vault report approve
                 ('data-node="desk"','visibility="hidden" data-node="desk"')]:
     reject(lambda:read(example.replace(old,new)))
 print('PASS',pairs,'template pairs. Detected changed producer, payload, boundary, unit, hidden node and unknown arrows.')
+
+# The same actor may receive several alternatives, but that alone gives no order.
+seq=example.replace('</svg>', '<path d="M48 8V2" marker-end="url(#tip)" data-flow="desk vault report cleared"/></svg>')
+path=['lab','desk','vault']
+ordered=seq.replace('<svg ', '<svg data-order="lab desk vault" ')
+assert read(ordered)==svg(ET.fromstring(seq),[path])
+reject(lambda:svg(ET.fromstring(example),[path]))
+reject(lambda:svg(ET.fromstring(seq),[list(reversed(path))]))
+reject(lambda:load(base/'library.json',[path]))
+reject(lambda:read(ordered.replace('marker-end="url(#tip)" data-flow="desk','data-flow="desk')))
+reject(lambda:read(ordered.replace('data-order="lab desk vault"','data-order="lab"')))
+reject(lambda:read(ordered.replace('data-order="lab desk vault"','data-order="lab z"')))
+reject(lambda:read(ordered.replace('d="M48 8V2"','display="none" d="M48 8V2"')))
+reject(lambda:read(ordered.replace('d="M48 8V2"','style="marker-end:none" d="M48 8V2"')))
+assert parallel(read(seq))==[]
+assert parallel(read(seq.replace('desk vault report cleared','lab vault report cleared')))==[('lab','vault')]
+assert svg(ET.fromstring(ordered.replace('marker-end="url(#tip)"','style="marker-end: url(#tip)"')))==read(seq)
+print('PASS ordered cases, disconnected events, missing heads and parallel alternatives.')

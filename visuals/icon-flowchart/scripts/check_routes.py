@@ -2,6 +2,7 @@
 
 A marked SVG stores data-node="id" on each visible node and
 data-flow="source sink payload condition" on each directed connector.
+Use --order A B C to require a continuous declared route through SVG states.
 This verifies declarations, not pixel geometry or translation accuracy.
 """
 import argparse
@@ -21,17 +22,22 @@ def check(test, error):
         raise ValueError(error)
 
 
-def svg(root):
+def svg(root, orders=()):
     check(root.tag.rsplit('}',1)[-1]=='svg','Expected SVG')
     nodes=set()
     edges=[]
-    def visit(item, bound=False):
+    required=list(orders)
+    arrowheads=set()
+
+    def visit(item, bound=None):
         tag=item.tag.rsplit('}',1)[-1]
         style=re.sub(r'\s+','',item.get('style','').lower())
         if (tag in ('defs','symbol','clipPath','marker','metadata','title','desc')
                 or item.get('display')=='none' or item.get('visibility')=='hidden'
                 or item.get('opacity')=='0' or 'display:none' in style or 'visibility:hidden' in style):
             return
+        if 'data-order' in item.attrib:
+            required.append(item.get('data-order').split())
         if ID in item.attrib:
             name=item.get(ID)
             check(TOKEN.fullmatch(name) and name not in nodes,'Invalid or repeated node '+name)
@@ -46,15 +52,26 @@ def svg(root):
                 tag!='g' or any(s.tag.rsplit('}',1)[-1] in ('path','line','polyline') for s in item.iter())),
                 'Attach data-flow to the actual line or connector group')
             edges.append(tuple(fields))
-            bound=True
+            bound=tuple(fields[:2])
         if any('marker-'+k in item.attrib or 'marker-'+k+':' in style for k in ('start','end')):
             check(bound,'Unmarked arrow. Declare the route on the connector or its immediate group.')
+        if bound and tag in ('path','line','polyline'):
+            local=re.findall(r'(?:^|;)marker-end:([^;]*)',style)
+            end=local[-1] if local else item.get('marker-end','').strip().lower()
+            if re.match(r"""url\(\s*['"]?#[^ '")]+['"]?\s*\)""",end):
+                arrowheads.add(bound)
         for child in item:
             visit(child,bound)
     visit(root)
     check(nodes and edges,'Mark visible nodes and connectors before checking custom SVGs')
     check({v for edge in edges for v in edge[:2]}==nodes,'Check dangling nodes or unknown destinations')
     check(len(set(edges))==len(edges),'Repeated relation. Check missing distinction or duplicated connector.')
+    for path in required:
+        check(len(path)>=2 and all(x in nodes for x in path),
+              'An ordered trace needs at least two known states: '+str(path))
+        for first,second in zip(path,path[1:]):
+            check((first,second) in arrowheads,
+                  f'Missing directed transition {first} -> {second}. Check the order and arrowhead.')
     return sorted(edges)
 
 
@@ -69,13 +86,21 @@ def template(spec):
                 return_path=spec.get('feedback',[])[:2],values=sorted(spec.get('values',[])))
 
 
-def load(path):
+def load(path, orders=()):
     raw=path.read_bytes()
     if path.suffix.lower()=='.json':
+        check(not orders,'Use --order with a marked SVG')
         return template(json.loads(raw))
     if b'<!DOCTYPE' in raw.upper() or b'<!ENTITY' in raw.upper():
         raise ValueError('Use self-contained SVGs without a DTD')
-    return svg(ET.fromstring(raw))
+    return svg(ET.fromstring(raw), orders)
+
+
+def parallel(edges):
+    """Pairs that may need a sequential trace. Legitimate fan-in stays valid."""
+    if not isinstance(edges,list):
+        return []
+    return sorted(pair for pair,n in Counter(e[:2] for e in edges).items() if n>1)
 
 
 def rename(edges,maps):
@@ -107,10 +132,15 @@ def main():
     parser.add_argument('first',type=Path)
     parser.add_argument('second',nargs='?',type=Path)
     parser.add_argument('--aliases',type=Path,help='Map the second marked SVG vocabulary to the first')
+    parser.add_argument('--order',nargs='+',action='append',default=[],metavar='NODE',
+                        help='Require one or more successive directed arrows on the first SVG')
     a=parser.parse_args()
     try:
-        first=load(a.first)
+        first=load(a.first,a.order)
         print(json.dumps(first,ensure_ascii=False))
+        for sender,receiver in parallel(first):
+            print(f'Review {sender} -> {receiver}. If one object goes through consecutive states, '
+                  'show their transition explicitly and verify with --order. Parallel messages may share endpoints.')
         if a.aliases and not a.second:
             parser.error('Aliases require a second SVG')
         if a.second:

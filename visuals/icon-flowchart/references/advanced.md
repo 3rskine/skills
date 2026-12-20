@@ -22,6 +22,16 @@ For custom SVGs place data-node on each actual actor group or label. Put data-fl
 
 A single SVG check catches omitted marker bindings, dangling nodes and duplicate relations. Pair mode compares the directed relations. Template JSON mode compares structure, value nodes and returns. For independent vocabularies use --aliases names.json to map names in the second SVG to the first, for example {"nodes":{"office":"desk"}}. Document why each pair is synonymous. Never collapse roles or change a guard. Inspect the actual arrowheads and translated text. These checks cannot establish geometry, semantic accuracy or translation equivalence.
 
+## Ordered paths
+
+If a single item passes through multiple states, pick a concrete trace before drawing. For example, a failed inspection sends a shipment into quarantine. Clearance releases that same shipment. The successful branch goes directly to release. Keep both states inside the warehouse. Show an arrow from quarantine to release labeled with the clearance event. Neither parallel inputs to the warehouse nor two unrelated end nodes encode this transition.
+
+On a custom SVG use data-node for each visible state, data-flow on the actual transition arrow with marker-end and data-order="quarantine release" on the group or SVG. Run an independent check against the intended node IDs. Use the same IDs across translations. Repeat --order for distinct paths when applicable.
+
+    python scripts/check_routes.py drawing.svg --order quarantine release
+
+The check requires each consecutive directed pair. It cannot infer chronological order, discover an undeclared missing event, or confirm that endpoints actually touch. A repeated endpoint warning prompts inspection. Distinct concurrent messages or exclusive alternatives can legitimately share endpoints. Do not add a transition between mutually exclusive events to silence a warning. Check the timeline by tracing a real object in the exported image without color or captions.
+
 ## When a template does not fit
 
 List every real entity and directed relation before changing geometry. Layer the primary flow and feedback paths. Label an edge with its verb, payload or condition. Group services by responsibility. Use a legend for dashed tool dependencies, mark only true junctions and route long connections outside the diagram. Preserve positions, distance and outages in maps and network topologies. Hold coordinates fixed between normal and failed states. Split a dense design into an overview and keyed details. Use Graphviz or an editable vector layout with actual library icons as needed. Never invent a service to fit the template.
