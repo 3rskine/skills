@@ -1,0 +1,1163 @@
+{
+  "version": 5,
+  "brief": {
+    "audience": "Newcomer familiar with a number line",
+    "intent": "Infer nearest reference then apply acceptance rule",
+    "scope": "Synthetic teaching example",
+    "takeaway": "Nearest identifies the group; the limit determines acceptance.",
+    "strategy": "Prediction, reveal, revision, transfer",
+    "acceptance": "Explain both steps for a new reading and the boundary of the example."
+  },
+  "concepts": [
+    "Number line",
+    "Absolute difference",
+    "Limit"
+  ],
+  "known_concepts": [
+    "Number line"
+  ],
+  "contract": {
+    "required_claims": [
+      "nearest",
+      "accept"
+    ],
+    "required_evidence": [
+      "E1",
+      "E2"
+    ],
+    "opening_claims": [],
+    "closing_claims": [
+      "nearest",
+      "accept"
+    ]
+  },
+  "claims": [
+    {
+      "id": "nearest",
+      "statement": "Nearest reference minimizes absolute difference",
+      "evidence": [
+        "E1"
+      ],
+      "boundary": "Synthetic rule",
+      "parent": null
+    },
+    {
+      "id": "accept",
+      "statement": "Accept only when nearest distance is within inclusive limit",
+      "evidence": [
+        "E2"
+      ],
+      "boundary": "Synthetic rule; ties unspecified",
+      "parent": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "illustration",
+      "scope": "One-dimensional lesson",
+      "source": "Synthetic references A=2 and B=8; distance is absolute difference",
+      "boundary": "Number-line illustration only; no actual system measurement"
+    },
+    {
+      "id": "E2",
+      "kind": "illustration",
+      "scope": "One-dimensional lesson",
+      "source": "Synthetic rule: accept only if minimum distance is at most 1.5",
+      "boundary": "Limit applies only to this example; ties are undefined"
+    }
+  ],
+  "threads": [
+    "Compare",
+    "Accept"
+  ],
+  "mechanism": {
+    "nodes": [
+      {
+        "id": "axis",
+        "type": "constraint",
+        "definition": "Shared numerical scale",
+        "evidence": "E1"
+      },
+      {
+        "id": "ref",
+        "type": "data",
+        "definition": "Known reference position",
+        "evidence": "E1"
+      },
+      {
+        "id": "query",
+        "type": "data",
+        "definition": "Unknown reading to compare",
+        "evidence": "E1"
+      },
+      {
+        "id": "distance",
+        "type": "process",
+        "definition": "Absolute difference",
+        "evidence": "E1"
+      },
+      {
+        "id": "threshold",
+        "type": "constraint",
+        "definition": "Maximum allowed difference",
+        "evidence": "E2"
+      },
+      {
+        "id": "decision",
+        "type": "decision",
+        "definition": "Choose nearest then apply threshold",
+        "evidence": "E2"
+      }
+    ],
+    "edges": [
+      {
+        "id": "e0",
+        "from": "axis",
+        "to": "distance",
+        "meaning": "scale",
+        "condition": "Teaching scenario",
+        "evidence": "E1",
+        "type": "comparison"
+      },
+      {
+        "id": "e1",
+        "from": "ref",
+        "to": "distance",
+        "meaning": "reference input",
+        "condition": "Teaching scenario",
+        "evidence": "E1",
+        "type": "comparison"
+      },
+      {
+        "id": "e2",
+        "from": "query",
+        "to": "distance",
+        "meaning": "query input",
+        "condition": "Teaching scenario",
+        "evidence": "E1",
+        "type": "comparison"
+      },
+      {
+        "id": "e3",
+        "from": "distance",
+        "to": "decision",
+        "meaning": "comparison",
+        "condition": "Teaching scenario",
+        "evidence": "E1",
+        "type": "comparison"
+      },
+      {
+        "id": "e4",
+        "from": "threshold",
+        "to": "decision",
+        "meaning": "acceptance criterion",
+        "condition": "Teaching scenario",
+        "evidence": "E2",
+        "type": "operation"
+      }
+    ]
+  },
+  "visual_vocabulary": [
+    {
+      "id": "axis",
+      "node": "axis",
+      "meaning": "Shared numerical scale",
+      "visual": "number line",
+      "role": "constraint"
+    },
+    {
+      "id": "ref",
+      "node": "ref",
+      "meaning": "Known reference position",
+      "visual": "circle with label",
+      "role": "data"
+    },
+    {
+      "id": "query",
+      "node": "query",
+      "meaning": "Unknown reading to compare",
+      "visual": "neutral diamond",
+      "role": "data"
+    },
+    {
+      "id": "distance",
+      "node": "distance",
+      "meaning": "Absolute difference",
+      "visual": "length annotation",
+      "role": "process"
+    },
+    {
+      "id": "threshold",
+      "node": "threshold",
+      "meaning": "Maximum allowed difference",
+      "visual": "condition text",
+      "role": "constraint"
+    },
+    {
+      "id": "decision",
+      "node": "decision",
+      "meaning": "Choose nearest then apply threshold",
+      "visual": "judgment text",
+      "role": "decision"
+    }
+  ],
+  "instances": [
+    {
+      "id": "guess:axis",
+      "semantic": "axis",
+      "page": "guess",
+      "shape": "axis"
+    },
+    {
+      "id": "guess:refA",
+      "semantic": "ref",
+      "page": "guess",
+      "shape": "N_A"
+    },
+    {
+      "id": "guess:refB",
+      "semantic": "ref",
+      "page": "guess",
+      "shape": "N_B"
+    },
+    {
+      "id": "guess:query",
+      "semantic": "query",
+      "page": "guess",
+      "shape": "N_query"
+    },
+    {
+      "id": "guess:decision",
+      "semantic": "decision",
+      "page": "guess",
+      "shape": "Instruction",
+      "absent": true
+    },
+    {
+      "id": "guess:distance",
+      "semantic": "distance",
+      "page": "guess",
+      "shape": "F_left",
+      "absent": true
+    },
+    {
+      "id": "near:axis",
+      "semantic": "axis",
+      "page": "near",
+      "shape": "axis"
+    },
+    {
+      "id": "near:refA",
+      "semantic": "ref",
+      "page": "near",
+      "shape": "N_A"
+    },
+    {
+      "id": "near:refB",
+      "semantic": "ref",
+      "page": "near",
+      "shape": "N_B"
+    },
+    {
+      "id": "near:query",
+      "semantic": "query",
+      "page": "near",
+      "shape": "N_query"
+    },
+    {
+      "id": "near:decision",
+      "semantic": "decision",
+      "page": "near",
+      "shape": "Instruction"
+    },
+    {
+      "id": "near:distance",
+      "semantic": "distance",
+      "page": "near",
+      "shape": "F_left"
+    },
+    {
+      "id": "edge:axis",
+      "semantic": "axis",
+      "page": "edge",
+      "shape": "axis"
+    },
+    {
+      "id": "edge:refA",
+      "semantic": "ref",
+      "page": "edge",
+      "shape": "N_A"
+    },
+    {
+      "id": "edge:refB",
+      "semantic": "ref",
+      "page": "edge",
+      "shape": "N_B"
+    },
+    {
+      "id": "edge:query",
+      "semantic": "query",
+      "page": "edge",
+      "shape": "N_query"
+    },
+    {
+      "id": "edge:decision",
+      "semantic": "decision",
+      "page": "edge",
+      "shape": "Instruction",
+      "absent": true
+    },
+    {
+      "id": "edge:distance",
+      "semantic": "distance",
+      "page": "edge",
+      "shape": "F_left",
+      "absent": true
+    },
+    {
+      "id": "edge:threshold",
+      "semantic": "threshold",
+      "page": "edge",
+      "shape": "Condition"
+    },
+    {
+      "id": "reject:axis",
+      "semantic": "axis",
+      "page": "reject",
+      "shape": "axis"
+    },
+    {
+      "id": "reject:refA",
+      "semantic": "ref",
+      "page": "reject",
+      "shape": "N_A"
+    },
+    {
+      "id": "reject:refB",
+      "semantic": "ref",
+      "page": "reject",
+      "shape": "N_B"
+    },
+    {
+      "id": "reject:query",
+      "semantic": "query",
+      "page": "reject",
+      "shape": "N_query"
+    },
+    {
+      "id": "reject:decision",
+      "semantic": "decision",
+      "page": "reject",
+      "shape": "Instruction"
+    },
+    {
+      "id": "reject:distance",
+      "semantic": "distance",
+      "page": "reject",
+      "shape": "F_left"
+    },
+    {
+      "id": "reject:threshold",
+      "semantic": "threshold",
+      "page": "reject",
+      "shape": "Condition"
+    },
+    {
+      "id": "check:axis",
+      "semantic": "axis",
+      "page": "check",
+      "shape": "axis"
+    },
+    {
+      "id": "check:refA",
+      "semantic": "ref",
+      "page": "check",
+      "shape": "N_A"
+    },
+    {
+      "id": "check:refB",
+      "semantic": "ref",
+      "page": "check",
+      "shape": "N_B"
+    },
+    {
+      "id": "check:query",
+      "semantic": "query",
+      "page": "check",
+      "shape": "N_query"
+    },
+    {
+      "id": "check:decision",
+      "semantic": "decision",
+      "page": "check",
+      "shape": "Instruction",
+      "absent": true
+    },
+    {
+      "id": "check:distance",
+      "semantic": "distance",
+      "page": "check",
+      "shape": "F_left",
+      "absent": true
+    },
+    {
+      "id": "check:threshold",
+      "semantic": "threshold",
+      "page": "check",
+      "shape": "Condition"
+    },
+    {
+      "id": "close:axis",
+      "semantic": "axis",
+      "page": "close",
+      "shape": "axis"
+    },
+    {
+      "id": "close:refA",
+      "semantic": "ref",
+      "page": "close",
+      "shape": "N_A"
+    },
+    {
+      "id": "close:refB",
+      "semantic": "ref",
+      "page": "close",
+      "shape": "N_B"
+    },
+    {
+      "id": "close:query",
+      "semantic": "query",
+      "page": "close",
+      "shape": "N_query"
+    },
+    {
+      "id": "close:decision",
+      "semantic": "decision",
+      "page": "close",
+      "shape": "Instruction"
+    },
+    {
+      "id": "close:distance",
+      "semantic": "distance",
+      "page": "close",
+      "shape": "F_left"
+    },
+    {
+      "id": "close:threshold",
+      "semantic": "threshold",
+      "page": "close",
+      "shape": "Condition"
+    }
+  ],
+  "segments": [
+    {
+      "id": "S1",
+      "question": "How do we identify the nearest reference?",
+      "thread": "Compare",
+      "answer": "7 is 1 from B and 5 from A",
+      "test": "Point to the distance from the reading to each reference",
+      "transfer": "Change reading to 4.5"
+    },
+    {
+      "id": "S2",
+      "question": "Is the original judgment sufficient with a distance limit?",
+      "thread": "Accept",
+      "answer": "4.5 is nearer A, but exceeds the distance limit",
+      "test": "Can we always accept the nearest? Give a counterexample.",
+      "transfer": "Change to 3.5",
+      "revises": "S1",
+      "revision": "Ranking remains valid; acceptance requires checking the limit."
+    },
+    {
+      "id": "S3",
+      "question": "Is equality at the limit acceptable?",
+      "thread": "Accept",
+      "answer": "Find the nearest reference, then check the distance limit",
+      "test": "Explain the difference between strictly less than and at most",
+      "transfer": "Change to strictly less than; reconsider 3.5"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "A",
+      "pages": [
+        "guess",
+        "near"
+      ],
+      "entry": "guess",
+      "entry_claims": [],
+      "question": "How do we compare distances?"
+    },
+    {
+      "id": "B",
+      "pages": [
+        "edge",
+        "reject",
+        "check",
+        "close"
+      ],
+      "entry": "edge",
+      "entry_claims": [],
+      "question": "How does a limit affect acceptance?"
+    }
+  ],
+  "pages": [
+    {
+      "id": "guess",
+      "chapter": "A",
+      "role": "required",
+      "title": "Reading 7: which reference is closer?",
+      "slide_id": 256,
+      "clicks": 0,
+      "visible_tokens": [
+        "Reading 7: which reference is closer?",
+        "Teaching illustration"
+      ],
+      "note_tokens": [
+        "choose using distance"
+      ]
+    },
+    {
+      "id": "near",
+      "chapter": "A",
+      "role": "required",
+      "title": "7 is 1 from B and 5 from A",
+      "slide_id": 257,
+      "clicks": 0,
+      "visible_tokens": [
+        "7 is 1 from B and 5 from A",
+        "Teaching illustration"
+      ],
+      "note_tokens": [
+        "B is closer"
+      ]
+    },
+    {
+      "id": "edge",
+      "chapter": "B",
+      "role": "required",
+      "title": "Change to 4.5. Can we accept it directly?",
+      "slide_id": 258,
+      "clicks": 0,
+      "visible_tokens": [
+        "Change to 4.5. Can we accept it directly?",
+        "Teaching illustration"
+      ],
+      "note_tokens": [
+        "distance must not exceed"
+      ]
+    },
+    {
+      "id": "reject",
+      "chapter": "B",
+      "role": "required",
+      "title": "4.5 is nearer A, but exceeds the distance limit",
+      "slide_id": 259,
+      "clicks": 0,
+      "visible_tokens": [
+        "4.5 is nearer A, but exceeds the distance limit",
+        "Teaching illustration"
+      ],
+      "note_tokens": [
+        "review it"
+      ]
+    },
+    {
+      "id": "check",
+      "chapter": "B",
+      "role": "required",
+      "title": "Change to 3.5. Can we accept this reading?",
+      "slide_id": 260,
+      "clicks": 0,
+      "visible_tokens": [
+        "Change to 3.5. Can we accept this reading?",
+        "Teaching illustration"
+      ],
+      "note_tokens": [
+        "Try one last reading"
+      ]
+    },
+    {
+      "id": "close",
+      "chapter": "B",
+      "role": "close",
+      "title": "Find the nearest reference, then check the distance limit",
+      "slide_id": 261,
+      "clicks": 0,
+      "visible_tokens": [
+        "Find the nearest reference, then check the distance limit",
+        "Teaching illustration"
+      ],
+      "note_tokens": [
+        "the limit tells us whether to accept"
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "page": "guess",
+      "click": 0,
+      "phase": "predict",
+      "delta": "Predict before showing distances and answer",
+      "focus": "Two references and the unknown point",
+      "say": "There are two references on this scale, A at 2 and B at 8. Now a reading of 7 arrives. Ignore color, choose using distance and explain why.",
+      "clue": "Reading and both references on the scale",
+      "visible": [
+        "A",
+        "B",
+        "Reading"
+      ],
+      "withhold": [
+        "Answer",
+        "Distance segments"
+      ],
+      "id": "frame-guess",
+      "visible_instances": [
+        "guess:axis",
+        "guess:refA",
+        "guess:refB",
+        "guess:query"
+      ],
+      "required_clues": [
+        "guess:axis",
+        "guess:refA",
+        "guess:refB",
+        "guess:query"
+      ],
+      "withheld_instances": [
+        "guess:decision",
+        "guess:distance"
+      ],
+      "bindings": [
+        {
+          "instance": "guess:axis",
+          "semantic": "axis"
+        },
+        {
+          "instance": "guess:refA",
+          "semantic": "ref"
+        },
+        {
+          "instance": "guess:refB",
+          "semantic": "ref"
+        },
+        {
+          "instance": "guess:query",
+          "semantic": "query"
+        }
+      ],
+      "events": [
+        {
+          "action": "use",
+          "concept": "Number line"
+        },
+        {
+          "action": "define",
+          "concept": "Absolute difference"
+        }
+      ],
+      "segment": "S1",
+      "evidence": [
+        "E1"
+      ],
+      "claims": [],
+      "example_label": "Teaching illustration"
+    },
+    {
+      "page": "near",
+      "click": 0,
+      "phase": "reveal",
+      "delta": "Choose the nearest by distance, then ask whether it is acceptable",
+      "focus": "Two distances on the same scale",
+      "say": "Look at the distances: 7 is 5 from A and only 1 from B, so B is closer. But can we always assign a reading to the nearest group?",
+      "opens": [
+        "Accept?"
+      ],
+      "id": "frame-near",
+      "visible_instances": [
+        "near:axis",
+        "near:refA",
+        "near:refB",
+        "near:query",
+        "near:decision",
+        "near:distance"
+      ],
+      "required_clues": [
+        "near:axis",
+        "near:refA",
+        "near:refB",
+        "near:query"
+      ],
+      "withheld_instances": [],
+      "bindings": [
+        {
+          "instance": "near:axis",
+          "semantic": "axis"
+        },
+        {
+          "instance": "near:refA",
+          "semantic": "ref"
+        },
+        {
+          "instance": "near:refB",
+          "semantic": "ref"
+        },
+        {
+          "instance": "near:query",
+          "semantic": "query"
+        },
+        {
+          "instance": "near:decision",
+          "semantic": "decision"
+        },
+        {
+          "instance": "near:distance",
+          "semantic": "distance"
+        }
+      ],
+      "events": [
+        {
+          "action": "use",
+          "concept": "Number line"
+        },
+        {
+          "action": "use",
+          "concept": "Absolute difference"
+        }
+      ],
+      "segment": "S1",
+      "evidence": [
+        "E1"
+      ],
+      "claims": [
+        "nearest"
+      ],
+      "example_label": "Teaching illustration"
+    },
+    {
+      "page": "edge",
+      "click": 0,
+      "phase": "predict",
+      "delta": "Keep both references; change the reading and add a limit",
+      "focus": "Original reference positions and new limit",
+      "say": "Add one rule: distance must not exceed 1.5. Change the reading to 4.5. Find the nearest reference, then decide whether the reading can be accepted.",
+      "clue": "Absolute difference and 1.5 limit",
+      "visible": [
+        "A",
+        "B",
+        "Reading",
+        "Limit"
+      ],
+      "withhold": [
+        "Answer",
+        "Distance segments"
+      ],
+      "id": "frame-edge",
+      "visible_instances": [
+        "edge:axis",
+        "edge:refA",
+        "edge:refB",
+        "edge:query",
+        "edge:threshold"
+      ],
+      "required_clues": [
+        "edge:axis",
+        "edge:refA",
+        "edge:refB",
+        "edge:query",
+        "edge:threshold"
+      ],
+      "withheld_instances": [
+        "edge:decision",
+        "edge:distance"
+      ],
+      "bindings": [
+        {
+          "instance": "edge:axis",
+          "semantic": "axis"
+        },
+        {
+          "instance": "edge:refA",
+          "semantic": "ref"
+        },
+        {
+          "instance": "edge:refB",
+          "semantic": "ref"
+        },
+        {
+          "instance": "edge:query",
+          "semantic": "query"
+        },
+        {
+          "instance": "edge:threshold",
+          "semantic": "threshold"
+        }
+      ],
+      "events": [
+        {
+          "action": "use",
+          "concept": "Number line"
+        },
+        {
+          "action": "use",
+          "concept": "Absolute difference"
+        },
+        {
+          "action": "define",
+          "concept": "Limit"
+        }
+      ],
+      "segment": "S2",
+      "evidence": [
+        "E1",
+        "E2"
+      ],
+      "claims": [],
+      "example_label": "Teaching illustration"
+    },
+    {
+      "page": "reject",
+      "click": 0,
+      "phase": "reveal",
+      "delta": "Revise the prior judgment to allow rejecting both groups",
+      "focus": "Nearest distance and limit",
+      "say": "The distances are 2.5 to A and 3.5 to B. A is closer, but even the smallest distance exceeds 1.5. Reject this reading for now and review it.",
+      "resolves": [
+        "Accept?"
+      ],
+      "id": "frame-reject",
+      "visible_instances": [
+        "reject:axis",
+        "reject:refA",
+        "reject:refB",
+        "reject:query",
+        "reject:threshold",
+        "reject:decision",
+        "reject:distance"
+      ],
+      "required_clues": [
+        "reject:axis",
+        "reject:refA",
+        "reject:refB",
+        "reject:query",
+        "reject:threshold"
+      ],
+      "withheld_instances": [],
+      "bindings": [
+        {
+          "instance": "reject:axis",
+          "semantic": "axis"
+        },
+        {
+          "instance": "reject:refA",
+          "semantic": "ref"
+        },
+        {
+          "instance": "reject:refB",
+          "semantic": "ref"
+        },
+        {
+          "instance": "reject:query",
+          "semantic": "query"
+        },
+        {
+          "instance": "reject:threshold",
+          "semantic": "threshold"
+        },
+        {
+          "instance": "reject:decision",
+          "semantic": "decision"
+        },
+        {
+          "instance": "reject:distance",
+          "semantic": "distance"
+        }
+      ],
+      "events": [
+        {
+          "action": "use",
+          "concept": "Number line"
+        },
+        {
+          "action": "use",
+          "concept": "Absolute difference"
+        },
+        {
+          "action": "use",
+          "concept": "Limit"
+        }
+      ],
+      "segment": "S2",
+      "evidence": [
+        "E1",
+        "E2"
+      ],
+      "claims": [
+        "nearest",
+        "accept"
+      ],
+      "example_label": "Teaching illustration"
+    },
+    {
+      "page": "check",
+      "click": 0,
+      "phase": "predict",
+      "delta": "New example: test equality at the limit",
+      "focus": "Unknown point; both reference positions stay fixed",
+      "say": "Try one last reading, 3.5. The rule remains distance at most 1.5. Select the nearest reference, then decide whether to accept.",
+      "clue": "Absolute difference and 1.5 limit",
+      "visible": [
+        "A",
+        "B",
+        "Reading",
+        "Limit"
+      ],
+      "withhold": [
+        "Answer",
+        "Distance segments"
+      ],
+      "id": "frame-check",
+      "visible_instances": [
+        "check:axis",
+        "check:refA",
+        "check:refB",
+        "check:query",
+        "check:threshold"
+      ],
+      "required_clues": [
+        "check:axis",
+        "check:refA",
+        "check:refB",
+        "check:query",
+        "check:threshold"
+      ],
+      "withheld_instances": [
+        "check:decision",
+        "check:distance"
+      ],
+      "bindings": [
+        {
+          "instance": "check:axis",
+          "semantic": "axis"
+        },
+        {
+          "instance": "check:refA",
+          "semantic": "ref"
+        },
+        {
+          "instance": "check:refB",
+          "semantic": "ref"
+        },
+        {
+          "instance": "check:query",
+          "semantic": "query"
+        },
+        {
+          "instance": "check:threshold",
+          "semantic": "threshold"
+        }
+      ],
+      "events": [
+        {
+          "action": "use",
+          "concept": "Number line"
+        },
+        {
+          "action": "use",
+          "concept": "Absolute difference"
+        },
+        {
+          "action": "use",
+          "concept": "Limit"
+        }
+      ],
+      "segment": "S3",
+      "evidence": [
+        "E1",
+        "E2"
+      ],
+      "claims": [],
+      "example_label": "Teaching illustration"
+    },
+    {
+      "page": "close",
+      "click": 0,
+      "phase": "reveal",
+      "delta": "Explain the boundary and close the ranking and acceptance questions",
+      "focus": "Boundary and conclusion",
+      "say": "3.5 is exactly 1.5 from A, meeting the inclusive limit, so accept it into group A. Nearest tells us which group; the limit tells us whether to accept.",
+      "id": "frame-close",
+      "visible_instances": [
+        "close:axis",
+        "close:refA",
+        "close:refB",
+        "close:query",
+        "close:threshold",
+        "close:decision",
+        "close:distance"
+      ],
+      "required_clues": [
+        "close:axis",
+        "close:refA",
+        "close:refB",
+        "close:query",
+        "close:threshold"
+      ],
+      "withheld_instances": [],
+      "bindings": [
+        {
+          "instance": "close:axis",
+          "semantic": "axis"
+        },
+        {
+          "instance": "close:refA",
+          "semantic": "ref"
+        },
+        {
+          "instance": "close:refB",
+          "semantic": "ref"
+        },
+        {
+          "instance": "close:query",
+          "semantic": "query"
+        },
+        {
+          "instance": "close:threshold",
+          "semantic": "threshold"
+        },
+        {
+          "instance": "close:decision",
+          "semantic": "decision"
+        },
+        {
+          "instance": "close:distance",
+          "semantic": "distance"
+        }
+      ],
+      "events": [
+        {
+          "action": "use",
+          "concept": "Number line"
+        },
+        {
+          "action": "use",
+          "concept": "Absolute difference"
+        },
+        {
+          "action": "use",
+          "concept": "Limit"
+        }
+      ],
+      "closes_threads": [
+        "Compare",
+        "Accept"
+      ],
+      "segment": "S3",
+      "evidence": [
+        "E1",
+        "E2"
+      ],
+      "claims": [
+        "nearest",
+        "accept"
+      ],
+      "example_label": "Teaching illustration"
+    }
+  ],
+  "hubs": [],
+  "navigation": [],
+  "routes": [
+    {
+      "id": "lesson",
+      "kind": "complete",
+      "limit_seconds": 90,
+      "reserve_seconds": 10,
+      "required_claims": [],
+      "required_evidence": [],
+      "required_pages": [
+        "guess",
+        "near",
+        "edge",
+        "reject",
+        "check",
+        "close"
+      ],
+      "visits": [
+        {
+          "id": "lesson-1",
+          "page": "guess",
+          "frames": [
+            "frame-guess"
+          ],
+          "seconds": 14,
+          "say": "There are two references on this scale, A at 2 and B at 8. Now a reading of 7 arrives. Ignore color, choose using distance and explain why.",
+          "cue": "Pause two seconds, then advance",
+          "action": "next",
+          "target": "near",
+          "speech_seconds": 12
+        },
+        {
+          "id": "lesson-2",
+          "page": "near",
+          "frames": [
+            "frame-near"
+          ],
+          "seconds": 13,
+          "say": "Look at the distances: 7 is 5 from A and only 1 from B, so B is closer. But can we always assign a reading to the nearest group?",
+          "cue": "Advance after speaking",
+          "action": "next",
+          "target": "edge"
+        },
+        {
+          "id": "lesson-3",
+          "page": "edge",
+          "frames": [
+            "frame-edge"
+          ],
+          "seconds": 14,
+          "say": "Add one rule: distance must not exceed 1.5. Change the reading to 4.5. Find the nearest reference, then decide whether the reading can be accepted.",
+          "cue": "Pause two seconds, then advance",
+          "action": "next",
+          "target": "reject"
+        },
+        {
+          "id": "lesson-4",
+          "page": "reject",
+          "frames": [
+            "frame-reject"
+          ],
+          "seconds": 14,
+          "say": "The distances are 2.5 to A and 3.5 to B. A is closer, but even the smallest distance exceeds 1.5. Reject this reading for now and review it.",
+          "cue": "Advance after speaking",
+          "action": "next",
+          "target": "check"
+        },
+        {
+          "id": "lesson-5",
+          "page": "check",
+          "frames": [
+            "frame-check"
+          ],
+          "seconds": 11,
+          "say": "Try one last reading, 3.5. The rule remains distance at most 1.5. Select the nearest reference, then decide whether to accept.",
+          "cue": "Pause two seconds, then advance",
+          "action": "next",
+          "target": "close"
+        },
+        {
+          "id": "lesson-6",
+          "page": "close",
+          "frames": [
+            "frame-close"
+          ],
+          "seconds": 13,
+          "say": "3.5 is exactly 1.5 from A, meeting the inclusive limit, so accept it into group A. Nearest tells us which group; the limit tells us whether to accept.",
+          "cue": "Stay on this slide",
+          "action": "stop",
+          "target": null
+        }
+      ]
+    }
+  ]
+}

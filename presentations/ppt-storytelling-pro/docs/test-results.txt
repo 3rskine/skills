@@ -1,0 +1,101 @@
+PASS lesson
+PASS product
+PASS starter
+PASS route arithmetic
+PASS generated presenter playbook matches plan
+PASS ('VERSION', [{'code': 'VERSION', 'message': '4'}])
+PASS ('BRIEF', [{'code': 'BRIEF', 'message': 'audience/intent/scope/takeaway/strategy/acceptance'}])
+PASS ('DUPLICATE_ID', [{'code': 'DUPLICATE_ID', 'message': 'claims'}])
+PASS ('CLAIM_CYCLE', [{'code': 'CLAIM_CYCLE', 'message': 'ask'}, {'code': 'CLAIM_CYCLE', 'message': 'value'}, {'code': 'CLAIM_CYCLE', 'message': 'cost'}, {'code': 'CLAIM_CYCLE', 'message': 'validation'}, {'code': 'CLAIM_CYCLE', 'message': 'safety'}, {'code': 'CLAIM_CYCLE', 'message': 'funnel'}, {'code': 'CLAIM_CYCLE', 'message': 'upside'}, {'code': 'CLAIM_CYCLE', 'message': 'scope'}, {'code': 'CLAIM_CYCLE', 'message': 'diagnostics'}, {'code': 'CLAIM_CYCLE', 'message': 'policy'}])
+PASS ('CLAIM_NO_EVIDENCE', [{'code': 'CLAIM_NO_EVIDENCE', 'message': 'ask'}])
+PASS ('EVIDENCE_FIELDS', [{'code': 'EVIDENCE_FIELDS', 'message': 'E01'}])
+PASS ('CONTRACT', [{'code': 'CONTRACT', 'message': 'required/open/close'}])
+PASS ('CHAPTER_CONTIGUITY', [{'code': 'CHAPTER_CONTIGUITY', 'message': 'value'}, {'code': 'ENTRY_PAGE', 'message': 'value'}, {'code': 'ZOOM_COVERAGE', 'message': 'S02-zoom-S03'}])
+PASS ('CHAPTER_OWNER', [{'code': 'CHAPTER_OWNER', 'message': 'S05'}])
+PASS ('ENTRY_COVERAGE', [{'code': 'ENTRY_COVERAGE', 'message': 'value'}, {'code': 'ENTRY_VISIT_COVERAGE', 'message': '2min:2min-2'}, {'code': 'ROUTE_COVERAGE', 'message': '2min'}, {'code': 'ENTRY_VISIT_COVERAGE', 'message': '5min:5min-3'}, {'code': 'ROUTE_COVERAGE', 'message': '5min'}])
+PASS ('OPENING_COVERAGE', [{'code': 'ROUTE_COVERAGE', 'message': '30s'}, {'code': 'OPENING_COVERAGE', 'message': '30s'}, {'code': 'OPENING_COVERAGE', 'message': '2min'}, {'code': 'OPENING_COVERAGE', 'message': '5min'}])
+PASS ('CLOSING_COVERAGE', [{'code': 'ENTRY_COVERAGE', 'message': 'close'}, {'code': 'ENTRY_VISIT_COVERAGE', 'message': '30s:30s-2'}, {'code': 'CLOSING_COVERAGE', 'message': '30s'}, {'code': 'ENTRY_VISIT_COVERAGE', 'message': '2min:2min-8'}, {'code': 'CLOSING_COVERAGE', 'message': '2min'}, {'code': 'ENTRY_VISIT_COVERAGE', 'message': '5min:5min-13'}, {'code': 'CLOSING_COVERAGE', 'message': '5min'}])
+PASS ('FRAME_CLAIM_EVIDENCE', [{'code': 'FRAME_CLAIM_EVIDENCE', 'message': 'FS01:value'}])
+PASS ('ROUTE_COVERAGE', [{'code': 'ROUTE_COVERAGE', 'message': '30s'}])
+PASS ('REQUIRED_EVIDENCE_MISSING', [{'code': 'REQUIRED_EVIDENCE_MISSING', 'message': '30s'}])
+PASS ('HUB_CUES', [{'code': 'HUB_CUES', 'message': 'deep'}])
+PASS ('INDISTINGUISHABLE_HUBS', [{'code': 'INDISTINGUISHABLE_HUBS', 'message': 'quick'}, {'code': 'INDISTINGUISHABLE_HUBS', 'message': 'deep'}])
+PASS ('HUB_ANCHORS', [{'code': 'HUB_ANCHORS', 'message': 'quick'}, {'code': 'HUB_ANCHORS', 'message': 'deep'}])
+PASS ('EARLY_EXIT', [{'code': 'EARLY_EXIT', 'message': 'S08->S02'}])
+PASS ('ZOOM_COVERAGE', [{'code': 'ZOOM_COVERAGE', 'message': 'S02-zoom-S03'}, {'code': 'SECTION_NEXT', 'message': '5min:5min-3'}, {'code': 'STACK_POSITION', 'message': '5min:5min-4'}])
+PASS ('NAV_EDGE_USE', [{'code': 'NAV_EDGE_USE', 'message': '2min:2min-1'}, {'code': 'NAV_RETURN', 'message': '2min:2min-2'}])
+PASS ('VISIT_TARGET', [{'code': 'VISIT_TARGET', 'message': '30s:30s-1'}, {'code': 'NAV_EDGE_USE', 'message': '30s:30s-1'}])
+PASS ('NAV_STOP', [{'code': 'NAV_STOP', 'message': '2min:2min-2'}, {'code': 'STACK_POSITION', 'message': '2min:2min-3'}, {'code': 'STACK_POSITION', 'message': '2min:2min-5'}, {'code': 'STACK_POSITION', 'message': '2min:2min-7'}, {'code': 'LINK_ROUTE', 'message': '2min:2min-7'}, {'code': 'STACK_POSITION', 'message': '2min:2min-8'}, {'code': 'NAV_STOP', 'message': '2min:2min-8'}, {'code': 'NAV_STOP', 'message': '2min'}])
+PASS ('SECTION_NEXT', [{'code': 'VISIT_TARGET', 'message': '5min:5min-3'}, {'code': 'SECTION_NEXT', 'message': '5min:5min-3'}])
+PASS ('TIME_OVER', [{'code': 'TIME_OVER', 'message': '30s'}])
+PASS ('TIME_BUDGET', [{'code': 'TIME_BUDGET', 'message': '30s'}])
+PASS ('REPLAY', [{'code': 'REPLAY', 'message': '2min:2min-3'}])
+PASS ('REQUIRED_PAGE_MISSING', [{'code': 'REQUIRED_PAGE_MISSING', 'message': '30s'}])
+PASS ('VISIT_FRAME_PAGE', [{'code': 'VISIT_FRAME_ORDER', 'message': '2min:2min-2'}, {'code': 'INVALID_RESUME', 'message': '2min:2min-2'}, {'code': 'VISIT_FRAME_PAGE', 'message': '2min:2min-2'}, {'code': 'ENTRY_VISIT_COVERAGE', 'message': '2min:2min-2'}, {'code': 'ROUTE_COVERAGE', 'message': '2min'}])
+PASS ('MECHANISM_ENDPOINT', [{'code': 'MECHANISM_ENDPOINT', 'message': 'edge0'}])
+PASS ('SEMANTIC_DRIFT', [{'code': 'SEMANTIC_DRIFT', 'message': 'FS01'}])
+PASS ('FRAME_BINDINGS', [{'code': 'FRAME_BINDINGS', 'message': 'FS01'}])
+PASS ('INSTANCE', [{'code': 'INSTANCE', 'message': 'S01:closeout'}, {'code': 'SEMANTIC_DRIFT', 'message': 'FS01'}])
+PASS ('FRAME_CLICK_ORDER', [{'code': 'FRAME_CLICK_ORDER', 'message': 'S01'}])
+PASS ('LIFECYCLE_ACTION', [{'code': 'LIFECYCLE_ACTION', 'message': 'FS01'}])
+PASS ('UNKNOWN_CLAIM', [{'code': 'UNKNOWN_CLAIM', 'message': 'FS01'}, {'code': 'INVALID_SCHEMA', 'message': "'invalid'"}])
+PASS ('UNREACHABLE_PAGE', [{'code': 'UNREACHABLE_PAGE', 'message': 'S02'}, {'code': 'UNREACHABLE_PAGE', 'message': 'S04'}, {'code': 'UNREACHABLE_PAGE', 'message': 'S06'}, {'code': 'UNREACHABLE_PAGE', 'message': 'S08'}, {'code': 'UNREACHABLE_PAGE', 'message': 'S09'}])
+PASS ('VISIT_ID', [{'code': 'VISIT_ID', 'message': '2min:30s-1'}])
+PASS ('NAV_STOP', [{'code': 'NAV_NEXT', 'message': '30s:30s-2'}, {'code': 'NAV_STOP', 'message': '30s'}])
+PASS ('EVENT_UNDEFINED', [{'code': 'EVENT_UNDEFINED', 'message': 'lesson:lesson-1:Absolute difference'}])
+PASS ('MISSING_CLUE', [{'code': 'MISSING_CLUE', 'message': 'frame-guess'}, {'code': 'FRAME_BINDINGS', 'message': 'frame-guess'}])
+PASS ('VISIBLE_ANSWER', [{'code': 'VISIBLE_ANSWER', 'message': 'frame-guess'}, {'code': 'VISIBLE_ABSENT', 'message': 'frame-guess'}, {'code': 'FRAME_BINDINGS', 'message': 'frame-guess'}])
+PASS ('UNCLOSED_THREAD', [{'code': 'UNCLOSED_THREAD', 'message': 'lesson'}])
+PASS ('UNLABELLED_EXAMPLE', [{'code': 'UNLABELLED_EXAMPLE', 'message': 'frame-guess'}])
+PASS ('FRAME_INSTANCE_PAGE', [{'code': 'FRAME_INSTANCE_PAGE', 'message': 'frame-guess'}, {'code': 'FRAME_BINDINGS', 'message': 'frame-guess'}])
+PASS ('PREDICT_CLUES', [{'code': 'PREDICT_CLUES', 'message': 'frame-guess'}])
+PASS ('NAV_NEXT', [{'code': 'VISIT_TARGET', 'message': 'lesson:lesson-1'}, {'code': 'NAV_NEXT', 'message': 'lesson:lesson-1'}])
+PASS ('CROSS_SCOPE_COMPARISON', [{'code': 'CROSS_SCOPE_COMPARISON', 'message': 'frame-edge'}])
+PASS ('ILLUSTRATION_MIXES_MEASURED', [{'code': 'ILLUSTRATION_MIXES_MEASURED', 'message': 'frame-edge'}])
+PASS ('BUNDLED_CAUSE', [{'code': 'BUNDLED_CAUSE', 'message': 'frame-edge'}])
+PASS ('QUESTION_ORDER', [{'code': 'QUESTION_ORDER', 'message': 'lesson:lesson-1'}])
+PASS ('EVENT_UNDEFINED', [{'code': 'EVENT_UNDEFINED', 'message': '30s:30s-1:on-time closeout'}, {'code': 'EVENT_UNDEFINED', 'message': '2min:2min-1:on-time closeout'}, {'code': 'EVENT_UNDEFINED', 'message': '2min:2min-2:on-time closeout'}, {'code': 'EVENT_UNDEFINED', 'message': '2min:2min-3:on-time closeout'}, {'code': 'EVENT_UNDEFINED', 'message': '2min:2min-5:on-time closeout'}, {'code': 'EVENT_UNDEFINED', 'message': '2min:2min-7:on-time closeout'}, {'code': 'EVENT_UNDEFINED', 'message': '5min:5min-1:on-time closeout'}, {'code': 'EVENT_UNDEFINED', 'message': '5min:5min-3:on-time closeout'}, {'code': 'EVENT_UNDEFINED', 'message': '5min:5min-4:on-time closeout'}, {'code': 'EVENT_UNDEFINED', 'message': '5min:5min-10:on-time closeout'}])
+PASS ('declared abort', {'structural_status': 'PASS', 'route_seconds': {'30s': 27, '2min': 111, '5min': 251, 'interruption': 223}, 'issues': [], 'scope': 'v5 declarations; no semantic, visual, human or runtime acceptance implied'})
+58 unified plan checks passed
+PASS actual lesson matches v5
+PASS actual product matches v5
+PASS actual six native zooms
+PASS five native sections
+PASS SLIDE_TEXT
+PASS NOTE_TEXT
+PASS CLICK_COUNT
+PASS SLIDE_ID
+PASS script drift
+PASS label drift
+PASS object anchor drift
+PASS forbidden phrase in actual title/notes
+PASS forbidden phrase in actual title/notes
+PASS forbidden phrase in visit speech
+PASS PHYSICAL_NUMBER
+PASS MISSING_NUMBER
+PASS ANIMATION_TARGET
+PASS ZOOM_TARGET
+PASS local edit comparison
+PASS actual deep cue removed
+PASS actual intermediate return removed
+PASS actual native return flag changed
+22 artifact checks passed
+PASS reviewed public asset inventory
+PASS injected embedded media rejected
+PASS injected external relationship rejected
+PASS unexpected standalone asset rejected
+4 public asset regression checks passed
+PASS scripts/validate_depth.py retired
+PASS scripts/plan_v4.py retired
+PASS templates/depth-contract.json retired
+PASS templates/lesson-v4.json retired
+PASS templates/lesson.json retired
+PASS templates/plan-example.json retired
+PASS examples/product-proposal/routes.json retired
+PASS examples/product-proposal/depth-contract.json retired
+PASS Markdown local links resolve
+PASS skill version
+PASS examples/lesson/plan.json
+PASS examples/product-proposal/plan.json
+12 package checks passed
+All v5 suites completed. No desktop playback or human validation implied.

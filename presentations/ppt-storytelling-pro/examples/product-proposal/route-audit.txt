@@ -1,0 +1,4 @@
+30s 27 seconds: PASS
+2min 111 seconds: PASS
+5min 251 seconds: PASS
+10 slides / 5 sections / 3 native Slide Zoom / 3 native Section Zoom / all return flags and manual links: PASS

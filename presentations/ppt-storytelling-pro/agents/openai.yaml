@@ -1,0 +1,4 @@
+interface:
+  display_name: PPT Storytelling Pro
+  short_description: Design understanding-first presentations and validate the actual deliverable.
+  default_prompt: Use $ppt-storytelling-pro to plan and create or review my presentation, starting from audience understanding and evidence; design multiple complete decision depths when useful.

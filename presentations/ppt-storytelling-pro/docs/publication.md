@@ -1,0 +1,8 @@
+# Public contributions and provenance
+
+- The official Skill is distributed within the categorized Skills repository. Follow its root MIT license for original project material.
+- The Fieldwork exemplar is an independently authored fictional maintenance app, synthetic funnel, scenario estimates, original editable UI concepts and proposed experiment. It does not use lecture case figures, lecture assets or actual customer data.
+- No private workshop recording, transcript, photo, instructor slide reconstruction or private project deck is distributed. Methodological acknowledgments appear in [origins](../references/origins.md); acknowledgment is not endorsement.
+- Review new assets for source, redistribution rights, personal data, hidden objects, masters and notes. Run `python3 scripts/audit_public_assets.py` before commits. The manifest records hashes but cannot establish rights or confidentiality.
+- Never automatically regenerate the binary allowlist from unreviewed files. Review changed renderings and OOXML parts before updating hashes.
+- Run `python3 tests/run_all.py`. Structural regression results do not establish real PowerPoint playback, audience comprehension or cross-agent quality.

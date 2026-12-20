@@ -10,11 +10,18 @@
 |---|---|
 | [word-report](documents/word-report/) | 整理 Word 報告：依讀者任務重構內容、設計圖解、比對前後稿，逐頁驗收後交付 Word 與 PDF |
 
+### presentations：簡報與敘事設計
+
+| Skill | 用途 |
+|---|---|
+| [ppt-storytelling-pro](presentations/ppt-storytelling-pro/) | 以觀眾理解與決策為核心，規劃論點、證據、機制、視覺敘事與多深度 PowerPoint 播放路徑，並驗證實際交付物（v1.0.0） |
+
 ## 安裝
 
 ```bash
 git clone https://github.com/3rskine/skills
 cp -r skills/documents/word-report ~/.claude/skills/
+cp -r skills/presentations/ppt-storytelling-pro ~/.claude/skills/
 ```
 
 ## 授權
