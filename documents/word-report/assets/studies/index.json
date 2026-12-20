@@ -1,0 +1,66 @@
+{
+  "en/01.png": {
+    "sha256": "9488c52c81cdb4884b4212e16cc484d05550bca52d961b95de67553a6837f68c",
+    "source": "visuals/icon-flowchart/examples/community.en.png"
+  },
+  "en/02.png": {
+    "sha256": "a8a143a06ce1ba889ef4877d4f62186c262ba6a86ad49e50d19f6c6bb9a3f989",
+    "source": "visuals/icon-flowchart/examples/retrieval.en.png"
+  },
+  "en/03.png": {
+    "sha256": "12311a0a31c8ceab24c90d210c020b1d13b0cd884b108ab0d263020815f64524",
+    "source": "visuals/icon-flowchart/examples/coast/metrics.en.png"
+  },
+  "en/04.png": {
+    "sha256": "d45dcd192e899476bd8c214ff642218ac585ab631ce4e201d57e4fad541c2902",
+    "source": "tools/build_studies.py#04"
+  },
+  "en/05.png": {
+    "sha256": "8d5d8f4ccf7139e25a8d019e9f4276af618412df8dd2076f80184f39ece6698b",
+    "source": "tools/build_studies.py#05"
+  },
+  "en/06.png": {
+    "sha256": "8d2284f495bff6ea2afbc665a4c9aa3a4c396f5e682be6e8dfa477aebf4b5f7b",
+    "source": "tools/build_studies.py#06"
+  },
+  "en/07.png": {
+    "sha256": "8963ac9c10a192b33649a369e19b336c99f210904f591e45e5b49d7499b4374b",
+    "source": "tools/build_studies.py#07"
+  },
+  "en/draft.png": {
+    "sha256": "bccca4319faec97274b2eb1032939d0afbf2a942209df96a65f51720bb4dfd1c",
+    "source": "visuals/icon-flowchart/examples/coast/initial.en.png"
+  },
+  "zh-TW/01.png": {
+    "sha256": "a185085650611c639d36b8bd21e10a32638ee076002ff5e7a9eccf8192d2dfd3",
+    "source": "visuals/icon-flowchart/examples/community.png"
+  },
+  "zh-TW/02.png": {
+    "sha256": "ca893a3ca170e895128eea1601fe14337bad6588906b3cf66a40094e47d487fe",
+    "source": "visuals/icon-flowchart/examples/retrieval.png"
+  },
+  "zh-TW/03.png": {
+    "sha256": "a8623a880cca917810dd0bf374ff191c0035e909aba140a05bd584d292bd7099",
+    "source": "visuals/icon-flowchart/examples/coast/metrics.png"
+  },
+  "zh-TW/04.png": {
+    "sha256": "09f7e7a390ac6841246f0c1007e38730dc4ba2b2dcd4631f45ee9fedfb9bc115",
+    "source": "tools/build_studies.py#04"
+  },
+  "zh-TW/05.png": {
+    "sha256": "e9d076a493abb73c520bc70e93a7b22f354334615a2ee67c11bbea0337520e96",
+    "source": "tools/build_studies.py#05"
+  },
+  "zh-TW/06.png": {
+    "sha256": "8f092eff422294e37b33ab54cb8d5ea49848d98b9ca0c5b5b627b7f41783b600",
+    "source": "tools/build_studies.py#06"
+  },
+  "zh-TW/07.png": {
+    "sha256": "8244d411660118bbe3ad47149bca5a7e266a14533e2f49afb7793e71b50758dc",
+    "source": "tools/build_studies.py#07"
+  },
+  "zh-TW/draft.png": {
+    "sha256": "d160267d504a0affb9a8e193c38978d9e0a0a2380024eb407d2c6bcd3eb2468d",
+    "source": "visuals/icon-flowchart/examples/coast/initial.png"
+  }
+}

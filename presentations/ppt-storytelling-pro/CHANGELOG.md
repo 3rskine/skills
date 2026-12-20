@@ -2,6 +2,10 @@
 
 # Changelog
 
+## 1.3.0 — Targets and categories
+
+- Record a fixed cohort in v5, check its upper bound and compare editions. Native slide inspection now flags goal ticks entering category bars.
+
 ## 1.2.0 — English and Traditional Chinese
 
 - One entry point for both languages, with matched workflows, worksheets, case studies and checks.

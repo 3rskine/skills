@@ -49,6 +49,8 @@ def run(args):
             'sha256':{name:hashlib.sha256(getattr(args,name).read_bytes()).hexdigest()
                       for name in ('plan','deck','pdf')},'issues':issues,
             'limits':'Review every panel, projection, build and live route. A PDF cannot prove runtime behavior or meaning.'}
+    if 'cohort' in plan:
+        report['cohort']=plan['cohort']
     (args.output/'checks.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n',encoding='utf8')
     (args.output/'cues.md').write_text(render(plan, slide_ids=None if scan['issues'] else [p['slide_id'] for p in scan['pages']]),encoding='utf8')
     for n in range(0,len(plan['pages']),4):

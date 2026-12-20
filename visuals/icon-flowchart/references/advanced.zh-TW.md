@@ -2,9 +2,25 @@
 
 # 依需求選讀
 
-## 從其他技能取得視覺標竿
+## 本包參考圖
 
-單獨安裝先開 examples 下與任務同結構的圖。若另有 word-report，可從該技能的 assets/visual-references 補看 01 多角色、02 分數融合、03 雙指標，數據圖另依類型看 04–07。以 assets/anti-examples/ambiguous.png 核對遮字後實體是否仍能區分。依讀者查找任務選圖，勿直接複製參考素材。若加入簡報，將節點、標籤與線路留為可編輯群組，按 ppt-storytelling-pro 的證據規格核對匯出畫面。僅要求獨立圖就交付圖與可重製的來源。
+設計標竿用本安裝包 examples 內與題目關係相符的檔案，或使用者指定的素材。別去搜尋其他安裝或舊專案。需要看改版前後時開啟[補傳圖對照](../examples/coast/README.zh-TW.md)。投影片保留可編輯群組，在實際播放尺寸檢查。獨立圖按指定格式交付。
+
+## 驗證真正的線
+
+原件、工作圖、不同語言都依「產生者、接收者、資料版本、條件」逐條核對。對齊的是邏輯責任。共用資料不代表消費者彼此有傳輸。只有實際更動資料、核可或被指定轉發的角色可成為下一段的發送端。條件包含觸發事件、比較方式、單位與等號。區分更新原紀錄和新增另一筆。
+
+自訂 SVG 在每個實體的實際圖組或文字上加 data-node，在每一條有向線或該線所屬的小組上加 data-flow。使用穩定的小寫英文代號。四個欄位以空白分隔。無條件用 always，門檻可用 le、lt、ge、gt、eq 與明確數值和單位。下方只示範標記。要保留可見的名稱、箭頭與條件。
+
+    <text data-node="lab">Lab</text>
+    <text data-node="desk">Desk</text>
+    <path data-flow="lab desk reading le:5:h" d="M80 50H210" marker-end="url(#tip)"/>
+
+    python scripts/check_routes.py figure.svg
+    python scripts/check_routes.py figure.svg other.svg
+    python scripts/check_routes.py examples/library.json examples/library.en.json
+
+單檔核對遺漏標記、未連接節點與重複關係。兩張自訂圖比較有向關係，模板 JSON 則比結構、數值節點及回路。獨立製作者若使用不同詞彙，可用 --aliases names.json 將第二份詞彙對回第一份，例如 {"nodes":{"office":"desk"}}。只准同義詞一對一對應，不能合併角色或改條件。核對者應說明對應依據，直接查看兩邊的可見箭頭和翻譯。腳本不能保證線頭指對位置、比較語意正確或翻譯等義。
 
 ## 模板放不下的架構
 先保留原始實體與有向邊清單。主線與回路分層，箭頭旁放動詞或條件。多服務按責任邊界分泳道。主資料走實線，工具依賴用有圖例的虛線。連接點只用於真合流。跨欄走外側，避免箭頭穿字和共線誤合併。中心輻射與地理拓樸保留方位、距離與斷點，前後狀態共座標。流程過密時做總覽與局部詳圖，用共同 ID 對應。優先用 Graphviz 或可編輯向量版面置入真實圖示，禁止把所有架構強塞進模板。無 Python 時以可用排版工具嵌入 SVG 圖庫，檢查輸出實圖。

@@ -10,6 +10,25 @@
 
 To repeat the experiment, give a new author only the original task, the installed skill and an output location. Keep later human or agent repairs apart from first submissions. Mark any overlap between the task and bundled examples.
 
+## Fresh installation and provenance
+
+Use a full 40-character commit and tools from the same revision. Have the official skill installer download into a new directory. This Bash example assumes a local source checkout for the verification script. Point the skill launcher at the clean installation. Exclude prior installs, project directories, earlier results and private benchmarks from the trial.
+
+    REF=$(git rev-parse HEAD)
+    DEST=$(mktemp -d)
+    python ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py --repo 3rskine/skills --method download --ref "$REF" --dest "$DEST" --path visuals/icon-flowchart documents/word-report presentations/ppt-storytelling-pro
+    python tools/verify_install.py "$DEST" --ref "$REF" --record installed.json
+    python tools/verify_install.py "$DEST" --ref "$REF" --after --record after.json
+
+Run the final line only after production. It accounts for generated Python caches separately. Missing, changed, redirected or extra files still fail. Only these three skill folders are compared. File identity cannot enforce OS permissions or prove which references an author actually opened. Check access records and outputs separately. When using --archive with a saved GitHub ZIP, establish its provenance independently.
+
+## Exercise each failure separately
+
+1. After reflow, find the quantity supporting each citation in the final art. Compare explicit units across reports with [check_references.py](documents/word-report/scripts/check_references.py) and --peer.
+2. Inspect the tick in the real slide. Identify successes, confirmed misses and unresolved items separately. Compare two plans with [outcomes.py](presentations/ppt-storytelling-pro/scripts/outcomes.py).
+3. Trace each payload to its producer using [check_routes.py](visuals/icon-flowchart/scripts/check_routes.py) and both actual renderings. Walk the same event just before, at and after the boundary.
+4. [Public references](documents/word-report/assets/studies/index.json) 01–03 and the early draft use the diagram examples. Charts 04–07 are synthetic. Use [build_studies.py](tools/build_studies.py) with --dest pointing to a scratch folder to rebuild them. Fonts and renderer versions can change pixels.
+
 ## What independent trials uncovered
 
 - The reservation diagram preserved both paths but omitted the comparison. Rendering with `--compare` now creates that file. [The dispatch case](visuals/icon-flowchart/examples/community.md) tests two concurrent checks and an explicit return.
@@ -23,6 +42,9 @@ The follow-up [paired trial](TRIALS.md) records what remained unresolved. Neithe
 Use Python 3.10 or later from the repository root. Word requires python-docx and PyMuPDF. Basic SVG and deck checks use the standard library. To rebuild examples install resvg-py and python-pptx 1.x. The desktop examples used Microsoft JhengHei and Arial. Re-export in the intended application.
 
     python -m pip install python-docx pymupdf resvg-py "python-pptx>=1,<2"
+    python tools/test_install.py
+    python visuals/icon-flowchart/scripts/test_routes.py
+    python documents/word-report/tests/test_references.py
     python visuals/icon-flowchart/scripts/test_render.py
     python documents/word-report/tests/test_tools.py
     python documents/word-report/tests/test_report_proof.py

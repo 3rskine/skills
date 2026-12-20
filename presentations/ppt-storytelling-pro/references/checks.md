@@ -2,6 +2,21 @@
 
 # Checks and verification boundaries
 
+## Targets for a fixed population
+
+For a minimum rate with mutually exclusive integer outcomes, attach the arithmetic to the existing v5 plan. Call this after constructing Briefing and before save. This fictional example uses batch inspection. Supply your own values. Omit window when unspecified.
+
+    result = brief.set_cohort(total=35, met=24, ineligible=8, unresolved=3,
+                              target_pct="75", window=dict(value=9, unit="h", inclusive=True))
+    python scripts/outcomes.py plan.json
+    python scripts/outcomes.py plan.zh.json plan.en.json
+
+- In 35 samples, ceil(35 × 75%) = 27 must qualify. With 24 confirmed successes and eight confirmed misses, all three unresolved samples need evidence of success for this batch to pass. Recovering records only resolves uncertainty. Retain unknowns in the denominator. Say when the best possible outcome still misses the target.
+- Compare actual and goal on separate rows with a common zero and denominator. Show category counts directly on a separate composition view. Hide the notes. Can the audience tell which results could still change, and under what conditions? TARGET_INSIDE_STACK flags ticks near a goal label that enter adjacent native segments. Inspect native charts, images, rotated shapes and undetected lines manually.
+- Preserve population, qualifying event, owner, action and review trigger across languages. When a deadline is running and timestamps are missing, propose immediate triage, verify source records, then recalculate for the original cohort when reconciled. Do not invent pilot lengths, reporting intervals or a rolling population. Keep proposals distinct from existing policy.
+- The pair command compares declared counts and time windows. Also compare the final notes, completion conditions and visuals. A number can refer to different events. Complex decks can store the result of outcomes.cohort directly in plan['cohort'] within the same v5 plan.
+
+
 ```sh
 python3 scripts/validate_plan.py examples/lesson/plan.json
 python3 scripts/validate_plan.py examples/product-proposal/plan.json

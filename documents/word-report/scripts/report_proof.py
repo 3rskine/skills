@@ -12,6 +12,8 @@ from pathlib import Path
 import subprocess
 import sys
 import pymupdf as pdf
+from studies import LANGUAGES
+from check_references import audit as references
 
 ROOT=Path(__file__).resolve().parent
 PAGE=['phase','page','render','question','flow','data','result']
@@ -43,7 +45,7 @@ def read_records(work):
             for k in ('before','after') if (work/k/'record.json').exists()]
 
 
-def collect(path,work,stage):
+def collect(path,work,stage,language=None,docx=None):
     folder=work/stage
     if folder.exists() or (stage=='before' and (work/'after').exists()):
         raise ValueError('Use a fresh work folder for a new round. Keep the previous evidence intact.')
@@ -52,10 +54,27 @@ def collect(path,work,stage):
     pages=load(work/'pages.csv',PAGE) if (work/'pages.csv').exists() else []
     figs=load(work/'figures.csv',FIG[:8]) if (work/'figures.csv').exists() else []
     record={'phase':stage,'pdf':str(path.resolve()),'hash':sha(path),'pages':{},'objects':{}}
+    earlier=read_records(work)
+    prior=earlier[0].get('language','en') if earlier else None
+    if prior and language and prior!=language:
+        raise ValueError('Keep the benchmark edition fixed across both phases.')
+    record['language']=language or prior or 'en'
+    if docx is None and path.with_suffix('.docx').is_file():
+        docx=path.with_suffix('.docx')
+    refs=references(docx) if docx else None
     with pdf.open(path) as doc:
         if not doc.is_pdf or doc.needs_pass or not len(doc):
             raise ValueError('Use an unlocked PDF export')
         folder.mkdir(parents=True)
+        if refs is not None:
+            log=folder/'references.json'
+            log.write_text(json.dumps(refs,indent=2,ensure_ascii=False)+'\n',encoding='utf8')
+            record.update(native=str(docx.resolve()),native_hash=refs['sha256'],references_hash=sha(log))
+            print('Compare each assertion with the cited artwork. See',stage+'/references.json')
+            if refs['issues']:
+                print('REVIEW_REQUIRED',json.dumps(refs['issues'],ensure_ascii=True))
+        else:
+            print('PDF only. Rerun with --docx if you have the editable source. Check all cross-references manually.')
         for n,page in enumerate(doc,1):
             name=f'{stage}/page-{n:03d}.png'
             page.get_pixmap(dpi=132).save(str(work/name))
@@ -112,6 +131,14 @@ def prepare(work,check,expected):
         k=r['phase']
         if sha(Path(r['pdf']))!=r['hash']:
             errors.append(f'{k} PDF changed')
+        if r.get('native'):
+            log=work/k/'references.json'
+            if sha(Path(r['native']))!=r['native_hash'] or sha(log)!=r['references_hash']:
+                errors.append(f'{k} DOCX or cross-reference register changed')
+            if check and k=='after':
+                issues=json.loads(log.read_text(encoding='utf8'))['issues']
+                if issues:
+                    errors.append('Review the final cross-references in after/references.json. '+json.dumps(issues))
         for n,item in r['pages'].items():
             declared.add((k,n))
             row=pages.get((k,n),{})
@@ -192,7 +219,7 @@ def prepare(work,check,expected):
                 table=Path(f.name)
         try:
             write(table,FIG[:6],compare)
-            args=[sys.executable,str(ROOT/'audit_figures.py'),str(table),str(work/'pairs')]
+            args=[sys.executable,str(ROOT/'audit_figures.py'),str(table),str(work/'pairs'),'--lang',records[0].get('language','en')]
             if check:
                 args+=['--check','--expected-before',str(expected[0]),'--expected-after',str(expected[1])]
             subprocess.run(args,check=True)
@@ -212,13 +239,15 @@ def main():
         q=commands.add_parser(stage)
         if stage in ('before','after'):
             q.add_argument('pdf',type=Path)
+            q.add_argument('--docx',type=Path,help='Native file when the basename differs from the PDF')
+            q.add_argument('--lang',choices=LANGUAGES,help='Choose the reference edition in the first phase')
         q.add_argument('work',type=Path)
         if stage=='check':
             q.add_argument('--counts',required=True,nargs=2,type=int,metavar=('BEFORE','AFTER'))
     args=parser.parse_args()
     try:
         if args.cmd in ('before','after'):
-            collect(args.pdf,args.work,args.cmd)
+            collect(args.pdf,args.work,args.cmd,args.lang,args.docx)
         else:
             prepare(args.work,args.cmd=='check',getattr(args,'counts',None))
     except (OSError,ValueError,RuntimeError,subprocess.CalledProcessError) as exc:

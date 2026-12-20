@@ -2,7 +2,7 @@
 name: ppt-storytelling-pro
 description: Plan, create, audit and improve editable PowerPoint presentations, evidence-based stories, short briefings, teaching decks, speaker notes and interactive Zoom routes. 規劃、製作、修改、重建及驗收 PPTX 簡報、提案、課程、研究說明、講稿及互動導覽。
 metadata:
-  version: '1.2.0'
+  version: '1.3.0'
   methodology: Logic-First Presentation (LFP)
 ---
 # PPT Storytelling Pro · 簡報敘事與製作
@@ -13,11 +13,15 @@ metadata:
 
 Follow the requested delivery language, otherwise match the user. For bilingual work preserve facts, decision, objects and routes. Reshape lines and rehearse each language independently. Use the relevant layers for story-only, review and local edits.
 
+For fixed-count targets, [check the denominator](references/checks.md) with Briefing.set_cohort. Show actual and goal on separate, aligned scales. Never run a goal tick through a categorical stack. State what can still change and keep timing tied to the source. Use design examples in this installation or supplied by the user only.
+
 1. For a real deck, open a [rendered example](examples/seats/revision.en.png), establish what the audience must decide and save **one v5 plan per edition** before building. Use the guide's six playbooks. A short decision opening should show the result, comparator, gap and next step when available.
 2. Bind evidence to the actual visible mark or group. Cover the headline. Can the reader recover the claim, denominator and limit? Redraw weak originals. Compare the hardest frame with a rendered alternative at equal size.
 3. Verify the plan, PPTX and actual exported PDF. Inspect every frame, notes and route. Verify runtime and human timing separately. State limitations.
 
 依指定語言交付，未指定就跟隨使用者。雙語稿保留相同事實、判斷、物件與路徑，分開調整換行和排練。只要大綱、稽核或局部修改就採用相關層次。
+
+固定母體的比例目標先用 Briefing.set_cohort [核對分母](references/checks.zh-TW.md)。現況與目標各用一列同尺度比較，禁止把門檻線穿過分類堆疊。指出還有哪些結果可改變，行動時間依原題設定。設計標竿只用本安裝包與使用者提供的素材。
 
 1. 製作完整簡報時先開[實際範例](examples/seats/revision.png)，確認聽眾要判斷什麼。依六層手冊先存**每語言一份 v5 計畫**。短講開場在資料允許時同時呈現結果、基準、缺口和行動。
 2. 證據綁定實際圖形或群組。遮住標題後還能從畫面讀出結論、分母和限制嗎？不合格的舊圖也要重畫。最難一頁用實際渲染的替代稿等寬並排。

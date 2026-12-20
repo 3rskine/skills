@@ -52,6 +52,8 @@ def verify(source, final, work, counts):
     if [(r['phase'],r['hash']) for r in records] != [('before',sha(source)),('after',sha(final))]:
         output['reason'] = 'DIFFERENT_PDFS'
         return output
+    output['native_reference_checks']=[bool(r.get('native')) for r in records]
+    output['reference_language']=records[0].get('language','en')
     if counts is None:
         output['reason'] = 'INDEPENDENT_COUNTS_REQUIRED'
         return output

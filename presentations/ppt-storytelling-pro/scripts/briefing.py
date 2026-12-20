@@ -6,6 +6,7 @@ on one slide or teaching sequences that introduce prerequisites. See examples/se
 import json
 from pathlib import Path
 from validate_plan import validate
+from outcomes import cohort
 
 
 class Briefing:
@@ -15,6 +16,12 @@ class Briefing:
         self.limit=limit
         self.reserve=reserve
         self.slides=[]
+        self.basis=None
+
+    def set_cohort(self, **kwargs):
+        """Bind a fixed-count minimum target to the existing v5 plan."""
+        self.basis=cohort(**kwargs)
+        return dict(self.basis)
 
     def add(self, key, *, title, question, source, kind, boundary, visual, token, test,
             say, cue, seconds, example_label='', shape=None, follows=(), slide_id=None):
@@ -77,6 +84,8 @@ class Briefing:
             route['visits'].append(dict(id='visit-'+k,page=k,frames=[f],seconds=s['seconds'],say=s['say'],
                                         cue=s['cue'],action='stop' if last else 'next',
                                         target=None if last else keys[i+1]))
+        if self.basis is not None:
+            p['cohort']=self.basis
         result=validate(p)
         if result['issues']:
             raise ValueError(json.dumps(result['issues'],ensure_ascii=False))

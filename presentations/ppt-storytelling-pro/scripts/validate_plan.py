@@ -1,6 +1,7 @@
 """Validate the single v5 presentation plan (declarations only). Python 3.10+."""
 import argparse, json, math
 from pathlib import Path
+from outcomes import check as check_cohort
 
 KINDS={'observed','design','illustration','estimate','reflection','unknown'}
 OPS={'introduce','keep','move','transform','exit','reappear'}
@@ -20,6 +21,11 @@ def validate(p):
         req(len(xs)==len(set(xs)),'DUPLICATE_REF',w)
         req(set(xs)<=set(lookup),c,w); return set(xs)
     try:
+        if 'cohort' in p:
+            try:
+                check_cohort(p['cohort'])
+            except (ValueError,TypeError,KeyError) as err:
+                fail('COHORT',err)
         req(p['version']==5,'VERSION',p.get('version'))
         brief=p['brief']; req(all(filled(brief.get(k)) for k in ('audience','intent','scope','takeaway','strategy','acceptance')),'BRIEF','audience/intent/scope/takeaway/strategy/acceptance')
         claims=index(p['claims'],'claims'); ev=index(p['evidence'],'evidence'); pages=index(p['pages'],'pages'); chapters=index(p['chapters'],'chapters'); segments=index(p['segments'],'segments'); frames=index(p['frames'],'frames'); routes=index(p['routes'],'routes'); edges=index(p['navigation'],'navigation')

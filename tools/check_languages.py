@@ -98,6 +98,26 @@ def graph(spec):
             [bool(x) for x in spec.get('labels', [])], spec.get('feedback', [])[:2])
 
 
+def studies():
+    from hashlib import sha256
+    folder=WO/'assets/studies'
+    registered=data(folder/'index.json')
+    keys={f'{lang}/{key}.png' for key in ('01','02','03','04','05','06','07','draft') for lang in ('en','zh-TW')}
+    actual={p.relative_to(folder).as_posix() for p in (WO/'assets').rglob('*') if p.is_file()}
+    require(actual == keys | {'index.json','Tabler-LICENSE.txt'} and set(registered)==keys,'Unexpected study files')
+    require(read(folder/'Tabler-LICENSE.txt')==read(IC/'assets/tabler/LICENSE'),'Tabler attribution')
+    for name,entry in registered.items():
+        p=folder/name
+        require(not p.is_symlink() and p.resolve().is_relative_to(folder),'Redirected study')
+        raw=p.read_bytes()
+        require(sha256(raw).hexdigest()==entry['sha256'] and raw.startswith(b'\x89PNG'),'Study digest '+name)
+        other=(ROOT/entry['source'].split('#')[0]).resolve()
+        require(other.is_relative_to(ROOT) and other.is_file(),'Unknown study source')
+        if other.suffix=='.png':
+            require(raw==other.read_bytes(),'Study and diagram differ')
+    print('PASS 16 standalone studies with source, digest and attribution')
+
+
 def diagrams():
     base = IC / 'examples'
     originals = sorted(p for p in base.rglob('*.json') if not p.name.endswith('.en.json'))
@@ -148,6 +168,7 @@ def slides():
 if __name__ == '__main__':
     try:
         docs()
+        studies()
         diagrams()
         reports()
         sys.stdout.flush()

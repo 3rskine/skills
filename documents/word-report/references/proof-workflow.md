@@ -7,7 +7,13 @@ Start a full revision by exporting a PDF of the original. Work in a **new privat
 ## Inspect the source
 
     python -m pip install pymupdf python-docx
-    python scripts/report_proof.py before original.pdf evidence
+    python scripts/report_proof.py before original.pdf evidence --docx original.docx --lang en
+
+## Verify what the reference proves
+
+Pass --docx in both phases. Open each phase's references.json for paragraphs, captions, citations, broken fields, duplicates and possible quantity conflicts. Split each cited sentence into claims. Point to an axis, legend, cell or connection visible in the destination. Trace it back to the sentence. Share the object, quantity, unit, boundary and source across editions, then number destinations by each edition's final order. Include captions, tables, summaries and appendices. Never invent a missing URL. Preserve mandated fields or flag missing information separately.
+
+If one sentence discusses price and duration, cite the cost table and timeline separately. Repeat after edits, translation, renumbering and field updates. CHECK_QUANTITY means another caption mentions this quantity. Inspect both. Correct the citation or make the real supporting caption explicit. Never blindly swap numbers or remove evidence to silence an issue. Report unresolved cases for manual review. Recheck the PDF itself, especially grouped references, lettered identifiers, fields and text inside the artwork.
 
 Open every page PNG, including prose and appendices. The collector records the source, fingerprints, raster candidates, `pages.csv` and `figures.csv`. Make an **independent count by visible meaning**. Native charts, vector paths, shapes, embedded or linked objects, scans, groups, several figures in a table and decorations can be omitted, sliced or counted repeatedly. Record missing illustrations as page findings.
 
@@ -38,7 +44,7 @@ Test what the figure promises and the evidence supports. A map need not show ope
 
 ## Recheck the final export
 
-    python scripts/report_proof.py after final.pdf evidence
+    python scripts/report_proof.py after final.pdf evidence --docx final.docx
     python scripts/report_proof.py pairs evidence
     python scripts/report_proof.py check evidence --counts 3 4
     python scripts/verify_delivery.py original.pdf final.pdf --work evidence --counts 3 4

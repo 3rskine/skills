@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 import pymupdf as pdf
+from studies import resolve, LANGUAGES
 
 ROOT = Path(__file__).resolve().parent
 FIELDS = ('phase', 'page', 'id', 'ref', 'image', 'review')
@@ -72,7 +73,7 @@ def audit(a):
         src = a.csv.parent/r['image']
         if src.suffix.lower() not in ('.png','.jpg','.jpeg') or not src.is_file():
             raise ValueError(f'Missing PNG/JPEG for {key}')
-        base = next((ROOT.parent/'assets/visual-references').glob(ref+'-*.png'))
+        base = resolve(ref,a.lang)
         digest = hashlib.sha256(base.read_bytes()+src.read_bytes()).hexdigest()
         out = a.dest/(ref+'-'+digest[:16]+'.png')
         old = saved.get(key,{})
@@ -93,7 +94,7 @@ def audit(a):
             else:
                 if old and not changed and r['review']:
                     raise ValueError(f'Missing comparison, clear review before regenerating {key}')
-                subprocess.run([sys.executable,str(ROOT/'compare_visual.py'),ref,str(src),str(out)],check=True)
+                subprocess.run([sys.executable,str(ROOT/'compare_visual.py'),ref,str(src),str(out),'--lang',a.lang],check=True)
         sha = prepared.get(out.name) or pair_hash(out)
         prepared[out.name] = sha
         r.update(pair=out.name,sha256=digest,pair_sha256=sha)
@@ -113,6 +114,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('csv',type=Path)
     parser.add_argument('dest',type=Path)
+    parser.add_argument('--lang',choices=LANGUAGES,default='en')
     parser.add_argument('--check',action='store_true',help='Read-only verification against the saved index')
     parser.add_argument('--expected-before',type=int,help='Independent count from the original document')
     parser.add_argument('--expected-after',type=int,help='Independent count from the final PDF')

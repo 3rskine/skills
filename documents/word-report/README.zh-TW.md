@@ -15,3 +15,6 @@
 執行輔助工具需 Python 3.10+、PyMuPDF 和 python-docx。重製案例另需 resvg-py 及對應字型。各種環境分頁可能不同。原有參考圖僅供設計對照，商標、圖示和引用各依原權利條款。請勿把使用者的原稿或私人驗收紀錄放入公開技能。
 
 全面改稿時用 [verify_delivery.py](scripts/verify_delivery.py) 比對兩份實際 PDF 及逐圖證據，核對每次重用。
+
+
+[公開圖例來源與摘要](assets/studies/index.json) · [Tabler 圖示授權](assets/studies/Tabler-LICENSE.txt)。圖例 01–03 和反例取自本庫架構圖範例。模擬數據圖 04–07 可從完整原始碼中的 tools/build_studies.py 重建。

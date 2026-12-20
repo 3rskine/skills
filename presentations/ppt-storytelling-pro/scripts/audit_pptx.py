@@ -1,6 +1,7 @@
 """Read-only PPTX triage. Python 3.10+. No network, execution or file extraction."""
 import argparse
 from collections import defaultdict
+from outcomes import crossings
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -144,6 +145,8 @@ def inspect_deck(path, physical=False, steps=None, plan=None):
                     if '/relationships}' in key and val and val not in rel:
                         flag('UNBOUND_REL',i,val)
             actual_links[i] = {target for node in children(slide,'hlinkClick') for rid in [next((v for k,v in node.attrib.items() if k.endswith('}id')),None)] for target in [rel.get(rid)] if target}
+            for hit in crossings(slide):
+                flag('TARGET_INSIDE_STACK',i,hit,'review')
             notes = notes_for(z,rel)
             if not notes:
                 flag('NO_NOTES',i,'No local body text','review')

@@ -16,6 +16,14 @@
 
 [六套中英簡報原檔](presentations/ppt-storytelling-pro/README.zh-TW.md) · [數線教學](presentations/ppt-storytelling-pro/examples/lesson/README.zh-TW.md) · [互動提案](presentations/ppt-storytelling-pro/examples/product-proposal/README.zh-TW.md)
 
+## 1.3　讓兩種語言回答同一個問題
+
+- [報告](documents/word-report/references/proof-workflow.zh-TW.md)會列出可回查的圖表引用，提示哪些句子可能把不同量指到同一張圖。16 個[公開標竿](documents/word-report/assets/studies/index.json)隨套件分發，有獨立的來源與摘要。
+- [簡報](presentations/ppt-storytelling-pro/references/checks.zh-TW.md)分開驗算門檻、母體和未定結果，並提醒目標線是否穿入分類色塊。
+- [圖解](visuals/icon-flowchart/references/advanced.zh-TW.md)比對箭頭起訖、資料版本和條件。畫面可重排，責任與觸發邊界仍需一致。
+
+可用[安裝驗證工具](tools/verify_install.py)把全新安裝與指定 GitHub 版本逐檔比對。[重跑方式](VERIFY.zh-TW.md)包含檔案驗證和目視檢查的分工。
+
 ## 同一批資料，三種讀法
 
 虛構的三站觀測網在結算時收到全部 360 筆讀值，其中 300 筆在兩分鐘內送達。這一組例子專門展示如何保留同一個分母，改變讀者查找資料的方式。

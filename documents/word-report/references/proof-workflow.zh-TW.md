@@ -7,7 +7,13 @@
 ## 第一次開原稿
 
     python -m pip install pymupdf python-docx
-    python scripts/report_proof.py before original.pdf evidence
+    python scripts/report_proof.py before original.pdf evidence --docx original.docx --lang zh-TW
+
+## 先核對主張，再決定圖號
+
+原件和交件都帶 --docx。每次查看該階段 references.json。它會列出段落、題注與引用，也會報出重複、失效欄位和可能指錯的量。按段落找到原句，拆出各個判斷，指出成稿圖內的軸、圖例、格位或線路，再從圖反查引用。在雙語稿共用「對象、量、單位、限制、證據」清單，依各版實際圖序編號，核對全文與題注，包含表格、摘要與附錄。未提供的連結等欄位不捏造，按範本保留或另列待補。
+
+若一句同時描述成本與工期，分開指向核價表與時程圖。改稿、翻譯或重排後重查所有指向。CHECK_QUANTITY 只表示另一題注提到該量。看圖確認，改正錯引或讓正確題注說清楚該量，勿機械替換。無法判定就明列待複查，不能刪除有效依據來通過。PDF 上還要親自複查原位，尤其是多圖連引、字母編號、欄位及圖中文字。
 
 這會建立每頁 PNG、內嵌點陣圖候選、原檔與畫面指紋、pages.csv 及 figures.csv。重新開啟前述 PNG 逐張看，含純文字和附表。圖表、原生形狀、群組、畫布、連結物件、掃描影像、組合圖、表格內多圖與頁尾裝飾可能被漏算或重算。**由原件獨立清點**，缺圖要另列結果。請按可見含義調整清單。
 
@@ -37,7 +43,7 @@
 
 ## 複驗成稿
 
-    python scripts/report_proof.py after final.pdf evidence
+    python scripts/report_proof.py after final.pdf evidence --docx final.docx
     python scripts/report_proof.py pairs evidence
     python scripts/report_proof.py check evidence --counts 3 4
 

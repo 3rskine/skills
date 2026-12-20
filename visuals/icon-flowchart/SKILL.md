@@ -2,7 +2,7 @@
 name: icon-flowchart
 description: Design, redraw or review standalone architecture diagrams, data flows, decision paths, recovery and metric diagrams for websites, READMEs, papers, Word or slides. Produce editable SVG and PNG. 製作或重畫獨立架構圖、流程圖、系統拓樸、分支、回復與雙指標圖解。使用者說 icon、/icon 或 icon-flowchart 時適用。
 metadata:
-  version: '1.2.0'
+  version: '1.3.0'
 ---
 # Icon Flowchart · 架構圖與流程圖
 
@@ -12,11 +12,15 @@ metadata:
 
 Follow the requested output language, otherwise match the user. Read the chosen guide and open its closest **rendered image** and source JSON before drafting. For bilingual output keep one graph with two sets of labels. Preserve every direction, actor, number, unit and condition. Reflow and inspect each export separately.
 
+Use only this installation's examples and supplied references. **Freeze who sends each data object.** If several recipients need the same unchanged object and the source gives no relay, draw logical branches from its authoritative producer. Avoid implying an extra hop. For a custom SVG mark the actual nodes and arrows and run [route checks](references/advanced.md), even for a single language.
+
 1. Trace an actual input, the normal path, each exception and any return. If the exact case is bundled, disclose reuse and recheck each edge.
 2. Check an authorized professional icon library first. Generate a missing asset with an image tool if necessary. Never fabricate pictograms with drawing code.
 3. Render the editable SVG, PNG and equal-width comparison. Open the pair, hide color and check arrows and labels at the intended size. Redraw failed originals or drafts. Report any missing verification. Keep standalone requests standalone.
 
 依指定語言交付，未指定就跟隨使用者。先開指南中最相近的**實圖**和 JSON。中英文共用相同結構，逐條核對角色、方向、數字、單位和條件，各自排版與驗收。
+
+設計標竿只用本安裝包和使用者提供的參考。**先固定每種資料由誰送出。** 同一份未變更資料有多個收件者，且原題未指定轉送者時，從該資料的權威產生者分接，表示邏輯關係，避免暗示額外中繼。自訂 SVG 要在實際節點及箭頭上標記並執行[路徑檢查](references/advanced.zh-TW.md)，單一語言也適用。
 
 1. 用一筆輸入走過正常、失敗、回復與退回。題目已收進範例時，說明沿用範圍並重查每條線。
 2. 先上專業圖庫查找並確認授權。缺合適素材才用生圖工具，禁止用程式拼圖示。

@@ -14,6 +14,14 @@ Install one skill or all three. Each understands English and Traditional Chinese
 
 [All six bilingual deck examples](presentations/ppt-storytelling-pro/README.md) · [Number-line lesson](presentations/ppt-storytelling-pro/examples/lesson/README.md) · [Interactive proposal](presentations/ppt-storytelling-pro/examples/product-proposal/README.md)
 
+## 1.3 · Check the same claim in both languages
+
+- [Reports](documents/word-report/references/proof-workflow.md) index numbered references and flag possible conflicts between a claim and a caption. All 16 [visual studies](documents/word-report/assets/studies/index.json) are packaged with provenance.
+- [Presentations](presentations/ppt-storytelling-pro/references/checks.md) reconcile a minimum target against a fixed cohort and flag native goal ticks crossing category segments.
+- [Diagrams](visuals/icon-flowchart/references/advanced.md) compare the producer, recipient, payload and condition of each annotated connector across editions.
+
+[Check a fresh installation](tools/verify_install.py) against one GitHub commit. [Verification instructions](VERIFY.md) separate file checks from visual review.
+
 ## One dataset, three reading tasks
 
 A fictional monitoring network received all 360 readings eventually. Only 300 arrived in the first two minutes. Keep that denominator fixed when moving between media.

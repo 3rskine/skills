@@ -2,22 +2,26 @@
 
 # 並排目視驗收
 
+請使用套件內指定的公開範例。腳本先按[來源清單](../assets/studies/index.json)比對雜湊，遇到缺檔請從同一發行版重裝。
+
+[04 比較與門檻](../assets/studies/zh-TW/04.png) · [05 試驗差異](../assets/studies/zh-TW/05.png) · [06 互斥組成](../assets/studies/zh-TW/06.png) · [07 時間界線](../assets/studies/zh-TW/07.png)
+
 1. **先看再畫。** 每次製圖任務開工前用看圖工具實際開啟以下三張原圖及反例，讓圖像進入當前製圖者的視覺上下文。不可用讀檔名、雜湊、OCR 或上次印象代替。若分派製圖，每位製圖者都須自行看圖。
-   - [01 多角色、工具與回路](../assets/visual-references/01-agents.png)
-   - [02 多路模型與分數融合](../assets/visual-references/02-fusion.png)
-   - [03 雙輸入、分流與數值輸出](../assets/visual-references/03-metrics.png)
-   - [反例｜不同實體共用三點方框](../assets/anti-examples/ambiguous.png)
+   - [01 多角色、合流與退回](../assets/studies/zh-TW/01.png)
+   - [02 雙路檢索與來源校核](../assets/studies/zh-TW/02.png)
+   - [03 雙輸入、分流與數值輸出](../assets/studies/zh-TW/03.png)
+   - [反例｜斷線後何時補傳看不出來](../assets/studies/zh-TW/draft.png)
 2. 每張圖先記「圖號、讀者問題、主標竿、採用的兩個具體視覺特徵、不沿用的情境細節、必要節點與連線」。依題材選擇，不能把範例數字、品牌或流程當作本次事實。標竿只供內部設計對照。
 3. 依[製圖細則](page-and-figures.zh-TW.md)取得圖示並製圖。完稿必須用 scripts/compare_visual.py 或等效工具產生標竿與成圖並排畫面，實際開圖逐項驗收。Word 另查最終 PDF 內的圖。任一項未達標就重畫、重新嵌入並再次並排檢查。無法看圖或未達標只能標示未驗收與具體原因，不可宣稱完成。
 
 在技能目錄執行下列命令。需 Python 和 PyMuPDF。輸入原尺寸成圖 PNG 或 JPG，輸出到工作區新檔。左側標竿，右側成圖。比較檔只用於工作紀錄。
 
-    python scripts/compare_visual.py 03 "D:/work/figure.png" "D:/work/check-v1.png"
+    python scripts/compare_visual.py 03 "D:/work/figure.png" "D:/work/check-v1.png" --lang zh-TW
 
 開啟並排檔看整體，放大檢查細節，再看 Word 匯出的實際頁面。逐圖記錄「圖號與版本｜標竿｜並排檔｜各項觀察｜問題與重畫處置｜複驗結果」。工具只提供對照，不能代替目視判斷。
 
 - 第一眼能指出入口、方向、分支與終點嗎？逐一走過所有正常、例外和回復路徑。
-- 暫時遮住標籤，能否分辨實體種類？反例裡每個節點都是三點矩形，改用有辨識特徵的專業素材。相同角色可重用圖示。
+- 暫時遮住標籤，能否分辨實體種類？反例中缺少重試條件。標清何時走哪條線，再用有辨識特徵的專業素材。相同角色可重用圖示。
 - 圖示視角、線寬、填色、留白與標竿相稱嗎？若有廉價拼圖感，換同系列素材或重新生成。
 - 是否過度卡片化？若刪掉外框仍能看懂分組，就撤除多餘框線。02 有多行參數時保留必要細框。
 - 是否所有文字同樣醒目？混雜時重排物件、名稱、參數、答案四層，縮小後先看到核心結論。

@@ -2,6 +2,12 @@
 
 # Final review and handoff
 
+## Two language editions
+
+When both editions are available, reconcile quantities appearing on one side only. Check scope, conversion and precision in summaries and tables. Sum the exact line items using the same precision in both editions and mark rounded estimates. Separately check graphic labels, units supplied only by a table header, negatives and ownership.
+
+    python scripts/check_references.py first.docx --peer second.docx
+
 ## Five different passes
 
 Correct issues as found, export again and check all affected pages and downstream breaks. Report only checks actually performed.

@@ -2,9 +2,25 @@
 
 # Choosing a layout for the actual medium
 
-## Visual references across skills
+## Packaged examples
 
-Start with a matching example in this skill. If word-report is installed, its assets/visual-references includes multi-actor routes (01), score fusion (02), paired metrics (03) and numeric comparisons (04–07). Use its ambiguous-icon counterexample to check silhouettes with labels covered. Do not copy reference artwork. In PowerPoint preserve editable groups for labels, nodes and edges and check exported slides with ppt-storytelling-pro. Keep a standalone request scoped to the figure.
+Use examples inside this installation and user-supplied sources. Do not search other installations or past projects for benchmarks. See the [routing revision](../examples/coast/README.md). Keep slide objects editable and check the actual presentation size. Deliver standalone diagrams independently.
+
+## Check the arrows in the artwork
+
+For each version compare producer, recipient, payload version and guard. These are logical responsibilities. Sharing data does not imply that one consumer forwards it to another. Retain explicitly specified relays and any approval or transformation that creates a new version. Test the trigger, comparison, unit and equality case. Distinguish updating an existing object from creating another one.
+
+For custom SVGs place data-node on each actual actor group or label. Put data-flow on each directed line or its own small connector group. Use stable lowercase IDs across languages. Supply four space-separated fields. Use always for an unguarded route. Encode thresholds with le, lt, ge, gt or eq plus value and unit. This fragment only illustrates metadata. Keep visible labels, conditions and arrowheads.
+
+    <text data-node="lab">Lab</text>
+    <text data-node="desk">Desk</text>
+    <path data-flow="lab desk reading le:5:h" d="M80 50H210" marker-end="url(#tip)"/>
+
+    python scripts/check_routes.py figure.svg
+    python scripts/check_routes.py figure.svg other.svg
+    python scripts/check_routes.py examples/library.json examples/library.en.json
+
+A single SVG check catches omitted marker bindings, dangling nodes and duplicate relations. Pair mode compares the directed relations. Template JSON mode compares structure, value nodes and returns. For independent vocabularies use --aliases names.json to map names in the second SVG to the first, for example {"nodes":{"office":"desk"}}. Document why each pair is synonymous. Never collapse roles or change a guard. Inspect the actual arrowheads and translated text. These checks cannot establish geometry, semantic accuracy or translation equivalence.
 
 ## When a template does not fit
 

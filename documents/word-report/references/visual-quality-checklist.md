@@ -2,15 +2,19 @@
 
 # Compare images side by side
 
+Use the packaged public references. The scripts check [source and digest](../assets/studies/index.json) before comparison. Reinstall from the same release if a file is missing.
+
+[04 target](../assets/studies/en/04.png) · [05 change](../assets/studies/en/05.png) · [06 composition](../assets/studies/en/06.png) · [07 time boundary](../assets/studies/en/07.png)
+
 1. **Look before drawing.** The person doing the work must open the three actual references and counterexample with an image viewer before each illustration task. Text descriptions cannot convey the standard.
-   - [01 Actors, tools and returns](../assets/visual-references/01-agents.png)
-   - [02 Parallel models and fusion](../assets/visual-references/02-fusion.png)
-   - [03 Two inputs, separate numerical outputs](../assets/visual-references/03-metrics.png)
-   - [Counterexample with indistinguishable roles](../assets/anti-examples/ambiguous.png)
+   - [01 Roles, a join and a return](../assets/studies/en/01.png)
+   - [02 Parallel retrieval and source verification](../assets/studies/en/02.png)
+   - [03 Two inputs, separate numerical outputs](../assets/studies/en/03.png)
+   - [Draft missing the retry trigger](../assets/studies/en/draft.png)
 2. For each figure record ID, reader question, closest benchmark, two visible features to adopt, details to leave behind and required entities and edges. Use 04 for a threshold, 05 for an experimental difference, 06 for a cumulative total and 07 for timing when applicable.
 3. Follow [asset and layout rules](page-and-figures.md). Compare the finished image with the closest reference at equal widths. Use Python and PyMuPDF from the skill directory, a full-size PNG or JPG and a fresh output path.
 
-    python scripts/compare_visual.py 03 "work/figure.png" "work/check-v1.png"
+    python scripts/compare_visual.py 03 "work/figure.png" "work/check-v1.png" --lang en
 
 Open the pair, zoom into details, then inspect the image on the actual exported page. Record version, reference, pair path, observations, repair and retest.
 
