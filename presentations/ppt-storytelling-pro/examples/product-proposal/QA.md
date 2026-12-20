@@ -1,3 +1,5 @@
+[English](QA.md) · [繁體中文](QA.zh-TW.md)
+
 # QA — Fieldwork multi-depth proposal
 
 - Ten slides with original editable mobile UI concept, proportional funnel bars, conditional scenario arithmetic, and decision matrix.

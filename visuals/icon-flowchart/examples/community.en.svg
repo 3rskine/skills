@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" role="img" aria-labelledby="title desc" font-family="Microsoft JhengHei, Noto Sans CJK TC, Noto Sans TC, PingFang TC, Arial, sans-serif">
+<title id="title">Verify both inputs before assigning a job</title>
+<desc id="desc">A photo starts image classification and an address check in parallel. Dispatch waits for both results before creating the job. If the details conflict, the dispatcher sends the job back to the desk.</desc>
+<metadata>Icons: Tabler Icons (MIT), Paweł Kuna. See assets/tabler/LICENSE.</metadata>
+<rect width="100%" height="100%" fill="#FBFBF8"/>
+<defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#486474"/></marker></defs>
+<text x="34" y="35" text-anchor="start" fill="#007269" font-size="17" font-weight="700">COMMUNITY    /    REPAIRS</text>
+<text x="32" y="87" text-anchor="start" fill="#102E40" font-size="35" font-weight="700">Verify both inputs before assigning a job</text>
+<path d="M34 111H1166" stroke="#B7C9CE" stroke-width="1.4"/>
+<path d="M184 279.0H215" fill="none" stroke="#486474" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M215 279.0V183.5H384" fill="none" stroke="#486474" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="299.5" y="170.5" text-anchor="middle" fill="#405969" font-size="18" font-weight="600">Photo</text>
+<path d="M215 279.0V374.5H384" fill="none" stroke="#486474" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="299.5" y="361.5" text-anchor="middle" fill="#405969" font-size="18" font-weight="600">Start check</text>
+<path d="M669 279.0H700" fill="none" stroke="#486474" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M500 183.5H669V279.0" fill="none" stroke="#486474" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="584.5" y="170.5" text-anchor="middle" fill="#405969" font-size="18" font-weight="600">Category</text>
+<path d="M500 374.5H669V279.0" fill="none" stroke="#486474" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="584.5" y="361.5" text-anchor="middle" fill="#405969" font-size="18" font-weight="600">Location</text>
+<path d="M816 279.0H916.0V279.0H1016" fill="none" stroke="#486474" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="916" y="266" text-anchor="middle" fill="#405969" font-size="18" font-weight="600">Job order</text>
+<path d="M1074 383.0V517H758V383.0" fill="none" stroke="#486474" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="916" y="547" text-anchor="middle" fill="#405969" font-size="18" font-weight="600">Conflict? Send back</text>
+<g transform="translate(94 247) scale(2.66667)" fill="none" stroke="#126599" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</g>
+<text x="126" y="342" text-anchor="middle" fill="#102E40" font-size="24" font-weight="700">Resident</text>
+<text x="126" y="371" text-anchor="middle" fill="#405969" font-size="19" font-weight="500">Uploads photo</text>
+<g transform="translate(410 151.5) scale(2.66667)" fill="none" stroke="#126599" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M15 8h.01" />
+  <path d="M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12z" />
+  <path d="M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5" />
+  <path d="M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3" />
+</g>
+<text x="442" y="246.5" text-anchor="middle" fill="#102E40" font-size="24" font-weight="700">Photo review</text>
+<text x="442" y="275.5" text-anchor="middle" fill="#405969" font-size="19" font-weight="500">Classify image</text>
+<g transform="translate(410 342.5) scale(2.66667)" fill="none" stroke="#126599" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</g>
+<text x="442" y="437.5" text-anchor="middle" fill="#102E40" font-size="24" font-weight="700">Address check</text>
+<text x="442" y="466.5" text-anchor="middle" fill="#405969" font-size="19" font-weight="500">Verify location</text>
+<g transform="translate(726 247) scale(2.66667)" fill="none" stroke="#126599" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M3 4m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z" />
+  <path d="M3 12m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z" />
+  <path d="M7 8l0 .01" />
+  <path d="M7 16l0 .01" />
+</g>
+<text x="758" y="342" text-anchor="middle" fill="#102E40" font-size="24" font-weight="700">Job desk</text>
+<text x="758" y="371" text-anchor="middle" fill="#405969" font-size="19" font-weight="500">Wait for both</text>
+<g transform="translate(1042 247) scale(2.66667)" fill="none" stroke="#AA4627" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M4 14v-3a8 8 0 1 1 16 0v3" />
+  <path d="M18 19c0 1.657 -2.686 3 -6 3" />
+  <path d="M4 14a2 2 0 0 1 2 -2h1a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2v-3z" />
+  <path d="M15 14a2 2 0 0 1 2 -2h1a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2v-3z" />
+</g>
+<text x="1074" y="342" text-anchor="middle" fill="#102E40" font-size="24" font-weight="700">Dispatcher</text>
+<text x="1074" y="371" text-anchor="middle" fill="#405969" font-size="19" font-weight="500">Review order</text>
+<path d="M34 592H1166" stroke="#B7C9CE" stroke-width="1.4"/>
+<text x="34" y="633" text-anchor="start" fill="#405969" font-size="19" font-weight="500">Both checks run together. Create the job only after both results arrive.</text>
+</svg>

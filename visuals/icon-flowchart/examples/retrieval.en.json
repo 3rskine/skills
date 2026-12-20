@@ -1,0 +1,95 @@
+{
+  "profile": "trace",
+  "theme": "night",
+  "heading": "RETRIEVAL    /    QUERY PATH",
+  "title": "Two searches feed one list of sources",
+  "description": "Search keywords and embeddings in parallel. Merge by rank and remove duplicate passages. Verify citations before release. Send unsupported claims back to the candidate list.",
+  "columns": [
+    [
+      [
+        "question",
+        "message",
+        "Question",
+        "One query"
+      ]
+    ],
+    [
+      [
+        "term",
+        "search",
+        "Word index",
+        "Match terms"
+      ],
+      [
+        "vector",
+        "brain",
+        "Vector index",
+        "Rank by meaning"
+      ]
+    ],
+    [
+      [
+        "merge",
+        "layers-linked",
+        "Merge hits",
+        "Deduplicate"
+      ]
+    ],
+    [
+      [
+        "answer",
+        "file-text",
+        "Draft answer",
+        "Keep source IDs"
+      ]
+    ],
+    [
+      [
+        "check",
+        "clipboard-check",
+        "Check sources",
+        "Publish if verified"
+      ]
+    ]
+  ],
+  "edges": [
+    [
+      "question",
+      "term"
+    ],
+    [
+      "question",
+      "vector"
+    ],
+    [
+      "term",
+      "merge"
+    ],
+    [
+      "vector",
+      "merge"
+    ],
+    [
+      "merge",
+      "answer"
+    ],
+    [
+      "answer",
+      "check"
+    ]
+  ],
+  "labels": [
+    "Terms",
+    "Vector",
+    "Rank",
+    "Rank",
+    "Excerpts",
+    "Verify"
+  ],
+  "feedback": [
+    "check",
+    "merge",
+    "Unsupported claim. Revisit the sources."
+  ],
+  "note": "Both searches use the same query. Leave the question open if the sources are insufficient."
+}

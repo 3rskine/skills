@@ -83,11 +83,19 @@ PASS actual native return flag changed
 PASS Coast fixture, marks, time axis, bars, target arithmetic, notes and four negative cases
 PASS Short v5 authoring, deck, 120 seat marks, budget, reserve, empty input and overwrite protection
 PASS Renamed title, hidden evidence and duplicated object labels flagged
+PASS Labelled slide footers, body ratios, logical steps, hidden objects, mixed prefixes and page order
 PASS reviewed public asset inventory
 PASS injected embedded media rejected
 PASS injected external relationship rejected
 PASS unexpected standalone asset rejected
 4 public asset regression checks passed
+PASS seats 3 slides per language, notes, native marks and physical IDs, {'brief': 55}
+PASS coast 4 slides per language, notes, native marks and physical IDs, {'brief': 90}
+PASS lesson 6 slides per language, notes, native marks and physical IDs, {'lesson': 79}
+PASS product-proposal 10 slides per language, notes, native marks and physical IDs, {'30s': 27, '2min': 111, '5min': 251}
+PASS mechanism 7 slides per language, notes, native marks and physical IDs, design workshop without a timed route
+PASS visual 4 slides per language, notes, native marks and physical IDs, design workshop without a timed route
+PASS 6 pairs, 68 slides. Check translation, clipping and live navigation separately.
 PASS scripts/validate_depth.py retired
 PASS scripts/plan_v4.py retired
 PASS templates/depth-contract.json retired

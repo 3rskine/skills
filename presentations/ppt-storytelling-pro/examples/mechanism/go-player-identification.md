@@ -1,3 +1,5 @@
+[English](go-player-identification.md) · [繁體中文](go-player-identification.zh-TW.md)
+
 # Case study: explaining Go player identification
 
 This technical-storytelling reference originates in the author's iterative work on a Go player-identification presentation. The public case below is a newly written, abstracted design walkthrough: it preserves the communication problem and the general mechanism, not the original contest deck, team identity, records, rankings, model weights, experimental settings, or artwork. It is not a verbatim before/after transcript or a claim that a particular presentation change was independently measured.

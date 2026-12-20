@@ -1,10 +1,16 @@
-# v1.1.0 — Decision briefing
+[English](release.md) · [繁體中文](release.zh-TW.md)
+
+# v1.2.0 — Bilingual release
+
+Both short cases ship with editable decks, plans, presenter cues and desktop comparisons in English and Traditional Chinese. Both editions use the same checks. Strict pagination recognizes consistent footer prefixes. The lesson, mechanism, visual workshop and interactive proposal also have matched Traditional Chinese decks. This release does not report a separate English blind trial.
+
+## v1.1.0 — Decision briefing
 
 The [one-minute field test](../examples/seats/README.md) includes a three-page before/after comparison and a small authoring helper. The first independent attempt had a usable editable deck but no written v5 plan. The revised version is a separate authored example. Neither equates to a measured improvement in audience understanding.
 
 The [new example](../examples/coast/README.md) is a four-slide, 90-second planned briefing made from fictional observations. The 360 data marks, three stations, minute positions, two nonzero bars, threshold arithmetic, speaker notes and alternate opening were checked against exported frames and the source. See the [revision comparison](../examples/coast/revision.png) and [fixture checks](../tests/test_coast.py). Desktop PowerPoint exports were used for static inspection. Live delivery, audience recall and assistive-technology performance remain unmeasured.
 
-# v1.0.0 — Initial official release
+## v1.0.0 — Initial official release
 
 One integrated six-layer methodology, one Presentation Plan v5, one validator and one artifact scanner. The release is self-contained; no earlier development package is necessary.
 

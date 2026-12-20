@@ -1,36 +1,44 @@
-# Skills
+[English](README.md) · [繁體中文](README.zh-TW.md)
 
-把技術流程、書面報告和現場簡報做成可查證、可編輯的成品。每一套都能獨立安裝。三套一起使用時，以同一份來源為準，按各媒介的閱讀方式重新編排。
+# Skills for diagrams, reports and presentations
 
-| 你要交付的東西 | 使用哪一套 | 可以直接看什麼 |
+[Architecture diagrams](visuals/icon-flowchart/) · [Word reports](documents/word-report/) · [PowerPoint storytelling](presentations/ppt-storytelling-pro/) · [Verification](VERIFY.md) · [Paired trials](TRIALS.md)
+
+Install one skill or all three. Each understands English and Traditional Chinese. Choose the language of the deliverable independently of the language of your instructions. Ask for both to get two matched editions with the same evidence and units.
+
+| Deliverable | Skill | See an actual result |
 |---|---|---|
-| 架構圖、流程圖、技術文件插圖 | [icon-flowchart](visuals/icon-flowchart/) | [復線補傳](visuals/icon-flowchart/examples/coast/) · [圖書預約兩版](visuals/icon-flowchart/examples/library.md) · [檢索回路](visuals/icon-flowchart/examples/retrieval.png) |
-| 草稿重整、技術報告、Word 和 PDF | [word-report](documents/word-report/) | [初稿與成稿](documents/word-report/examples/coast/) · [可編輯 DOCX](documents/word-report/examples/coast/coast.docx) · [PDF](documents/word-report/examples/coast/coast.pdf) |
-| 短講、提案、研究說明與多路徑簡報 | [ppt-storytelling-pro 1.1](presentations/ppt-storytelling-pro/) | [一分鐘前後對照](presentations/ppt-storytelling-pro/examples/seats/) · [四頁可編輯 PPTX](presentations/ppt-storytelling-pro/examples/coast/coast.pptx) · [多路徑導覽](presentations/ppt-storytelling-pro/examples/product-proposal/) |
+| Architecture, data flow or operating procedure | [icon-flowchart](visuals/icon-flowchart/) | [Offline queue](visuals/icon-flowchart/examples/coast/README.md) · [Library hold](visuals/icon-flowchart/examples/library.md) · [Routing and return](visuals/icon-flowchart/examples/community.md) |
+| An editable report and matching PDF | [word-report](documents/word-report/) | [First export and revision](documents/word-report/examples/coast/README.md) · [Word](documents/word-report/examples/coast/coast.en.docx) · [PDF](documents/word-report/examples/coast/coast.en.pdf) |
+| A decision briefing, lesson or interactive proposal | [ppt-storytelling-pro](presentations/ppt-storytelling-pro/) | [One-minute revision](presentations/ppt-storytelling-pro/examples/seats/README.md) · [Editable slides](presentations/ppt-storytelling-pro/examples/coast/coast.en.pptx) · [Guided routes](presentations/ppt-storytelling-pro/examples/product-proposal/README.md) |
 
-## 同一批資料，三種讀法
+[All six bilingual deck examples](presentations/ppt-storytelling-pro/README.md) · [Number-line lesson](presentations/ppt-storytelling-pro/examples/lesson/README.md) · [Interactive proposal](presentations/ppt-storytelling-pro/examples/product-proposal/README.md)
 
-虛構的三站觀測網在結算時收到全部 360 筆讀值，其中 300 筆在兩分鐘內送達。這一組例子專門展示如何保留同一個分母，改變讀者查找資料的方式。
+## One dataset, three reading tasks
 
-**架構圖要能沿線追蹤。** 讀者要找斷線時資料存在哪裡、復線後從哪裡去重。條件放在箭頭旁，統計圖另做。
+A fictional monitoring network received all 360 readings eventually. Only 300 arrived in the first two minutes. Keep that denominator fixed when moving between media.
 
-![直接上傳和本機暫存都經接收服務去重，再寫進資料庫](visuals/icon-flowchart/examples/coast/flow.png)
+**Trace a reading.** Follow the offline path. Find the queue and the point where a retry is identified.
 
-**報告要能重算。** 用第一頁核對站別數值及全網門檻，第二頁追補傳流程與含截止點的判定。保留可編輯表格、同版 PDF、初版與視覺修改紀錄。
+![Online and offline paths meet at the same duplicate check before a single write](visuals/icon-flowchart/examples/coast/flow.en.png)
 
-![兩頁 Word 報告，含達標比較、原生表格、傳送路徑和截止時間示例](documents/word-report/examples/coast/preview.png)
+**Check the calculation.** The first page compares stations and includes an editable table. Page two explains how a reading on the exact cutoff is counted.
 
-**簡報要能跟著主講者做決定。** 開場說明逾時規模，接著用一筆讀值解釋時限，最後決定先查哪裡、如何複測。
+![Two-page report showing the network target, station comparison, transmission and elapsed time](documents/word-report/examples/coast/preview.en.png)
 
-![四張原生投影片，說明收齊與準時的差別、單筆時間、調查順序及差 24 筆的門檻](presentations/ppt-storytelling-pro/examples/coast/preview.png)
+**Make a decision.** Explain why full receipt can coexist with late arrivals. Decide where to investigate first and what the next measurement has to show.
 
-各案例附設計來源、修改前後、採用理由、限制和複查方法。這些示範使用合成情境，沒有量測真人理解率或承諾特定模型每次都能產出相同品質。
+![Four slides showing the gap, one timestamp, the priority station and the 324-reading threshold](presentations/ppt-storytelling-pro/examples/coast/preview.en.png)
 
-## 安裝
+The examples include design references, real exports, revisions and retests. The scenarios are synthetic. There are no claims of measured reader speed or a guaranteed result from a particular agent.
 
-複製要用的完整目錄到 Codex 的 `~/.codex/skills/` 或 Claude Code 的 `~/.claude/skills/`。有舊版時先將舊目錄備份到技能資料夾外。原先名為 `icon` 的圖解技能已統一為 `icon-flowchart`。更新後重開工作階段。
+## Install
 
-```bash
+[Diagram guide](visuals/icon-flowchart/guide.md) · [Report guide](documents/word-report/guide.md) · [Deck guide](presentations/ppt-storytelling-pro/guide.md)
+
+Copy the complete directories under `~/.codex/skills/` or `~/.claude/skills/`. Move older versions outside that directory first. The earlier `icon` package is now `icon-flowchart`. Restart the session after installation.
+
+```sh
 git clone https://github.com/3rskine/skills
 mkdir -p ~/.codex/skills
 cp -r skills/visuals/icon-flowchart ~/.codex/skills/
@@ -38,8 +46,8 @@ cp -r skills/documents/word-report ~/.codex/skills/
 cp -r skills/presentations/ppt-storytelling-pro ~/.codex/skills/
 ```
 
-用 `$icon-flowchart`、`$word-report` 或 `$ppt-storytelling-pro` 指定工作。套件、字型和執行指令見各自的 README。[跨技能驗證步驟](VERIFY.md)包含重製與目視驗收。
+Invoke `$icon-flowchart`, `$word-report` or `$ppt-storytelling-pro`. Every install has a single skill entry. Use the language link on a guide to change editions. File names, commands and JSON keys are shared. [Check both editions](VERIFY.md) after modifying this repository.
 
-## 授權
+## Rights
 
-本倉庫原創內容採 [MIT](LICENSE)。Tabler 圖示隨附[原始授權](visuals/icon-flowchart/assets/tabler/LICENSE)。外部網站、參考圖與商標各依原權利條款，使用前請核對。
+Original project material is under [MIT](LICENSE). Keep the [Tabler notice](visuals/icon-flowchart/assets/tabler/LICENSE) with redistributed icons. Check third-party terms for external references, trademarks and design benchmarks.

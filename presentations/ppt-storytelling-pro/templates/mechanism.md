@@ -1,6 +1,8 @@
+[English](mechanism.md) · [繁體中文](mechanism.zh-TW.md)
+
 # Mechanism contract (L2)
 Use a tree for categories and a directed graph for mechanisms. Keep complete internal understanding separate from what is shown.
-|Node ID|Type (data/actor/model/process/state/label/output/decision/constraint)|Definition|Source/evidence ID|Known or unknown|Required for audience?| 
+|Node ID|Type (data/actor/model/process/state/label/output/decision/constraint)|Definition|Source/evidence ID|Known or unknown|Required for audience?|
 |---|---|---|---|---|---|
 |Edge ID|From|To|Meaning (data flow/control/comparison/feedback/causal/contains)|Condition|Evidence ID|
 |---|---|---|---|---|---|

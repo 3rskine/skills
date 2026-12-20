@@ -65,3 +65,19 @@ for mutation in ('hidden','duplicate'):
         codes={x['code'] for x in inspect_deck(target,True,plan=plan)['issues']}
         assert {'hidden':'HIDDEN_EVIDENCE','duplicate':'AMBIGUOUS_EVIDENCE_BINDING'}[mutation] in codes,codes
 print('PASS Renamed title, hidden evidence and duplicated object labels flagged')
+
+
+from audit_pptx import stable_footers
+def numbered(n, prefix="Brief", y=930, hidden=0):
+    return ET.fromstring(f'<sld><cSld><spTree><sp><nvSpPr><cNvPr name="page" hidden="{hidden}"/></nvSpPr>'
+       f'<spPr><xfrm><off x="10" y="{y}"/></xfrm></spPr><txBody><p><r><t>{prefix}     {n} / 2</t></r></p></txBody></sp></spTree></cSld></sld>')
+for label in ('Brief','館長決策簡報'):
+    series=[numbered(k,label) for k in (1,2)]
+    assert stable_footers(series,1000,None)=={1:[1,2],2:[2,2]}
+    assert stable_footers(series,1000,{label:2})=={}
+    assert not stable_footers([numbered(k,label,500) for k in (1,2)],1000,None)
+assert not stable_footers([numbered(1),numbered(2,'Other')],1000,None)
+assert not stable_footers([numbered(1),numbered(2,hidden=1)],1000,None)
+assert not stable_footers([numbered(1)],1000,None)
+assert stable_footers([numbered(2),numbered(1)],1000,None)[1]==[2,2]
+print('PASS Labelled slide footers, body ratios, logical steps, hidden objects, mixed prefixes and page order')

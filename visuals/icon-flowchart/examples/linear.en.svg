@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 200" width="1120" height="200" role="img">
+<title>Order fulfillment</title>
+<rect width="100%" height="100%" fill="#F4F7F9"/>
+<defs><marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#486476"/></marker></defs>
+<path d="M195.39 100.0 H270.0 V100.0 H317.77" stroke="#486476" stroke-width="2.4" marker-end="url(#tip)" fill="none"/>
+<path d="M512.23 100.0 H560.0 V100.0 H632.78" stroke="#486476" stroke-width="2.4" marker-end="url(#tip)" fill="none"/>
+<path d="M777.22 100.0 H850.0 V100.0 H904.48" stroke="#486476" stroke-width="2.4" marker-end="url(#tip)" fill="none"/>
+<g transform="translate(97 42.0) scale(2.333)" stroke="#2276AC" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M6 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M17 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M17 17h-11v-14h-2" />
+  <path d="M6 5l14 1l-1 7h-13" />
+</g>
+<text x="125" y="127.0" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans CJK TC, Arial, sans-serif" font-size="22" font-weight="700" fill="#15324A">New order</text>
+<text x="125" y="154.0" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans CJK TC, Arial, sans-serif" font-size="17" font-weight="400" fill="#486476">Check items</text>
+<g transform="translate(387 42.0) scale(2.333)" stroke="#2276AC" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5" />
+  <path d="M12 12l8 -4.5" />
+  <path d="M12 12l0 9" />
+  <path d="M12 12l-8 -4.5" />
+  <path d="M16 5.25l-8 4.5" />
+</g>
+<text x="415" y="127.0" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans CJK TC, Arial, sans-serif" font-size="22" font-weight="700" fill="#15324A">Pick and pack</text>
+<text x="415" y="154.0" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans CJK TC, Arial, sans-serif" font-size="17" font-weight="400" fill="#486476">Match order</text>
+<g transform="translate(677 42.0) scale(2.333)" stroke="#2276AC" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M5 17h-2v-11a1 1 0 0 1 1 -1h9v12m-4 0h6m4 0h2v-6h-8m0 -5h5l3 5" />
+</g>
+<text x="705" y="127.0" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans CJK TC, Arial, sans-serif" font-size="22" font-weight="700" fill="#15324A">Ship</text>
+<text x="705" y="154.0" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans CJK TC, Arial, sans-serif" font-size="17" font-weight="400" fill="#486476">Track parcel</text>
+<g transform="translate(967 42.0) scale(2.333)" stroke="#087D72" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+  <path d="M9 12l2 2l4 -4" />
+</g>
+<text x="995" y="127.0" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans CJK TC, Arial, sans-serif" font-size="22" font-weight="700" fill="#15324A">Sign receipt</text>
+<text x="995" y="154.0" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans CJK TC, Arial, sans-serif" font-size="17" font-weight="400" fill="#087D72">Log time</text>
+</svg>

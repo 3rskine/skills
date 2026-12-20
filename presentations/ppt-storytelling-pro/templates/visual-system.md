@@ -1,3 +1,5 @@
+[English](visual-system.md) · [繁體中文](visual-system.zh-TW.md)
+
 # Deck-wide visual vocabulary (L4)
 |Semantic ID|Mechanism node / concept|Role|Meaning|Stable visual form and label|Allowed variants|First frame (definition)|Later reuse|Forbidden ambiguity|
 |---|---|---|---|---|---|---|---|---|

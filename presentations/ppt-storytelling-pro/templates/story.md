@@ -1,3 +1,5 @@
+[English](story.md) · [繁體中文](story.zh-TW.md)
+
 # Enable audience judgment
 
 Write questions and answers before page numbers. Merge tables for small tasks; do not deliver empty forms.

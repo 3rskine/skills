@@ -1,35 +1,85 @@
-# PPT Storytelling Pro v1.1.0
+[English](README.md) · [繁體中文](README.zh-TW.md)
 
-[English README](README.md) · [Skill](SKILL.md) · [產品提案展示](examples/product-proposal/README.md)
+# PPT Storytelling Pro 簡報敘事與製作
 
-觀眾好消化、我們好解釋、觀眾帶得走。英文為主要維護語言，簡報語言則依聽眾和需求決定。完整整合 L1–L6，採單一 Presentation Plan v5（內部資料格式，與發布版號獨立） 串連聽眾、主張、證據、機制、理解狀態、視覺語彙、章節、播放造訪與時間，不再維護平行的深度契約。短路徑和完整路徑都需保留必要決策；只有能補足理解或決策的細節才展開。
+把複雜材料整理成有依據、能說明、可編輯的簡報。這套技能由 Logic-First Presentation（LFP 3.0.0）發展而來。
 
-## 新增短講示範
+[技能入口](SKILL.md) · [繁中操作指南](guide.zh-TW.md) · [分層提案](examples/product-proposal/README.zh-TW.md) · [評測方法](evals/benchmark.zh-TW.md)
 
-[一分鐘提案的三頁前後對照](examples/seats/README.md) · [活動座位決策簡報](examples/seats/seats.pptx) · [快速建立 v5 計畫](examples/seats/author.py)。以同一份虛構題目說明名單、場地和實際到場的差別。
+## 1.2.0 雙語版
 
-[完整案例](examples/coast/README.md) · [可編輯簡報](examples/coast/coast.pptx) · [開場設計比較](examples/coast/revision.png) · [逐頁講稿](examples/coast/speaker-notes.md)
+[一分鐘改稿](examples/seats/README.zh-TW.md)有[三頁簡報](examples/seats/seats.pptx)及[短版計畫程式](examples/seats/author.py)。三頁都能比較初稿及改稿。另有[四頁主管簡報](examples/coast/README.zh-TW.md)、[可編輯檔](examples/coast/coast.pptx)及[兩種開場](examples/coast/revision.png)。兩個案例均有繁中和英文簡報、計畫、講者提示、實際匯出對照與重建方式。
 
-![四頁示範，從同一批讀值說明收齊與準時的差別、哪個站值得先查、下一輪如何驗收](examples/coast/preview.png)
+![從收件情形、逾時、排查次序到下次驗收的虛構案例](examples/coast/preview.png)
 
-計畫講述時間 90 秒，尚未做真人計時。可用 `scripts/proof_sheet.py` 以兩份 PDF 產生同寬前後對照，再逐張開圖檢查。檔案檢查會另測範例的時間刻度、數量和比例。
+六層手冊、表單、操作指引與評測均有繁中和英文。依讀者指定交付語言。v5 指內部資料格式，與發行版號分開。不同講述深度共用主張、證據、概念狀態、物件 ID 和實際路徑。六套完整簡報都有繁中及英文原生檔和對應預覽。
 
-## 多路徑提案
+## 六套案例的原生檔
 
-![產品提案展示](examples/product-proposal/Preview.png)
+兩種語言各 34 頁。新寫簡報只使用一份對應語言的計畫。視覺工作坊和訊號示意只示範構圖，未附路徑計畫。
 
-[下載可編輯 PPTX](examples/product-proposal/Fieldwork_Multi_Depth_Proposal.pptx) · [三套講者動線](examples/product-proposal/speaker-notes.md)
+|案例|可編輯檔|預覽與使用方法|
+|---|---|---|
+|座位分配|[3 頁](examples/seats/seats.pptx)|[一分鐘試辦](examples/seats/README.zh-TW.md)|
+|潮位觀測|[4 頁](examples/coast/coast.pptx)|[主管決策](examples/coast/README.zh-TW.md)|
+|數線教學|[6 頁](examples/lesson/lesson.zh-TW.pptx)|[預測與揭示](examples/lesson/README.zh-TW.md)|
+|訊號分類|[7 頁](examples/mechanism/mechanism.zh-TW.pptx)|[機制說明](examples/mechanism/README.zh-TW.md)|
+|視覺工作坊|[4 頁](examples/visual/visual-workshop.zh-TW.pptx)|[構圖前後](examples/visual/README.zh-TW.md)|
+|Fieldwork|[10 頁](examples/product-proposal/Fieldwork_Multi_Depth_Proposal.zh-TW.pptx)|[三條講述路徑](examples/product-proposal/README.zh-TW.md)|
 
-30 秒 / 2 分鐘 / 5 分鐘為示範，並非所有簡報的強制格式。原生 Slide Zoom、Section Zoom 的 OOXML 可驗證；桌面播放、真人理解及計時尚未驗證。
+## 六層如何合用
 
-[圍棋棋手辨識案例：技術敘事與人工設計取捨](examples/mechanism/go-player-identification.md)（英文公開案例解析，另附原創可編輯的訊號分類示範；不公開競賽原始簡報或數據）。
+先確立聽眾要理解或決定的事，再安排頁數。把 MECE、根據、系統機制、先備知識、視覺角色與播放狀態連在一起。依環境實作原生互動，並區分實測、模擬和無法測試。
 
-若已安裝開發版，請先備份至其他位置，再完整替換 `ppt-storytelling-pro` 資料夾，不要合併檔案。
+| 層次 | 主要產物 |
+|---|---|
+| L1 受眾與目的 | 先備知識、決策、限制和遷移目標 |
+| L2 論證與證據 | 論證樹、證據表、機制圖 |
+| L3 敘事與理解 | 追問鏈、概念狀態、路徑 |
+| L4 視覺語言 | 全份簡報的視覺詞彙、字體和構圖 |
+| L5 PowerPoint 製作 | 原生物件、狀態、動畫、節、Zoom |
+| L6 驗證與改進 | 渲染、結構、理解及回歸測試 |
 
-```sh
-python3 tests/run_all.py
-python3 scripts/validate_plan.py examples/product-proposal/plan.json
-python3 scripts/audit_public_assets.py
-```
+## 一個決策，三種時間
 
-Fieldwork 展示案例為獨立創作的虛構維修工單情境，所有數字均為模擬假設，不含講座原始案例或素材。公開貢獻規則請見 [publication.md](docs/publication.md) 及 [release.md](docs/release.md)。
+[案例說明](examples/product-proposal/README.zh-TW.md) · [下載原生簡報](examples/product-proposal/Fieldwork_Multi_Depth_Proposal.zh-TW.pptx) · [講者手冊](examples/product-proposal/speaker-notes.zh-TW.md)
+
+![分層產品提案](examples/product-proposal/preview.zh-TW.png)
+
+| 時間 | 講者動線 | 預計時間 |
+|---|---|---:|
+| 30 秒 | S01 → S10 | 27 秒 |
+| 2 分鐘 | S01 → S03 → S01 → S05 → S01 → S07 → S01 → S10 | 111 秒 |
+| 5 分鐘 | S01 → S02 → S03–04 → S02 → S05–06 → S02 → S07–09 → S02 → S10 | 251 秒 |
+
+開場與收束共用，每章入口先提供可獨立理解的摘要，深層選單標出章節範圍和子題。檔案有原生投影片與節 Zoom。尚未實測動態播放。Fieldwork 是獨立創作的虛構維修流程，時間是規劃值。
+
+## 技術說明
+
+[圍棋棋手辨識案例](examples/mechanism/go-player-identification.zh-TW.md)與[可編輯的合成案例](examples/mechanism/README.zh-TW.md)展示如何分別呈現輸入、編碼器、表徵、監督與推論。未公開原始競賽簡報、資料或結果。
+
+## 安裝與使用
+
+下載或複製整個儲存庫。先備份已有的開發版，再整個替換含 `SKILL.md` 的資料夾。Claude Code 可放在 `~/.claude/skills/ppt-storytelling-pro/`，Codex 可使用支援的技能目錄，例如專案內的 `.agents/skills/ppt-storytelling-pro/`。其他環境依其安裝說明操作，必要時重載。一般聊天也能提供技能和相關手冊，實作功能仍取決於工具。未逐一驗證所有主機與版本。
+
+可以直接說「用 $ppt-storytelling-pro 把這份研究報告做成五分鐘可編輯簡報。配合評分規準說明運作機制，清楚界定證據能支持的結論。」也可只做大綱、稽核、局部改稿或依參考畫面重建。
+
+## 執行檢查
+
+Python 3.10 以上。基本驗證器只用標準函式庫。
+
+    python tests/run_all.py
+    python scripts/audit_public_assets.py
+    python scripts/validate_plan.py examples/product-proposal/plan.zh-TW.json
+    python scripts/validate_plan.py examples/lesson/plan.zh-TW.json
+    python scripts/audit_pptx.py examples/product-proposal/Fieldwork_Multi_Depth_Proposal.zh-TW.pptx --plan examples/product-proposal/plan.zh-TW.json --physical --compact
+
+教學範例可用 `python-pptx` 及 `examples/lesson/build.py` 建置。產品案例附原始碼和重建步驟。測試範圍見[查核指引](references/checks.zh-TW.md)。設計品質、理解、計時和動態播放都要另外驗證。
+
+## 目錄與公開範圍
+
+- `playbooks/` 為雙語六層手冊。`templates/` 為選用工作表及唯一計畫起始檔。
+- `references/` 為視覺做法、重建、查核、來源與格式。`examples/` 為可編輯簡報和視覺對照。
+- `scripts/` 與 `tests/` 提供 PPTX 查核和回歸測試。`evals/` 提供跨領域盲測程序。
+
+[發布檢查](docs/release.zh-TW.md)記錄驗證和限制。[來源](references/origins.zh-TW.md)說明致謝與取材邊界。未包含講者照片、逐字稿、重製課程投影片或私人檔案，亦未複製第三方技能程式。原創部分適用根目錄 MIT 授權，新增素材請先讀[公開清單](docs/publication.zh-TW.md)。

@@ -1,0 +1,56 @@
+{
+  "title": "Review, revise and release",
+  "columns": [
+    [
+      [
+        "a",
+        "file-code",
+        "Submit",
+        "Include tests"
+      ]
+    ],
+    [
+      [
+        "b",
+        "code",
+        "Revise",
+        "Update version"
+      ]
+    ],
+    [
+      [
+        "c",
+        "clipboard-check",
+        "Peer review",
+        "Check criteria"
+      ]
+    ],
+    [
+      [
+        "d",
+        "cloud-upload",
+        "Release",
+        "Record version"
+      ]
+    ]
+  ],
+  "edges": [
+    [
+      "a",
+      "b"
+    ],
+    [
+      "b",
+      "c"
+    ],
+    [
+      "c",
+      "d"
+    ]
+  ],
+  "feedback": [
+    "c",
+    "b",
+    "Needs revision"
+  ]
+}

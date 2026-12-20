@@ -1,3 +1,5 @@
+[English](playback.md) · [繁體中文](playback.zh-TW.md)
+
 # Route design worksheet (optional, transcribe once into Presentation Plan v5)
 
 Work in one `plan.json`. Do not maintain a second route or depth contract. Physical pages and their contiguous chapters own the stable IDs; frames own actual state and claims; visits reference the frames and own speaking time. Establish common minimum, opening and closing requirements, then extra required claims/evidence per complete depth. Use a linear route if enough; a quick/deep pair is useful only when scope and native return differ. A shared chapter entry must be independently useful in the short path. Put optional follow-up in the chapter.

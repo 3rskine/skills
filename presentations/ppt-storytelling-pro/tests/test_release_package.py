@@ -14,6 +14,6 @@ for p in ROOT.rglob('*.md'):
   if not target or ':' in target or target.startswith('/') or ' ' in target:continue
   assert (p.parent/target).exists(),(p.relative_to(ROOT),target)
 ok(True,'Markdown local links resolve')
-ok('version: \'1.1.0\'' in (ROOT/'SKILL.md').read_text(),'skill version')
+ok('version: \'1.2.0\'' in (ROOT/'SKILL.md').read_text(encoding='utf-8'),'skill version')
 for p in ROOT.rglob('plan.json'):ok(json.loads(p.read_text(encoding='utf-8'))['version']==5,p.relative_to(ROOT).as_posix())
 print(n,'package checks passed')

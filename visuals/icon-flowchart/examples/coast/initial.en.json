@@ -1,0 +1,65 @@
+{
+  "title": "An offline gauge keeps its readings",
+  "columns": [
+    [
+      [
+        "station",
+        "antenna",
+        "Tide gauge",
+        "Site + seq."
+      ]
+    ],
+    [
+      [
+        "live",
+        "cloud-upload",
+        "Direct upload",
+        "Send reading"
+      ],
+      [
+        "cache",
+        "archive",
+        "Local queue",
+        "Keep sample time"
+      ]
+    ],
+    [
+      [
+        "receive",
+        "server",
+        "Receiver",
+        "Drop repeats"
+      ]
+    ],
+    [
+      [
+        "store",
+        "database",
+        "Data store",
+        "Log first arrival"
+      ]
+    ]
+  ],
+  "edges": [
+    [
+      "station",
+      "live"
+    ],
+    [
+      "station",
+      "cache"
+    ],
+    [
+      "live",
+      "receive"
+    ],
+    [
+      "cache",
+      "receive"
+    ],
+    [
+      "receive",
+      "store"
+    ]
+  ]
+}

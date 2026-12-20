@@ -1,3 +1,5 @@
+[English](slide-spec.md) · [繁體中文](slide-spec.zh-TW.md)
+
 # Frame and native implementation spec (L4–L5)
 For each page: ID, section, role (claim/required evidence/optional depth/navigation/recap/resource), audience question/answer/new knowledge/next question, rubric and evidence ID, new terms/prerequisites, headline/context, thread callback, actual spoken script, entry/exit and time.
 - Refer to visual-system.md: semantic/instance IDs, previous and next use, mechanism.md mapping.

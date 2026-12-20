@@ -1,3 +1,5 @@
+[English](04-visual.md) · [繁體中文](04-visual.zh-TW.md)
+
 # L4 — Visual language at three scales
 
 **Output:** shared `visual_vocabulary`, actual object instances, frame specifications and representative rendered comparisons. The visual system must carry the reasoning, not decorate it. Read `references/visual-recipes.md` for precise practices and `references/reconstruction.md` for the iterative loop.

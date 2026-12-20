@@ -42,7 +42,12 @@ def run(args):
         for k, ((doc,i,label),h) in enumerate(zip(frames,heights)):
             x = 16 + (k%2)*(width+16)
             y = 16 + (k//2)*row_h
-            page.insert_text((x,y+15),f'{label}    {i+1:02}',fontname='hebo',fontsize=13,color=(.08,.2,.24))
+            lang = getattr(args, 'lang', 'en')
+            if lang == 'zh-TW':
+                caption = ('原稿' if label == 'BEFORE' else '成稿') if args.baseline else '第'
+                page.insert_text((x,y+15),f'{caption} {i+1:02} 頁',fontname='china-t',fontsize=13,color=(.08,.2,.24))
+            else:
+                page.insert_text((x,y+15),f'{label}    {i+1:02}',fontname='hebo',fontsize=13,color=(.08,.2,.24))
             box = fitz.Rect(x,y+30,x+width,y+30+h)
             page.draw_rect(box, color=None, fill=(1,1,1))
             page.show_pdf_page(box, doc, i)
@@ -58,5 +63,6 @@ if __name__=='__main__':
     ap.add_argument('--pages',help='1-based numbers, e.g. 1,3,4')
     ap.add_argument('--baseline',type=Path)
     ap.add_argument('--before-pages',help='Match these baseline pages to --pages in order')
+    ap.add_argument('--lang',choices=('en','zh-TW'),default='en',help='Labels on the proof sheet')
     ap.add_argument('--width',type=int,default=580)
     run(ap.parse_args())

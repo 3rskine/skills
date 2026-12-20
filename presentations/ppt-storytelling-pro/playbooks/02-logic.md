@@ -1,3 +1,5 @@
+[English](02-logic.md) · [繁體中文](02-logic.zh-TW.md)
+
 # L2 — Logic, mechanism and evidence
 
 **Output:** `claims`, `evidence`, `comparisons`, `mechanism`, and concepts in the unified plan. Do not begin visual composition until dependencies and limits are sound.

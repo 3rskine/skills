@@ -1,3 +1,5 @@
+[English](publication.md) · [繁體中文](publication.zh-TW.md)
+
 # Public contributions and provenance
 
 - The official Skill is distributed within the categorized Skills repository. Follow its root MIT license for original project material.

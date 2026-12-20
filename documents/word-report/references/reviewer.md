@@ -1,2 +1,9 @@
-# 獨立審稿
-由主控隔離製作者上下文，給評審原稿、成品、必要規格與證據，不給前次評語、理想答案及自評結論。先獨立開檔看全頁，再抽回證據清單核實。檢查主張保真、例外分支、圖表單位分母、計算、圖示來源、跨頁排版、未填欄與引用。列頁碼、可重現問題、影響、修復和通過條件。分開原有缺件與新引入錯誤。錯誤事實、漏前提、失真圖、無法辨讀或必要證據缺失退回。小修可列建議。保留原始盲測成品，修訂另存並交獨立評審複驗。無授權時只做自驗並明示。工具輸出不能自動判定語意完整。
+[English](reviewer.md) · [繁體中文](reviewer.zh-TW.md)
+
+# Independent review
+
+When authorized, isolate the reviewer from the author's conversation. Provide source, result, applicable specifications and evidence. Withhold desired answers, self-ratings and past comments. Open every actual page before checking the author's records.
+
+Verify claim fidelity, exceptions, denominators, calculations, icons, page breaks, unresolved fields and references. Report the page, reproducible defect, impact, remedy and acceptance test. Distinguish inherited deficiencies from regressions. Return factual errors, missing prerequisites, misleading figures, illegibility and missing required evidence for repair. Separate optional refinements.
+
+Preserve the blind submission unchanged. Save later revisions separately and recheck independently where permitted. Otherwise report the work as self-review. Tools cannot certify meaning.

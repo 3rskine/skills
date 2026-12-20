@@ -6,7 +6,7 @@ from zipfile import ZipFile
 from xml.etree import ElementTree as E
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
 from audit_pptx import inspect_deck,compare
-lesson=json.loads((ROOT/'examples/lesson/plan.json').read_text());product=json.loads((ROOT/'examples/product-proposal/plan.json').read_text());ld=ROOT/'examples/lesson/lesson.pptx';pd=ROOT/'examples/product-proposal/Fieldwork_Multi_Depth_Proposal.pptx';n=0
+lesson=json.loads((ROOT/'examples/lesson/plan.json').read_text(encoding='utf-8'));product=json.loads((ROOT/'examples/product-proposal/plan.json').read_text(encoding='utf-8'));ld=ROOT/'examples/lesson/lesson.pptx';pd=ROOT/'examples/product-proposal/Fieldwork_Multi_Depth_Proposal.pptx';n=0
 def ok(condition,label):
     global n
     assert condition,label; n+=1;print('PASS',label)

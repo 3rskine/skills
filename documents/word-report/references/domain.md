@@ -1,16 +1,27 @@
-# 從讀者問題選版面
-先定義受眾、用途、不可改範本、決策或研究問題、可用證據與不確定性。沒有對應類別時按讀者任務組合。使用者原章名與正式格式優先。
-- 工程與作業程序追蹤輸入、依賴、正常、降級、復原與驗收。必須查跨段才能拼出連接或控制時補圖。空間圖保留位置，時序圖保留先後，不把關聯畫成因果。
-- 實證、自然科學與模型研究用問題、資料範圍、對照、方法、估計、限制。分開訓練與評估、觀察與機制。原始影像保留全景、比例尺及局部對應，示意另列。無原始觀察不生成實驗證據。
-- 商業及政策提案先列選擇、比較基準、限制與風險。財務分清存量與流量、固定與變動、期間與幣別。摘要提示瓶頸與可驗證條件。
-- 人文、質性與文獻分析保留原話、講者、反例、註腳頁碼和競爭解釋。主張與支持段落配對，訪談頻次不外推比例。法規區分原文、版本、適用條件與作者解讀。無量化問題不造 KPI。
-- 設計、教育及案例研究展示任務、過程選擇、作品或觀察、回饋與局限。前後比較固定尺度與評判基準，不追求裝飾密度。
+[English](domain.md) · [繁體中文](domain.zh-TW.md)
 
-## 圖表選擇與反例
-比較用共同零點的條圖，需求與目標標同尺度刻線並列精確值。時間趨勢用實際間距折線，事件用時間軸，區間任務用甘特圖。分布用直方或箱形圖，關聯用散點與樣本量。單一變因差異用消融點圖並標共同基準，多變因不歸功單因。分類錯誤用混淆矩陣，列明真實軸、預測軸、計數與正規化分母。效果量用點及有明確定義的區間，不猜誤差。增減用瀑布圖，起點加有號變動等於終點。占比須同母體且可加總。精確查值保留原生表。路徑圖只連有依據的端點。
-## 文字與整頁
-先寫具體發現再寫依據、比較與限制。用主詞及有意義的動詞取代空泛評語、排比、重複小結與過度承諾。把「大幅改善」換成有母體與時間的差值，區分百分點與相對百分比。沒有檢定不用顯著。原作者語氣、引用與推測強度保持一致。摘要、表格、圖說及結論逐項比對，圖內文字以目視另查。
-看跨頁縮圖檢查主次節奏，再看每頁的標題、首要結論、視覺證據、解釋、來源。短摘要與密集明細可相鄰，統一網格、表頭、頁碼及題注。跨頁引用用成稿頁碼。長表重覆欄頭，避免孤行。整頁標竿只示範層級與留白。
+# Choose a layout from the reader's task
 
-## 獨立審查常見退件點
-對狀態圖逐一核對所有標籤是否適用於當前狀態，平時與故障、計畫與現況分開。報告內統一圖說位置，圖與圖說不拆頁。每一步量綱換算與效率係數分開列出，避免用沒有說明的合併常數。核對工具列出句段與數值增刪，仍須人工追查主詞、因果、條件與說話者。測試邊界見 [合成案例](../tests/results.md)。
+Identify the audience, purpose, fixed template, research question or decision, evidence and uncertainty. Combine approaches for a mixed task. Official formats and the user's requested chapter names take priority.
+
+- **Engineering and procedures.** Trace inputs, dependencies, normal operation, degradation, recovery and acceptance. Add a figure when readers would otherwise reconstruct connections from separate paragraphs. Preserve positions in spatial views and order in timelines. Do not imply causation from a link.
+- **Research, science and model evaluation.** Show the question, data scope, controls, methods, estimates and limitations. Separate training and evaluation, observation and proposed mechanism. Retain overview, scale and location for measured images. Mark explanatory schematics separately. Never generate experimental evidence.
+- **Business and policy.** Lead with options, comparison baseline, constraints and risk. Separate stock from flow, fixed from variable, and identify periods and currencies. The summary should reveal the bottleneck and the testable conditions.
+- **Humanities and qualitative work.** Keep quotations, speakers, dissent, page references and competing explanations. Pair a claim with its supporting passage. Interview frequency alone cannot establish prevalence. For rules distinguish original text, version, applicability and interpretation. Do not invent KPIs.
+- **Design, education and cases.** Show the task, choices, artifact or observation, feedback and limits. Compare revisions at one scale using stable criteria.
+
+## Select the right evidence
+
+Use zero-based bars for magnitude, target ticks on the same axis and exact figures nearby. Use real time spacing for trends, a timeline for events and a Gantt view for intervals. Use a histogram or boxplot for distributions, a scatterplot and sample size for associations. For one-factor changes show an ablation against a common baseline. Do not attribute a multi-variable effect to one factor.
+
+For a confusion matrix identify actual and predicted axes, counts and normalization. Define intervals around effect estimates without inventing error bounds. In a waterfall, the opening plus signed changes must equal the close. Only add shares with a common, non-overlapping population. Retain native tables for precise lookup. Connect only supported endpoints.
+
+## Page and copy
+
+Lead with the finding and follow it with evidence, comparison and scope. Replace vague claims with a time-bounded difference and its population. Distinguish percentage points from relative change. Reserve statistical significance for tested claims. Preserve the original author's voice, quotation and strength of inference. Cross-check text in charts as well as abstract, captions, tables and conclusions.
+
+Compare page thumbnails for rhythm, then inspect each page at reading size. A short summary can sit beside dense supporting material. Standardize the grid, headers, pagination and captions. Repeat headers on long tables. Recheck cross-references in the final export. The full-page reference illustrates hierarchy and spacing.
+
+## Frequent failures
+
+Check that every node label applies in its current state, including planned versus present and normal versus failed. Keep captions with figures. Show unit conversions and efficiencies as separate steps. Verify the subject, cause, condition and speaker after editing. See the [synthetic fixtures](../tests/results.md) for test limits.

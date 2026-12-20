@@ -1,3 +1,5 @@
+[English](checks.md) · [繁體中文](checks.zh-TW.md)
+
 # Checks and verification boundaries
 
 ```sh
@@ -19,3 +21,11 @@ For public distribution audit the binary allowlist, inspect actual sources and h
 ## Evidence bindings
 
 An actual short-deck trial bound each evidence instance to the slide title. All names existed, but that did not identify the graphic. For vocabulary marked `role: evidence` the scanner now flags title placeholders and exact title text, hidden targets (including hidden parent groups) and ambiguous names. Bind the actual quantitative mark, example, note or visible group representing the stated evidence. These checks cannot certify the semantic content, proximity of labels, correct data marks, or occlusion. Test the exported slide with its headline covered. If the claim cannot be recovered, repair the source before rerendering.
+
+## Speaker cues and actual IDs
+
+    python scripts/presenter_playbook.py PLAN.json --deck DECK.pptx --lang en --out cues.md
+
+Select en, zh-TW or auto for headings. Supply a localized plan for the actual speech. The optional deck is checked before reading the physical slide IDs. Use a new output file. When the deck is unavailable, undeclared IDs remain unassigned.
+
+Strict folios support consistent footer prefixes and true page numbers. A body ratio or declared conceptual step cannot stand in for a physical number. When the claim involves a comparison, bind and inspect the complete set of meaningful marks, labels and reference conditions. A correct individual value can still omit a critical relationship.

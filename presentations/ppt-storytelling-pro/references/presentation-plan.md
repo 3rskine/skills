@@ -1,6 +1,8 @@
+[English](presentation-plan.md) · [繁體中文](presentation-plan.zh-TW.md)
+
 # Presentation Plan v5 — the single source of truth
 
-For a short, one-route briefing with one state and one evidence scope per page, [Briefing](../scripts/briefing.py) builds this same v5 structure directly. See [three authored entries](../examples/seats/author.py). Each entry needs a literal evidence token outside the headline, a named object in the actual PPTX, a source, limit, script and retest. An illustrative example requires an on-slide label. Leave dependencies empty unless supported. Use the full plan for more complex work. This helper creates no alternative plan format.
+For a short, one-route briefing with one state and one evidence scope per page, [Briefing](../scripts/briefing.py) builds this same v5 structure directly. See [three authored entries](../examples/seats/author.en.py). Each entry needs a literal evidence token outside the headline, a named object in the actual PPTX, a source, limit, script and retest. An illustrative example requires an on-slide label. Leave dependencies empty unless supported. Use the full plan for more complex work. This helper creates no alternative plan format.
 
 Use `templates/presentation-plan.json` as a valid starter (a small linear lesson), `examples/lesson/plan.json` for instruction, and `examples/product-proposal/plan.json` for multi-depth decisions. Replace all illustrative content, IDs and timings with project-specific data. A plan is a design specification, not evidence of successful delivery. The validators use Python 3.10+ standard library.
 
@@ -31,3 +33,9 @@ All arrays above belong to one JSON file. Reuse frame IDs across route visits; d
 A linear deck needs no hubs or navigation edges; use next and stop. A short route may revisit a hub and show a prefix of its states; coverage, concept ordering and pending threads are checked only on actual visits. A deeper route adds explicitly required claims/evidence and uses the same entries. A chapter-local branch can be declared as a followup with inherited concepts and purpose; it must not be falsely labeled complete. For early-exit paths use an actual explicit link with `abort`, then verify real PowerPoint stack behavior. A declared link is not a native return. Record a safe manual restart if testing is blocked.
 
 Use `scripts/presenter_playbook.py PLAN.json` for readable route inventory and visit scripts. Use `scripts/validate_plan.py` for structural declarations and `scripts/audit_pptx.py DECK --plan PLAN` for actual parts, notes, named visible objects, literal cues, click counts, slide IDs, native Slide/Section Zoom targets and explicit links. See checks.md for manual gates and limitations.
+
+## Speaker cues and actual IDs
+
+    python scripts/presenter_playbook.py PLAN.json --deck DECK.pptx --lang en --out cues.md
+
+Select en, zh-TW or auto for headings. Supply a localized plan for the actual speech. The optional deck is checked before reading the physical slide IDs. Use a new output file. When the deck is unavailable, undeclared IDs remain unassigned.

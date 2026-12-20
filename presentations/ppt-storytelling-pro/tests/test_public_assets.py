@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
 from audit_public_assets import audit,digest
-manifest=json.loads((ROOT/'docs/public-assets.json').read_text())
+manifest=json.loads((ROOT/'docs/public-assets.json').read_text(encoding='utf-8'))
 assert not audit(ROOT,manifest);print('PASS reviewed public asset inventory')
 with TemporaryDirectory() as t:
     root=Path(t);shutil.copytree(ROOT/'examples',root/'examples')

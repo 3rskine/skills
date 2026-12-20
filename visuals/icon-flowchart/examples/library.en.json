@@ -1,0 +1,44 @@
+{
+  "profile": "decision",
+  "heading": "LIBRARY    /    HOLDS",
+  "title": "When can I pick up a reserved book?",
+  "description": "If a copy is available, reserve it now. Otherwise join the waiting list. Once a copy is returned, reserve it in queue order. Both paths end with a pickup notice.",
+  "entry": [
+    "books",
+    "Place a hold",
+    "Check for available copies"
+  ],
+  "choices": [
+    {
+      "when": "A copy is available",
+      "steps": [
+        [
+          "bookmark",
+          "Reserve the copy"
+        ]
+      ]
+    },
+    {
+      "when": "All copies are on loan",
+      "steps": [
+        [
+          "list-numbers",
+          "Join the queue"
+        ],
+        [
+          "book",
+          "Wait for a return"
+        ],
+        [
+          "users",
+          "Hold in order"
+        ]
+      ]
+    }
+  ],
+  "finish": [
+    "bell",
+    "Send a pickup notice",
+    "Reserve before notifying"
+  ]
+}

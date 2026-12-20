@@ -1,0 +1,30 @@
+[English](guide.md) · [繁體中文](guide.zh-TW.md)
+
+# Can the reader trace one real case?
+
+Deliver the requested format. For standalone work, the default files are an editable SVG, a high-resolution PNG and a reproducible source. Keep output in a work folder. If asked to review, report findings without changing the file.
+
+1. **Define the reading task.** Open the original. Trace one example from the source. Record entities, direction, payload, conditions, failure, recovery and end state. Distinguish concurrent work from alternatives and chronology. Leave unknowns explicit.
+2. **Before drawing, open the nearest rendered example below, then read its JSON.** For a mixed topic, add at most one more at first. Take two useful design features and identify one thing that would misrepresent this case. If an example matches the task exactly, say so. Verify every label against this source. An exact reuse exercise does not demonstrate generalization.
+3. **Build.** Check the professional icon source and license first. Start with the bundled [Tabler library](https://tabler.io/icons). Search other licensed libraries for gaps, then generate isolated illustrations only when suitable assets cannot be found. Follow [composition, rights and generation guidance](references/advanced.md). No emoji, hand-coded pictograms or geometric stand-ins for devices. Use layout tools for lines, marks and type.
+4. **Inspect the result.** Render a comparison and open it. At publication size check legibility and reading order. Zoom in to verify each edge. Walk the normal and exception paths. Hide labels to test entity recognition and remove color to check the conditions. Fix defects and render again. If the task spans a document, inspect existing visuals, missing views and numeric comparisons on each page. Redraw inadequate originals. Include short alt text, the full path in words for a complex figure, and applicable license notices.
+
+| Reader question | Open this image | Adapt this relationship |
+|---|---|---|
+| How do unequal alternatives reach the same outcome? | [Library hold](examples/library.en.png) | [Vertical decision](examples/library.md) with conditions above each path |
+| Must both operations finish? Who receives a rejected case? | [Repairs](examples/community.en.png) | [Join and return](examples/community.md) |
+| When do we change paths? | [Offline queue](examples/coast/flow.en.png) | Use `trace` to label the switching edges |
+| How can one cohort produce two rates? | [Two metrics](examples/coast/metrics.en.png) | Use `values` for the result IDs and display both denominators |
+| How do we return a citation for review? | [Retrieval](examples/retrieval.en.png) | Use `theme: night` and route the return around the outside |
+| Need a compact figure under an existing title? | [Sequence](examples/linear.en.png) · [Merge](examples/merge.en.png) · [Branch](examples/branch.en.png) · [Review](examples/review.en.png) | Select by topology. Use trace if edge conditions matter |
+
+## Start from a real figure
+
+Copy the closest JSON into a work folder. A vertical decision uses `entry`, two `choices` and `finish` as in library.en.json. For horizontal layouts use `[ID, icon or value, name, detail]`. Columns run left to right and rows top to bottom. Each edge joins adjacent columns. Pair each edge with its label. A bottom return uses `feedback: [source, destination, trigger]`. For non-adjacent, nested or spatial relationships use [custom layouts](references/advanced.md). Preserve the real graph.
+
+    python scripts/render.py INPUT.json OUTPUT.svg --compare examples/coast/flow.en.png --width 760
+    python scripts/compare.py examples/library.en.png OUTPUT.png PAIR.png --width 760
+
+The first command creates the SVG, PNG and OUTPUT-proof.png. The second compares any existing PNG, including a manually laid-out diagram. Choose a fresh output path and use the relevant benchmark width. Open the actual pair and record source problem, reference features, changes, lookup answer and remaining limits. [Study a revision](examples/coast/README.md). A missing comparison or inability to see the result is an outstanding check.
+
+SVG requires Python 3.9+. PNG needs resvg-py and matching fonts. Side-by-side proof requires PyMuPDF. Equivalent tools are acceptable when these are unavailable.

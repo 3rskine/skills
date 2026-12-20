@@ -1,0 +1,59 @@
+{
+  "title": "Two paths after a network outage",
+  "columns": [
+    [
+      [
+        "s",
+        "router",
+        "Gateway",
+        "Main link down"
+      ]
+    ],
+    [
+      [
+        "p",
+        "satellite",
+        "Satellite up",
+        "Switch routes"
+      ],
+      [
+        "q",
+        "archive",
+        "No satellite",
+        "Queue messages"
+      ]
+    ],
+    [
+      [
+        "a",
+        "cloud-upload",
+        "Send again",
+        "Confirm delivery"
+      ],
+      [
+        "b",
+        "headset",
+        "Manual relay",
+        "Log the receipt"
+      ]
+    ]
+  ],
+  "edges": [
+    [
+      "s",
+      "p"
+    ],
+    [
+      "s",
+      "q"
+    ],
+    [
+      "p",
+      "a"
+    ],
+    [
+      "q",
+      "b"
+    ]
+  ]
+}

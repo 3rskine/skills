@@ -1,0 +1,101 @@
+{
+  "title": "Two rates use the same 360 readings",
+  "description": "Match expected readings to first receipts by site and sequence number. Of 360 expected readings, 300 arrived within 120 seconds and all 360 arrived before the reporting cutoff.",
+  "heading": "FIELD NOTES    /    02",
+  "columns": [
+    [
+      [
+        "expected",
+        "clipboard-check",
+        "Expected",
+        "3 sites × 120"
+      ],
+      [
+        "seen",
+        "database",
+        "First receipt",
+        "One per ID"
+      ]
+    ],
+    [
+      [
+        "join",
+        "stack",
+        "Match IDs",
+        "Site + seq."
+      ]
+    ],
+    [
+      [
+        "limit",
+        "bolt",
+        "On time",
+        "Within 120 s"
+      ],
+      [
+        "end",
+        "archive",
+        "By cutoff",
+        "Includes delays"
+      ]
+    ],
+    [
+      [
+        "rate",
+        "83.3%",
+        "On-time rate",
+        "300 / 360"
+      ],
+      [
+        "all",
+        "100%",
+        "Receipt rate",
+        "360 / 360"
+      ]
+    ]
+  ],
+  "edges": [
+    [
+      "expected",
+      "join"
+    ],
+    [
+      "seen",
+      "join"
+    ],
+    [
+      "join",
+      "limit"
+    ],
+    [
+      "join",
+      "end"
+    ],
+    [
+      "limit",
+      "rate"
+    ],
+    [
+      "end",
+      "all"
+    ]
+  ],
+  "labels": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "note": "All 60 late readings count toward receipt. None count toward the on-time total.",
+  "accent": [
+    "limit",
+    "rate"
+  ],
+  "values": [
+    "rate",
+    "all"
+  ],
+  "profile": "trace"
+}

@@ -1,3 +1,5 @@
+[English](brief.md) · [繁體中文](brief.zh-TW.md)
+
 # Task contract (L1–L2, before page order)
 - Task/mode/explicit requirements and version/priority:
 - Original sources and latest versions (path/hash/page/unavailable):

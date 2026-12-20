@@ -1,3 +1,5 @@
+[English](state-script.md) · [繁體中文](state-script.zh-TW.md)
+
 # State and object script (L3–L5) (optional; record canonical state IDs in plan.json)
 |Visit/frame ID|Page/click|Entry knowledge IDs|Ordered define/use events|Visible instance IDs|Required clues / withheld answer|Lifecycle operations (introduce/keep/move/transform/exit/reappear)|Actual sentence and focus|New judgment|Exit and next visit|Seconds|
 |---|---|---|---|---|---|---|---|---|---|---|

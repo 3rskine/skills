@@ -1,19 +1,21 @@
+[English](README.md) · [繁體中文](README.zh-TW.md)
+
 # Icon Flowchart
 
-可獨立使用的資料流與技術架構圖工具。九組可重製範例及一份初稿、66 個專業圖示、三種版型。從[選圖入口](SKILL.md)挑一張，修改同名 JSON。圖示內嵌於 SVG，文字可編輯。下圖為虛構資料。
+Draw technical architecture and workflows for a document, a site or a standalone figure. Start with [one of the nine examples](guide.md) and edit its JSON. All nine and the earlier draft have matching English and Traditional Chinese JSON, SVG and PNG files. The SVG embeds icons and retains selectable text.
 
-![從應收清單與首收紀錄，得到同一批讀值的準時率與收齊率](examples/coast/metrics.png)
+![The same expected readings and first receipts give an on-time rate and a receipt rate](examples/coast/metrics.en.png)
 
-[為什麼要把條件寫在箭頭上？](examples/coast/README.md) · [平行核對與退回](examples/community.md) · [深色檢索架構](examples/retrieval.png) · [直式兩分支修訂](examples/library.md) · [複雜拓樸與圖庫](references/advanced.md)
+[Conditions on arrows](examples/coast/README.md) · [Parallel checks and return](examples/community.md) · [Retrieval on dark backgrounds](examples/retrieval.en.png) · [Unequal branches](examples/library.md) · [Complex layouts](references/advanced.md)
 
-## 安裝和重製
+## Install and try it
 
-複製整個 `icon-flowchart` 到 `~/.codex/skills/` 或 `~/.claude/skills/`。重開工作階段，以 `$icon-flowchart` 或 `/icon-flowchart` 啟用。若曾安裝舊版 `icon`，先將舊資料夾備份到技能目錄外，以免兩份重複觸發。
+Copy the complete icon-flowchart directory to `~/.codex/skills/` or `~/.claude/skills/`. Move an older `icon` installation outside that directory. Start a new session and invoke `$icon-flowchart` or `/icon-flowchart`.
 
     python -m pip install resvg-py pymupdf
-    python scripts/render.py examples/coast/flow.json example.svg --compare examples/coast/flow.png --width 760
+    python scripts/render.py examples/coast/flow.en.json example.svg --compare examples/coast/flow.en.png --width 760
     python scripts/test_render.py
 
-只產生 SVG 時可省略第三方套件和 `--compare`。只要 SVG 及 PNG 時使用 `--png`。繁中請安裝 Microsoft JhengHei 或 Noto Sans CJK TC。程式只估計字寬，完成後要看實圖。比較圖以指定寬度等比呈現兩張圖，不能判定事實或好壞。
+For SVG alone, omit the packages and the comparison option. Use `--png` for SVG and PNG only. Install Microsoft JhengHei or Noto Sans CJK TC for Chinese. The code estimates widths. Open the rendered result at its actual size. The comparison tool matches the widths of two figures. It cannot certify their meaning.
 
-隨附 [Tabler Icons v3.34.1](https://github.com/tabler/tabler-icons/tree/v3.34.1/icons/outline) 的 66 個輪廓圖示。Copyright (c) 2020-2024 Paweł Kuna，MIT。散布含這些圖示的作品時附 [原授權](assets/tabler/LICENSE)。其餘範例皆為原創示意。
+Includes 66 outline icons from [Tabler v3.34.1](https://github.com/tabler/tabler-icons/tree/v3.34.1/icons/outline), copyright 2020–2024 Paweł Kuna, MIT. Retain the [license](assets/tabler/LICENSE) when distributing a diagram that contains them. The cases use fictional data.

@@ -1,19 +1,19 @@
-# 兩條支線都要完成，才能派工
+[English](community.md) · [繁體中文](community.zh-TW.md)
 
-![居民上傳照片後，同時啟動分類與地址核對。派工中心收齊兩個結果再建單，派工員可退回重查。](community.png)
+# Dispatch waits for both checks
 
-這是獨立試作的虛構情境。打開[與補傳範例的等寬對照](community-proof.png)。左右都有分岔，讀法卻不同。觀測站視連線狀態選擇一路送出。維修平台每次都須執行兩項核對，少一份結果就不能派工。
+![After a resident uploads a photo, image classification and address verification run together. Dispatch creates a job when both results arrive. A conflict returns to the desk.](community.en.png)
 
-| 要檢驗的讀法 | 圖上可核對的證據 |
+This synthetic task came from a separate trial. Open the [equal-width comparison](community-proof.en.png). One diagram chooses a transmission route based on link state. The other starts two jobs and requires both results.
+
+| Probe | Visible evidence |
 |---|---|
-| 照片已分類，地址尚未核對，可不可以派工？ | 兩條箭頭分別標明分類結果與核對結果。匯入點寫明收齊才建單，答案為不可 |
-| 圖中是否聲稱居民另交地址檔？ | 下路起點改用「啟動核對」。原始需求未說明地址來源，不能把啟動訊號標成一份使用者資料 |
-| 資料矛盾時退給誰？ | 底部回程從派工員指回派工中心。流程未說明重試限制，圖中也沒有假設退回次數 |
+| The photo has been classified but the address is pending. Can dispatch proceed? | No. Both results meet at the job desk. Its label requires both |
+| Did the resident upload a separate address file? | The lower input triggers a check. Nothing in the source identifies an additional resident upload |
+| Where is a conflicting order returned? | Follow the bottom arrow from the dispatcher back to the desk. No retry count was specified |
 
-同樣的輪廓可表達不同條件。先讀連線上的動詞，再檢查交會點及回程。若接收端允許部分結果，必須另畫該條件。
+The same silhouette can convey different meanings. Check each outgoing verb, the join condition and the return destination. If partial results were allowed, that would need an explicit rule.
 
-## 重製
+[Original input](community.en.json) · [SVG](community.en.svg) · [Tabler](https://tabler.io/icons) · [MIT license](../assets/tabler/LICENSE)
 
-從技能根目錄執行，修改[原始資料](community.json)前先另存副本。SVG 保留文字與路徑。圖示來自 [Tabler](https://tabler.io/icons)，見 [MIT 授權](../assets/tabler/LICENSE)。
-
-    python scripts/render.py examples/community.json work.svg --compare examples/coast/flow.png --width 760
+    python scripts/render.py examples/community.en.json work.svg --compare examples/coast/flow.en.png --width 760

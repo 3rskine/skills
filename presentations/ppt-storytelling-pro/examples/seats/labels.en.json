@@ -1,0 +1,110 @@
+{
+  "title": "Do oversubscribed events need more seats?",
+  "slides": [
+    {
+      "message": {
+        "text": "150 signed up. 18 seats were empty."
+      },
+      "series": {
+        "text": "Event planning    /    Simulation"
+      },
+      "sub": {
+        "text": "120 seats were offered and 30 people joined the waiting list."
+      },
+      "denominator": {
+        "text": "102 people in 120 seats"
+      },
+      "metric": {
+        "text": "Seat use on the day"
+      },
+      "evidence-empty": {
+        "alt": "Of the 120 seats, 102 were occupied and 18 were empty. The symbols are grouped by status, not by physical location."
+      },
+      "legend-a": {
+        "text": "Circles   102 occupied"
+      },
+      "legend-b": {
+        "text": "Squares   18 empty"
+      },
+      "guide": {
+        "text": "Each mark represents one seat, grouped by use."
+      },
+      "first-call": {
+        "text": "Keep 120 seats while we investigate the attendance gap."
+      }
+    },
+    {
+      "message": {
+        "text": "Roster estimate 117. Actual turnout 102."
+      },
+      "series": {
+        "text": "Event planning    /    Simulation"
+      },
+      "scope": {
+        "text": "Assume only cancellations and waitlist replacements changed the list."
+      },
+      "evidence-list": {
+        "alt": "Starting with 120 names, subtract 18 cancellations and add 15 replacements. The expected list contains 117 people."
+      },
+      "item-0": {
+        "text": "Initial list"
+      },
+      "item-1": {
+        "text": "Cancelled"
+      },
+      "item-2": {
+        "text": "Added"
+      },
+      "item-3": {
+        "text": "Expected"
+      },
+      "delta": {
+        "text": "Gap of 15"
+      },
+      "delta-note": {
+        "text": "117 names estimated. 102 counted at the door."
+      },
+      "limit": {
+        "text": "We cannot identify who was absent or why."
+      }
+    },
+    {
+      "message": {
+        "text": "Keep 120 seats and test confirmations"
+      },
+      "series": {
+        "text": "Event planning    /    Simulation"
+      },
+      "proposal": {
+        "text": "Proposed pilot. Its effect has not been measured."
+      },
+      "evidence-next": {
+        "alt": "Before the event, check bookings and waitlist interest. Afterwards compare occupied seats with unmet demand."
+      },
+      "stage-0": {
+        "text": "Before"
+      },
+      "step-0": {
+        "text": "Confirm bookings and waitlist interest"
+      },
+      "how-0": {
+        "text": "Give a deadline. Offer released seats in queue order."
+      },
+      "stage-1": {
+        "text": "After"
+      },
+      "step-1": {
+        "text": "Check attendance and unmet demand"
+      },
+      "how-1": {
+        "text": "Count attendees, cancellations and people still waiting separately."
+      },
+      "trigger": {
+        "text": "When to expand"
+      },
+      "trigger-text": {
+        "text": "Every seat is taken and people are still waiting."
+      }
+    }
+  ]
+}

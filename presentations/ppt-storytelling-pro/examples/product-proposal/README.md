@@ -1,3 +1,5 @@
+[English](README.md) · [繁體中文](README.zh-TW.md)
+
 # One decision, three depths — Fieldwork product proposal
 
 **Approve the asset-scan pilot by Friday.** A decision presentation should survive a shortened meeting without losing its recommendation, rationale, or safeguards. This showcase uses one editable PowerPoint deck, not three different decks. It is a fictional training case, not live product data or a completed experiment.
@@ -47,8 +49,21 @@ The short route combines visible claims and spoken safeguards; it does not omit 
 
 ## Rebuild
 
-Requires Python 3, python-pptx, lxml, Pillow, Inter fonts and a PPTX-to-PNG renderer. Run `python build.py`, render `demo-base.pptx` to `render-base/slide-1.png` through `slide-10.png`, then run `python assemble.py` and `python audit_routes.py`. Render the final deck to `render-final/slide-1.png` through `slide-10.png`, then run `python preview.py`. [plan.json](plan.json) is the single v5 plan for claims, states, chapters, navigation, all visits and time. From the repository root run `python scripts/validate_plan.py examples/product-proposal/plan.json` and `python scripts/audit_pptx.py examples/product-proposal/Fieldwork_Multi_Depth_Proposal.pptx --plan examples/product-proposal/plan.json`. The presenter playbook is generated from that plan. The deck and preview are generated for the original Fieldwork scenario.
+Requires Python 3, python-pptx, lxml, Pillow, Inter fonts and a PPTX-to-PNG renderer. Run `python build.py`, render `demo-base.pptx` to `render-base/slide-1.png` through `slide-10.png`, then run `python assemble.py` and `python audit_routes.py`. Render the final deck to `render-final/slide-1.png` through `slide-10.png`, then run `python preview.py`. [plan.json](plan.json) is the single v5 plan for claims, states, chapters, navigation, all visits and time. From the skill directory run `python scripts/validate_plan.py examples/product-proposal/plan.json` and `python scripts/audit_pptx.py examples/product-proposal/Fieldwork_Multi_Depth_Proposal.pptx --plan examples/product-proposal/plan.json`. The presenter playbook is generated from that plan. The deck and preview are generated for the original Fieldwork scenario.
 
 ## Provenance and limitations
 
 Fieldwork is an independently authored fictional maintenance-workflow case. All product screens, baseline, volumes, costs, target and protocol are synthetic. No course case, actual customer data, third-party screenshots or lecture assets are included. Native PowerPoint playback and timed human comprehension tests remain unverified.
+
+## Traditional Chinese edition
+
+[Editable PowerPoint](Fieldwork_Multi_Depth_Proposal.zh-TW.pptx) · [Actual export](preview.zh-TW.png) · [Plan](plan.zh-TW.json). To regenerate, install lxml and run from the skill directory.
+
+    python scripts/build_zh.py product-proposal draft.pptx --proof-copy
+
+Export physical slides 3, 5 and 7 from this working copy as 16:9 PNGs named thumbs/slide-3.png, thumbs/slide-5.png and thumbs/slide-7.png. The draft still has English thumbnails. Use the three new exports to replace them before release.
+
+    python scripts/build_zh.py product-proposal final.pptx --thumbs thumbs
+    python scripts/audit_pptx.py final.pptx --plan examples/product-proposal/plan.zh-TW.json --physical --compact
+
+For the published Chinese edition the three embedded previews matched the corresponding desktop exports byte for byte. Inspect both menus and test native return behavior separately.

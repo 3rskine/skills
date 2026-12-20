@@ -1,3 +1,5 @@
+[English](qa.md) · [繁體中文](qa.zh-TW.md)
+
 # Independent acceptance (L6)
 Final file version/SHA-256, renderer/dimensions, sources, reviewer/method, desktop PowerPoint availability. Every item PASS/FAIL/BLOCKED/NOT_APPLICABLE with evidence; no evidence means no pass. Single-agent staged review is not independent.
 

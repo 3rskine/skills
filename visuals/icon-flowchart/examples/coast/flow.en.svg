@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="586" viewBox="0 0 1200 586" role="img" aria-labelledby="title desc" font-family="Microsoft JhengHei, Noto Sans CJK TC, Noto Sans TC, PingFang TC, Arial, sans-serif">
+<title id="title">An offline gauge keeps its readings</title>
+<desc id="desc">Send each reading directly when online. Queue it locally when offline and replay it on reconnection. Keep the sampling time and deduplicate by site and sequence number.</desc>
+<metadata>Icons: Tabler Icons (MIT), Paweł Kuna. See assets/tabler/LICENSE.</metadata>
+<rect width="100%" height="100%" fill="#FBFBF8"/>
+<defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#486474"/></marker></defs>
+<text x="34" y="35" text-anchor="start" fill="#007269" font-size="17" font-weight="700">FIELD NOTES    /    01</text>
+<text x="32" y="87" text-anchor="start" fill="#102E40" font-size="35" font-weight="700">An offline gauge keeps its readings</text>
+<path d="M34 111H1166" stroke="#B7C9CE" stroke-width="1.4"/>
+<path d="M184 279.0H215" fill="none" stroke="#486474" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M215 279.0V183.5H384" fill="none" stroke="#486474" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="299.5" y="170.5" text-anchor="middle" fill="#405969" font-size="18" font-weight="600">Online</text>
+<path d="M215 279.0V374.5H384" fill="none" stroke="#486474" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="299.5" y="361.5" text-anchor="middle" fill="#405969" font-size="18" font-weight="600">Offline</text>
+<path d="M669 279.0H700" fill="none" stroke="#486474" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M500 183.5H669V279.0" fill="none" stroke="#486474" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="584.5" y="170.5" text-anchor="middle" fill="#405969" font-size="18" font-weight="600">Send now</text>
+<path d="M500 374.5H669V279.0" fill="none" stroke="#486474" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="584.5" y="361.5" text-anchor="middle" fill="#405969" font-size="18" font-weight="600">Reconnect</text>
+<path d="M816 279.0H916.0V279.0H1016" fill="none" stroke="#486474" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="916" y="266" text-anchor="middle" fill="#405969" font-size="18" font-weight="600">Save</text>
+<g transform="translate(94 247) scale(2.66667)" fill="none" stroke="#126599" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M20 4v8" />
+  <path d="M16 4.5v7" />
+  <path d="M12 5v16" />
+  <path d="M8 5.5v5" />
+  <path d="M4 6v4" />
+  <path d="M20 8h-16" />
+</g>
+<text x="126" y="342" text-anchor="middle" fill="#102E40" font-size="24" font-weight="700">Tide gauge</text>
+<text x="126" y="371" text-anchor="middle" fill="#405969" font-size="19" font-weight="500">Site + seq.</text>
+<g transform="translate(410 151.5) scale(2.66667)" fill="none" stroke="#126599" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M7 18a4.6 4.4 0 0 1 0 -9a5 4.5 0 0 1 11 2h1a3.5 3.5 0 0 1 0 7h-1" />
+  <path d="M9 15l3 -3l3 3" />
+  <path d="M12 12l0 9" />
+</g>
+<text x="442" y="246.5" text-anchor="middle" fill="#102E40" font-size="24" font-weight="700">Direct upload</text>
+<text x="442" y="275.5" text-anchor="middle" fill="#405969" font-size="19" font-weight="500">Send reading</text>
+<g transform="translate(410 342.5) scale(2.66667)" fill="none" stroke="#AA4627" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M3 4m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <path d="M10 12l4 0" />
+</g>
+<text x="442" y="437.5" text-anchor="middle" fill="#102E40" font-size="24" font-weight="700">Local queue</text>
+<text x="442" y="466.5" text-anchor="middle" fill="#405969" font-size="19" font-weight="500">Keep sample time</text>
+<g transform="translate(726 247) scale(2.66667)" fill="none" stroke="#126599" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M3 4m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z" />
+  <path d="M3 12m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z" />
+  <path d="M7 8l0 .01" />
+  <path d="M7 16l0 .01" />
+</g>
+<text x="758" y="342" text-anchor="middle" fill="#102E40" font-size="24" font-weight="700">Receiver</text>
+<text x="758" y="371" text-anchor="middle" fill="#405969" font-size="19" font-weight="500">Drop repeats</text>
+<g transform="translate(1042 247) scale(2.66667)" fill="none" stroke="#007269" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M12 6m-8 0a8 3 0 1 0 16 0a8 3 0 1 0 -16 0" />
+  <path d="M4 6v6a8 3 0 0 0 16 0v-6" />
+  <path d="M4 12v6a8 3 0 0 0 16 0v-6" />
+</g>
+<text x="1074" y="342" text-anchor="middle" fill="#102E40" font-size="24" font-weight="700">Data store</text>
+<text x="1074" y="371" text-anchor="middle" fill="#405969" font-size="19" font-weight="500">Log first arrival</text>
+<path d="M34 518H1166" stroke="#B7C9CE" stroke-width="1.4"/>
+<text x="34" y="559" text-anchor="start" fill="#405969" font-size="19" font-weight="500">The link determines the route. The clock runs from sampling to first receipt.</text>
+</svg>

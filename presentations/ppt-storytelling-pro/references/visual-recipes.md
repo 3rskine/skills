@@ -1,3 +1,5 @@
+[English](visual-recipes.md) · [繁體中文](visual-recipes.zh-TW.md)
+
 # Visual parameters and composition recipes
 
 ## 1. Convert words into visuals

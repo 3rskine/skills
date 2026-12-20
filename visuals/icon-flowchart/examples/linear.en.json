@@ -1,0 +1,51 @@
+{
+  "title": "Order fulfillment",
+  "columns": [
+    [
+      [
+        "a",
+        "shopping-cart",
+        "New order",
+        "Check items"
+      ]
+    ],
+    [
+      [
+        "b",
+        "package",
+        "Pick and pack",
+        "Match order"
+      ]
+    ],
+    [
+      [
+        "c",
+        "truck",
+        "Ship",
+        "Track parcel"
+      ]
+    ],
+    [
+      [
+        "d",
+        "circle-check",
+        "Sign receipt",
+        "Log time"
+      ]
+    ]
+  ],
+  "edges": [
+    [
+      "a",
+      "b"
+    ],
+    [
+      "b",
+      "c"
+    ],
+    [
+      "c",
+      "d"
+    ]
+  ]
+}

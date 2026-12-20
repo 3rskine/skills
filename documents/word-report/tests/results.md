@@ -1,11 +1,13 @@
-# 合成微型案例，僅測核對工具，非整稿泛化測試
+[English](results.md) · [繁體中文](results.zh-TW.md)
 
-以 0 為原文、1 為變體執行 check_content.py。警示表示文字差異，不判定真偽。
+# Synthetic document pairs
 
-|文件|變更|結果|
+These are checks of the comparison utility. They do not measure whole-report performance. Run check_content.py with each file ending in 0 as the source and 1 as the variant. A warning indicates a difference requiring judgment.
+
+| Pair | Deliberate change | Outcome |
 |---|---|---|
-|engineering|電壓值|有警示|
-|research|單位|有警示|
-|business|合計|有警示|
-|policy|否定|有警示|
-|qualitative|歸屬互換，必須人工審閱|有警示|
+| engineering | Voltage | Flagged |
+| research | Unit | Flagged |
+| business | Total | Flagged |
+| policy | Negation | Flagged |
+| qualitative | Speaker swap requiring manual review | Flagged |

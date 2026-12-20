@@ -1,22 +1,37 @@
+[English](README.md) · [繁體中文](README.zh-TW.md)
+
 # PPT Storytelling Pro
 
-**Don't just generate slides. Engineer understanding.**
+**Design for a decision the audience can explain.**
 
 A logic-first Agent Skill for transforming complex ideas into clear, persuasive, memorable and editable presentations. Evolved from Logic-First Presentation (LFP 3.0.0).
 
-[繁體中文](README.zh-TW.md) · [Skill entry](SKILL.md) · [Flagship showcase](examples/product-proposal/README.md) · [Evaluation](evals/benchmark.md)
+[English guide](guide.md) · [Skill entry](SKILL.md) · [Flagship showcase](examples/product-proposal/README.md) · [Evaluation](evals/benchmark.md)
 
-## New in 1.1.0
+## Version 1.2.0 · Bilingual workflows and editable examples
 
-[One-minute redesign](examples/seats/README.md) · [55-second deck](examples/seats/seats.pptx) · [short v5 authoring example](examples/seats/author.py). Compare all three draft and revised slides. The plan, notes and renders are checked together with the optional proof utility.
+[One-minute redesign](examples/seats/README.md) · [55-second deck](examples/seats/seats.en.pptx) · [short v5 authoring example](examples/seats/author.en.py). Compare all three draft and revised slides. The plan, notes and renders are checked together with the optional proof utility.
 
-[Four-slide Traditional Chinese decision briefing](examples/coast/README.md) · [Editable PowerPoint](examples/coast/coast.pptx) · [Opening alternatives](examples/coast/revision.png). Includes a v5 plan, speaker notes, a build script, a PDF comparison tool, and tests for the visual arithmetic of the actual example.
+[Four-slide decision briefing](examples/coast/README.md) · [Editable PowerPoint](examples/coast/coast.en.pptx) · [Opening alternatives](examples/coast/revision.en.png). Includes a v5 plan, speaker notes, a build script, a PDF comparison tool, and tests for the visual arithmetic of the actual example.
 
-![A synthetic telemetry briefing about arrivals, elapsed time, investigation priority and the next threshold](examples/coast/preview.png)
+![A synthetic telemetry briefing about arrivals, elapsed time, investigation priority and the next threshold](examples/coast/preview.en.png)
+
+## Six editable examples
+
+Each edition covers 34 slides. Use one language-specific plan per deck. The visual workshop and signal illustration demonstrate composition only and do not include a navigation plan.
+
+| Case | Native file | Preview and guide |
+|---|---|---|
+| Seats | [3 slides](examples/seats/seats.en.pptx) | [One-minute decision](examples/seats/README.md) |
+| Tide network | [4 slides](examples/coast/coast.en.pptx) | [Operations briefing](examples/coast/README.md) |
+| Number line | [6 slides](examples/lesson/lesson.pptx) | [Prediction and reveal](examples/lesson/README.md) |
+| Signal classification | [7 slides](examples/mechanism/mechanism.pptx) | [Mechanism](examples/mechanism/README.md) |
+| Visual workshop | [4 slides](examples/visual/visual-workshop.pptx) | [Before and after](examples/visual/README.md) |
+| Fieldwork | [10 slides](examples/product-proposal/Fieldwork_Multi_Depth_Proposal.pptx) | [Three routes](examples/product-proposal/README.md) |
 
 ## Language and release
 
-Version 1.0.0 is the first official release, with all six playbooks organized around one Presentation Plan v5 (the internal data format, independent of the release number). Teaching, research and multi-depth decisions now share claims, evidence, concept states, object identities and real playback routes. There is no second depth contract or legacy schema in the active skill. English remains the canonical skill language. The presentation itself should match the audience and the user’s requirements. A Traditional Chinese README is available.
+Version 1.0.0 is the first official release, with all six playbooks organized around one Presentation Plan v5 (the internal data format, independent of the release number). Teaching, research and multi-depth decisions now share claims, evidence, concept states, object identities and real playback routes. There is no second depth contract or legacy schema in the active skill. Both English and Traditional Chinese have full workflows, templates, examples and review protocols. Choose the requested delivery language. All six worked presentations include editable decks and actual exports in both languages.
 
 ## What makes it different?
 
@@ -75,7 +90,7 @@ The lesson can be rebuilt with `python-pptx` (see `examples/lesson/build.py`). T
 
 ## Contents
 
-- `playbooks/`: six-layer implementation guides in English.
+- `playbooks/`: six implementation guides in both languages.
 - `templates/`: optional worksheets and one canonical plan starter.
 - `references/`: visual recipes, reconstruction, checks, provenance and plan schema.
 - `examples/`: original editable teaching lesson, visual storyboard comparisons and the multi-depth product showcase.
@@ -84,4 +99,4 @@ The lesson can be rebuilt with `python-pptx` (see `examples/lesson/build.py`). T
 
 ## Status and provenance
 
-This is the first official release, not a claim of cross-agent dominance. See [release checks](docs/release.md). The instructor's photos, transcript, reproduced slides, detailed course materials and private decks are excluded. Acknowledgments and boundaries are in [origins](references/origins.md). No third-party skill code was copied. The product showcase uses an independently authored Fieldwork scenario. The repository root MIT license covers the original project material; see [publication checklist](docs/publication.md) for future contributions.
+The examples demonstrate specific methods. Broader cross-agent performance remains unmeasured. See [release checks](docs/release.md). The instructor's photos, transcript, reproduced slides, detailed course materials and private decks are excluded. Acknowledgments and boundaries are in [origins](references/origins.md). No third-party skill code was copied. The product showcase uses an independently authored Fieldwork scenario. The repository root MIT license covers the original project material; see [publication checklist](docs/publication.md) for future contributions.

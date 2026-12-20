@@ -1,70 +1,30 @@
 ---
 name: ppt-storytelling-pro
-description: Design, audit, revise, reconstruct and deliver understanding-first presentations, editable PPTX decks, storylines and speaker notes. Use for proposals, research, competition reports, technical explanations, teaching, visual storytelling, and interactive PowerPoint. Build evidence-backed MECE arguments, audience understanding states, visual vocabulary, and complete playback routes at appropriate depths; verify the actual deliverable.
+description: Plan, create, audit and improve editable PowerPoint presentations, evidence-based stories, short briefings, teaching decks, speaker notes and interactive Zoom routes. 規劃、製作、修改、重建及驗收 PPTX 簡報、提案、課程、研究說明、講稿及互動導覽。
 metadata:
-  version: '1.1.0'
+  version: '1.2.0'
   methodology: Logic-First Presentation (LFP)
 ---
-# PPT Storytelling Pro
+# PPT Storytelling Pro · 簡報敘事與製作
 
-**For an actual deck, save one v5 plan before building.** For a simple linear talk, open [a one-minute revision](examples/seats/revision.png), adapt [the short Python authoring example](examples/seats/author.py) and use [Briefing](scripts/briefing.py) to emit that same plan. Copy the reasoning structure, never the data. For complex decks use the full contract below. Keep the editable presentation, plan, notes and real exported proof together in the working directory. Name a real evidence object or group on every applicable slide. Never bind a title to stand in for its proof. If a check fails, repair the actual visual or text and keep the intended claim. Do not relax a check to match a deficient render. Run the exported-file checks below before reporting completion. Deliver only what was requested.
+**Start by reading one complete guide. 先讀一份完整指南。**
 
-Start with the audience's next decision. Before building or redrawing visuals, open one relevant **rendered** example with an image viewer. For a short evidence briefing start with [four frames](examples/coast/preview.png) and [two alternative openings](examples/coast/revision.png). For navigation use [the multi-depth proposal](examples/product-proposal/Preview.png). For teaching use [the lesson](examples/lesson/lesson.jpg). Adapt the relationship between message and evidence. Leave example facts, page counts, icons and palette behind.
+[English guide](guide.md) · [繁體中文指南](guide.zh-TW.md)
 
-For system and process slides, follow [the visual playbook](playbooks/04-visual.md) and use icon-flowchart when installed. Trace one normal case, one exception and any return. Use licensed library icons first, generated illustrations only for gaps. Do not assemble pictograms with code. A native chart mark, connector or data label is a different kind of object.
+Follow the requested delivery language, otherwise match the user. For bilingual work preserve facts, decision, objects and routes. Reshape lines and rehearse each language independently. Use the relevant layers for story-only, review and local edits.
 
-Make a first proof of the hardest slide, compare it against the example at matching size, then check it with its neighbors. For existing decks test original frames too. If the old visual hides a denominator, exception or mechanism, rebuild the actual visual before polishing. Preserve protected originals and real observations. Keep a brief observable record of the reading problem, the change, evidence preserved, retest and remaining limit. See [the worked revision](examples/coast/README.md).
+1. For a real deck, open a [rendered example](examples/seats/revision.en.png), establish what the audience must decide and save **one v5 plan per edition** before building. Use the guide's six playbooks. A short decision opening should show the result, comparator, gap and next step when available.
+2. Bind evidence to the actual visible mark or group. Cover the headline. Can the reader recover the claim, denominator and limit? Redraw weak originals. Compare the hardest frame with a rendered alternative at equal size.
+3. Verify the plan, PPTX and actual exported PDF. Inspect every frame, notes and route. Verify runtime and human timing separately. State limitations.
 
-Easy for the audience to absorb, easy for the speaker to explain, worth remembering. A presentation is a sequence of audience judgments, not a collection of pictures. Design the minimum complete communication first; deepen it only to answer consequential questions. A five-minute talk is not necessarily five slides. Native interactions are tools, not objectives.
+依指定語言交付，未指定就跟隨使用者。雙語稿保留相同事實、判斷、物件與路徑，分開調整換行和排練。只要大綱、稽核或局部修改就採用相關層次。
 
-## Choose scope, then execute
+1. 製作完整簡報時先開[實際範例](examples/seats/revision.png)，確認聽眾要判斷什麼。依六層手冊先存**每語言一份 v5 計畫**。短講開場在資料允許時同時呈現結果、基準、缺口和行動。
+2. 證據綁定實際圖形或群組。遮住標題後還能從畫面讀出結論、分母和限制嗎？不合格的舊圖也要重畫。最難一頁用實際渲染的替代稿等寬並排。
+3. 核對計畫、PPTX 和真正匯出的 PDF。逐頁查看實際畫面、講詞與路徑，另驗播放和真人時間，說明未驗範圍。
 
-| Request | Required work |
-|---|---|
-| Outline/script | L1–L3 and content QA; no deck unless requested. |
-| New deck/major redesign | L1–L6; build one integrated Presentation Plan, then actual artifact. |
-| Audit/compare | Start L6 with actual sources, deck, notes and routes; diagnose root layers, do not make unrequested edits. |
-| Local edit | Freeze protected content, use L5–L6; trace impact on states, notes, thumbnails and routes. |
-| Reconstruction | L4–L6 plus the reconstruction reference; editable objects, visible/inferred/unknown distinction. |
+    python scripts/validate_plan.py plan.json
+    python scripts/audit_pptx.py deck.pptx --plan plan.json
+    python scripts/proof_deck.py plan.json deck.pptx deck.pdf fresh-proof
 
-Use the latest user constraints and authoritative source; do not reuse obsolete facts or examples as project data. Ask only for material missing information. Pause for outline approval only if explicitly requested. English is the canonical skill language; audience language governs the deliverable. Record design choices and unresolved uncertainty.
-
-## One workflow, one plan
-
-Read each playbook before working its layer. The worksheets in `templates/` are optional thinking aids, not independent contracts. The **only machine-readable plan for new work** is [Presentation Plan v5](references/presentation-plan.md), instantiated from [the starter](templates/presentation-plan.json) or a completed example. It owns the IDs, evidence, claims, concepts, physical order, states, navigation, visit scripts and time budgets for *all* depths. No parallel depth manifest, legacy schema or separate route truth. For a short/simple job keep the plan proportional; do not fabricate mechanism nodes, questions or animation to fill fields. The six layers have feedback loops; revise the source of a defect and regenerate dependent work.
-
-| Layer | Decision and output |
-|---|---|
-| [L1 Audience & intent](playbooks/01-intent.md) | What must this audience know, judge, remember or authorize? Establish shared minimum contract, audience prerequisites, constraints, grading and route budgets. |
-| [L2 Logic & evidence](playbooks/02-logic.md) | Which claims are legitimate? Build argument and evidence trees, complete mechanism graph when applicable, evidence ledger and explicit boundaries. |
-| [L3 Narrative & understanding](playbooks/03-story.md) | How will their understanding change? Natural questions before page order, analogy, segment/frame decisions, entry pages, complete routes, common close. |
-| [L4 Visual language](playbooks/04-visual.md) | How will they see the reasoning? Whole-deck vocabulary, cross-state continuity, semantic composition, typography, purposeful visuals, comparison and visual QA. |
-| [L5 Presentation engineering](playbooks/05-powerpoint.md) | How does the presentation actually play? Editable elements, state lifecycle, slides/sections, links/Zoom, cues, time, exits and revisits. |
-| [L6 Evaluation & refinement](playbooks/06-qa.md) | Can a reviewer verify it? Evidence, structural/semantic/perceptual QA, each route, real playback, newcomer understanding, regression and delivery. |
-
-## Non-negotiable design rules
-
-P0 truth, rights, scope and explicit requirements > P1 mechanism, evidence and understanding prerequisites > P2 continuity and correct playback > P3 cognitive load and time > P4 decoration. Do not solve a higher-layer defect with lower-layer polish. Report unavoidable conflicts. MECE partitions reasoning, not necessarily speaking order. A decision entry must contain enough claim, basis, qualification and consequence to be independently useful at its promised depth. Necessary context and safeguards cannot be hidden in optional detail. Prefer chapter-local evidence, not a generic end appendix. Compare simultaneously if simultaneous comparison is needed; split into states only when it changes understanding. No fixed slide count, card template, mandatory quiz, or universal dual hub. Every extra frame must earn its time. If time changes, preserve the minimum contract or explicitly state what cannot be decided.
-
-## Execution and gates
-
-For a complete deck, use one plan with explicit state and visit IDs. Run the first two commands for the plan and PPTX. With a static PDF export, use the third command to check the same plan, create a cue sheet and get real frames. Open all generated frame sheets. Run the package test suite when changing this skill.
-
-```sh
-python3 scripts/validate_plan.py PATH/plan.json
-python3 scripts/audit_pptx.py PATH/deck.pptx --plan PATH/plan.json
-python3 scripts/proof_deck.py PATH/plan.json PATH/deck.pptx PATH/deck.pdf NEW_PROOF_DIR
-```
-
-See [checks and boundaries](references/checks.md). The plan validator checks declared structure; the artifact scanner checks actual OOXML, literal anchors, links and Zoom destinations, not what a human sees or real runtime behavior. Review each actual frame, spoken cue and route independently. For public distribution also use `python3 scripts/audit_public_assets.py` and the [publication checklist](docs/publication.md). Never infer rights from hashes. No invented human reviewer, real playback or timed rehearsal. Any required failure/blocker precludes a full-pass claim. Deliver usable files and distinguish pass, fail, blocked and irrelevant.
-
-## More worked examples
-
-- [One-minute field test](examples/seats/README.md) · [three native slides](examples/seats/seats.pptx). Separate estimates from attendance and protect the denominator.
-- [Short decision briefing](examples/coast/README.md) · [editable PPTX](examples/coast/coast.pptx) · [v5 plan](examples/coast/plan.json) · [speaker cues](examples/coast/speaker-notes.md). Test a cutoff, denominator, priority and next action.
-- [Multi-depth proposal](examples/product-proposal/README.md): one decision, 30 s / 2 min / 5 min, shared entry pages and real native Zoom objects. Learn the pattern, not the numbers or mandatory dual hubs.
-- [Linear lesson](examples/lesson/lesson.jpg): prediction, evidence, changed judgment and transfer; a separate teaching application of the same plan.
-- [Mechanism example](examples/mechanism/README.md), [visual workshop](examples/visual/README.md), [transfer examples](examples/transfer.md): semantic continuity, original visual design and cross-domain use.
-- [Visual recipes](references/visual-recipes.md), [reconstruction and iteration](references/reconstruction.md), [origins](references/origins.md), [benchmark](evals/benchmark.md).
-
-Deliver the requested artifact, same-version preview, notes and presenter playbook where appropriate. Report actual checks and design decisions; do not claim structural conformance proves audience understanding, quality, publication permission or desktop playback.
+[Scope of checks](references/checks.md) · [查核範圍](references/checks.zh-TW.md)

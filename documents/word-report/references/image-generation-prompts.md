@@ -1,11 +1,13 @@
-# 製圖方式與提示
+[English](image-generation-prompts.md) · [繁體中文](image-generation-prompts.zh-TW.md)
 
-新圖示一律先執行主文的圖庫查找。找到合適素材就優先排入。缺件才用生圖工具或依使用者明確指定生成。選一條製作路線並記錄理由。
+# Producing an illustration
 
-1. 精確架構圖用專業圖庫素材及原生排版。節點、箭頭、數學符號與數字分層，依真實邊表逐條接線。
-2. 缺件時生成獨立圖示。提示「為〔設備與辨識特徵〕生成一枚透明底圖示，依〔標竿〕的視角與雙色描邊，少量平塗，四周等距留白。不要字、箭頭、底板或陰影。」
-3. 概念簡單且適合整圖生成時，提示「參考〔標竿〕的構圖和留白，改用〔節點清單〕，只連〔有向連線清單〕，突出〔主結果〕。不沿用樣圖內容，不添加品牌或數據。」逐字逐線核對，錯字或箭頭錯置就重做或轉分層。
-4. 正式繁中與數值密集圖可混合製作。提示「依〔欄位及相對位置〕安排〔物件〕，預留標題、參數與走線空間，無字無線。」用精確排版加入文字、數字和連線。
-5. 實拍搭配原理圖時只生成示意部分。提示「獨立說明〔機制〕，保持〔方向與關係〕，不仿造實驗觀測、標註或測量結果。」原圖另置，標出對應區。
+First look for a suitable licensed icon on a professional site. Use generation for missing assets or when explicitly requested. Record the chosen approach and why it fits.
 
-使用支援參考圖的工具時，依權限附上選定標竿。不要把機密原稿或個資當作提示傳出。生成不得繞過圖庫優先、品牌限制或來源紀錄。
+1. **Precise architecture.** Lay out licensed icons, editable labels, arrows, numbers and mathematical symbols separately. Draw the actual edge list.
+2. **A missing item.** Ask for “A single transparent icon of [device with distinctive features]. Match [reference] viewpoint and two-tone stroke. Restrained flat fill and even padding. No text, arrow, plate or shadow.”
+3. **A simple concept.** Ask for “Use the composition and spacing of [reference]. Depict [entities] and only [directed relationships]. Emphasize [result]. Do not copy the example facts or add brands or numbers.” Check every word and connection. Rebuild in layers if needed.
+4. **Complex type or numbers.** Ask for “Arrange [objects] in [relative positions]. Reserve space for headings, parameters and connectors. No labels or lines.” Apply precise typography and edges separately.
+5. **Observations and explanation.** Generate the schematic alone. Ask for “Explain [mechanism] while preserving [direction and relationship]. Do not simulate measurements, experimental images or annotations.” Place the original observation separately and mark the corresponding area.
+
+Only attach reference images when permitted. Keep private documents and personal data out of external prompts. Respect source records and brand requirements even when a generator is available.

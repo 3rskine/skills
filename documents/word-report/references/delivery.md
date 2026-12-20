@@ -1,41 +1,41 @@
-# 成稿與交接驗收
+[English](delivery.md) · [繁體中文](delivery.zh-TW.md)
 
-## 五輪驗收
+# Final review and handoff
 
-每輪有不同目的。發現問題即修正並重新輸出，重驗受影響頁及後續分頁。只有實際完成的項目才能回報通過。
+## Five different passes
 
-1. **規格與完整性**　逐項比對官方要求、章節與附件，核對原圖、表格、註記和手動修改是否仍在。列出有意刪改。
-2. **事實與一致性**　重算關鍵數字，核對摘要、表、圖與結論。逐一檢查引用、授權及連結目的地。私有連結可由作者開啟，不代表評審有權限。
-3. **Word 結構**　檢查樣式、分頁、圖說、跨頁表格、目錄頁碼與孤行。檢查待填字樣、範例、批註與追蹤修訂，不自動接受或刪除使用者修訂。
-4. **PDF 逐頁目視**　優先用目標環境的 Word 匯出同版 PDF。其他渲染器需交代可能的字型或分頁差異。用下方工具產生預覽，實際打開每一頁看，密表和圖說放大。從頁首掃到頁尾，再看跨頁銜接、留白、裁切、重疊、亂碼、圖片清晰度及末頁。記錄頁碼與處理結果。座標和雜湊只能輔助。前版已逐頁審過且像素完全相同時，可沿用該頁的視覺結果，連結和文字仍需另查。若要求終版逐頁看，逐頁重新打開。
-5. **交付驗證**　重新開啟最終 DOCX 和 PDF，核對版本、頁數、簽名、日期、連結及所列附件。若有 ZIP，從包內核對檔案與雜湊，清掉交接包中的過時指示、內部草稿與重複版本。保留原始檔案。
+Correct issues as found, export again and check all affected pages and downstream breaks. Report only checks actually performed.
 
-### 全面設計的前後對照驗收
+1. **Requirements and coverage.** Compare the instructions, sections and appendices. Account for source figures, tables, notes, human edits and intentional changes.
+2. **Evidence.** Recalculate key values across the summary, tables, figures and conclusion. Check references, use rights and actual link destinations. An author with private access cannot confirm access for a reviewer.
+3. **Word structure.** Inspect styles, breaks, captions, repeating headers, page references, contents and orphan lines. Locate sample text, blank fields, comments and tracked changes. Preserve user revisions unless authorized to accept or remove them.
+4. **Visual inspection.** Use the target Word environment to export the same edition when available. Identify other renderers and font or pagination risks. Open every page, zoom into dense tables and captions, and check both edges, adjoining pages, whitespace, clipping, collisions, missing glyphs, resolution and the last page. Record findings with page numbers. Unchanged pixels can carry forward a previously completed visual inspection when the user permits, but links and content still require checks. Reopen every page if requested.
+5. **Delivery.** Reopen the final DOCX and PDF. Confirm version, pages, signatures, dates, links and attachments. Check hashes and filenames inside any ZIP. Remove outdated instructions, duplicate editions and internal drafts from the delivery copy. Retain the originals separately.
 
-同一渲染器、紙張與縮放比例下，逐頁並排看原稿及結果。有頁數變動時改按章題、圖表編號、相鄰段落對位。每組先看整頁，接著放大主要圖表。原稿沒有 PDF 時從原始 Word 副本輸出；新寫報告則比較第一輪渲染與最終稿。
+## Compare a full redesign
 
-1. **先看什麼**　只看標題、第一段和主要圖表，能否回答該頁的讀者問題？能否看出單位、限制及下一步？關鍵結論是否仍藏在長段落或頁底？
-2. **操作測試**　拿一個具體查找任務、一個流程或例外路徑和一項跨頁引用，分別從兩版實際找答案，記下頁碼與哪個線索有幫助。無關項目可略過。未做真人測試時不宣稱閱讀速度或理解率提升。
-3. **資訊有無損失**　舊版能回答的問題，新版是否仍能回答？重畫後若丟掉原有關係、誤把並行畫成串行、箭頭穿字或角色難以區分，必須回頭修正並重新渲染。
-4. **是否達成要求**　如果要求全面美化，成果只剩標題樣式、頁首、字體或文字潤飾，而且原本的主要障礙仍在，判作未完成。回到逐頁設計，選擇另一種表達方式實作後再驗。真正受範本限制或已沒有可證實的改善時，保留較好的版本並具體說明。純修改或局部修訂不得為了視覺差異擴大範圍。
-5. **交付時說清結果**　用「頁碼、原先障礙、實際改動、保留內容」說明主要變化，區分編輯便利性與讀者看得到的改善。沒有要求比較附件時，只交付最新文件，並排 PDF 與紀錄留在工作區。
+Use matching renderer, paper size and zoom. Align by section, nearby prose or figure number if pagination changes. First inspect the page, then enlarge the visual. Export the original from a copy. For new writing compare the first rendered draft with the final one.
 
-### 本機輔助工具
+- **First look.** Can the heading, opening and primary exhibit answer the page question with its limits, units and next step? Check for decisions buried at the bottom.
+- **Lookup.** Actually trace one value, one exception or workflow and one cross-reference in both versions where applicable. Record the page and useful cue. Claims about reading speed or comprehension require human testing.
+- **Loss.** Repeat what worked before. Restore lost links, parallel paths, roles, URLs, labels and exceptions. Redraw confusing paths or arrows across text.
+- **Scope.** For a redesign, changing the typography while leaving the principal reading obstacle intact is incomplete. Try another structure and render it. If a fixed form or the evidence genuinely limits improvements, keep the stronger option and explain. Respect narrowly scoped edits.
+- **Handoff.** Summarize by page, obstacle, actual change and preserved detail. Separate easier editing from a visible improvement. Deliver the newest version unless a comparison was requested. Keep working evidence private.
 
-在技能資料夾執行，需 Python 3 與 PyMuPDF。輸出指定一個新目錄。若沒有可比較的舊版，省略 --baseline。路徑含空白時加引號。
+### Tools
 
-    python scripts/review_pdf.py "新版.pdf" "逐頁檢查" --baseline "前版.pdf"
+Use Python 3 with PyMuPDF, plus python-docx for Word comparisons. Choose fresh destinations. From the skill directory run
 
-開啟輸出的 page-*.png。index.csv 的頁序比較只比同頁碼，新增頁會使後面多頁顯示變動。空白候選也可能是掃描頁。visual_review 欄供記錄，程式不會自動宣告目視通過。缺少渲染器或無法看圖時，明確寫出未驗收範圍。
+    python scripts/review_pdf.py "final.pdf" "page-check" --baseline "previous.pdf"
+    python scripts/compare_reports.py "before.docx" "after.docx" "before.pdf" "after.pdf" "comparison"
+    python scripts/verify_delivery.py before.pdf after.pdf --work evidence --counts 3 4
 
-比較兩組 DOCX 與對應 PDF 時，加裝 python-docx，使用下列命令。輸出 compare.pdf 與 structure.json，工作目錄必須是新目錄。將同一段落或圖表手動對位後，再判讀逐頁並排結果。沒有 Python 依賴時，可用 Word 並排和 PDF 頁面預覽完成相同核對。
+Omit `--baseline` when unavailable. Inspect `page-*.png`. The `index.csv` compares matching page numbers. Insertions shift all later pages. A suspected blank can be a scan. Fill `visual_review` after looking. Compare `compare.pdf` against `structure.json` by actual topic. The last command uses the [proof workflow](proof-workflow.md), with independent counts in place of 3 and 4. Resolve `REVIEW_REQUIRED` before claiming complete evidence.
 
-    python scripts/compare_reports.py "原稿.docx" "新版.docx" "原稿.pdf" "新版.pdf" "前後對照"
+The structural tool covers body paragraph styles, inline image bytes and directly applied cell text or shading at corresponding top-level table positions. Merged cells, inherited shading, floating or cropped shapes, vectors, text boxes, headers and footers require a visual check. Word's side-by-side view and PDF previews are alternatives if Python is unavailable. Disclose any visual work that could not be performed.
 
-工具只統計正文段落樣式、內嵌圖片位元組、頂層表格同位置的文字與直接底色。合併格可能跨多個欄位。未解析的向量物件、浮動圖、圖形裁切、表格樣式繼承、文字方塊及頁首頁尾需目視確認。圖片換檔、標題樣式變更和像素差異都不能單獨判定改善。
+## Signed material and privacy
 
-## 簽名與交接
+Preserve signed originals. Never invent consent, dates or signatures. Distinguish a changed text from the version originally signed and seek confirmation for material revisions. Check digital signature validity separately. Identify actual external requirements and keep personal information out of public code, models and working notes. Share externally only when authorized.
 
-保留已簽原件，不偽造簽名、日期或同意。內容有實質變更時區分原簽署內容和新版，請簽署者確認修訂。不要把自行選擇的重簽方式說成官方規定。數位憑證簽章需另驗有效性。報告含個資時與公開程式、模型及內部筆記分開，未經授權不外傳。
-
-交件先附最新版連結，再列關鍵修改、實際驗收結果、例外與真正需要本人決定的事項。只有使用者需要才打包、撰寫交接訊息或建立其他版本。不要交付排版過程中的一串候選檔。
+Provide the latest deliverable first, followed by material changes, checks completed, limitations and decisions genuinely reserved for the user. Prepare a ZIP, handoff message or extra edition when requested. Keep intermediate drafts out of the delivery.

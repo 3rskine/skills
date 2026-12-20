@@ -1,18 +1,25 @@
-# 依需求選讀
+[English](advanced.md) · [繁體中文](advanced.zh-TW.md)
 
-## 從其他技能取得視覺標竿
+# Choosing a layout for the actual medium
 
-單獨安裝先開 examples 下與任務同結構的圖。若另有 word-report，可從該技能的 assets/visual-references 補看 01 多角色、02 分數融合、03 雙指標，數據圖另依類型看 04–07。以 assets/anti-examples/ambiguous.png 核對遮字後實體是否仍能區分。依讀者查找任務選圖，勿直接複製參考素材。若加入簡報，將節點、標籤與線路留為可編輯群組，按 ppt-storytelling-pro 的證據規格核對匯出畫面。僅要求獨立圖就交付圖與可重製的來源。
+## Visual references across skills
 
-## 模板放不下的架構
-先保留原始實體與有向邊清單。主線與回路分層，箭頭旁放動詞或條件。多服務按責任邊界分泳道。主資料走實線，工具依賴用有圖例的虛線。連接點只用於真合流。跨欄走外側，避免箭頭穿字和共線誤合併。中心輻射與地理拓樸保留方位、距離與斷點，前後狀態共座標。流程過密時做總覽與局部詳圖，用共同 ID 對應。優先用 Graphviz 或可編輯向量版面置入真實圖示，禁止把所有架構強塞進模板。無 Python 時以可用排版工具嵌入 SVG 圖庫，檢查輸出實圖。
+Start with a matching example in this skill. If word-report is installed, its assets/visual-references includes multi-actor routes (01), score fusion (02), paired metrics (03) and numeric comparisons (04–07). Use its ambiguous-icon counterexample to check silhouettes with labels covered. Do not copy reference artwork. In PowerPoint preserve editable groups for labels, nodes and edges and check exported slides with ppt-storytelling-pro. Keep a standalone request scoped to the figure.
 
-## 讀者與媒介
-README 以 760 px 檢視，亮暗底都查，內嵌素材與文字替代說明。行動裝置依實際容器改為直排或拆圖。海報、投影片以遠距先見入口和結果。論文依實際欄寬檢查單位、黑白對比和符號。獨立圖不綁定頁碼。要投遞到特定媒介先測該媒介。SVG 保留可選文字，跨機字型有風險時附 PNG。指定透明底則另測明暗背景。只畫圖不擴大成其他檔案。
+## When a template does not fit
 
-## 素材與風格
-隨附 Tabler 3.34.1 outline 來自官方套件，名稱見 assets/tabler。圖示只用於代表相符角色。桌面端、資料庫、衛星、值班人員必須不同。原廠標誌保留品牌色、比例及授權。缺素材先用中英文同義詞查 Tabler、Lucide、SVG Repo 等原頁，核對作者及授權，紀錄 URL、圖示名與變更。無可用素材才用 image_gen，提示「透明背景，單一〔物件〕，與參考圖同視角、低彩度雙色、統一描邊及光學尺寸，無字無線」。另排文字與箭頭。無工具就保留明確文字並揭露缺件。不可把使用者私密資料傳到圖庫。
-採深炭文字、藍色實體、青綠結果，回饋與例外另用文字或線型區分。圖名、物件、參數、關鍵數值分層，結果可放大至主標 1.5 倍。實際尺寸下小字不清先簡化或拆圖。沒有共同語意不加整排卡片。若有備援路徑，遮住正文找切換及復原條件。若有目標值，確認和實際值有共同尺度。需要獨立審查且已獲授權時由新審查者沿原始邊清單核對，不看製作者自評。
+List every real entity and directed relation before changing geometry. Layer the primary flow and feedback paths. Label an edge with its verb, payload or condition. Group services by responsibility. Use a legend for dashed tool dependencies, mark only true junctions and route long connections outside the diagram. Preserve positions, distance and outages in maps and network topologies. Hold coordinates fixed between normal and failed states. Split a dense design into an overview and keyed details. Use Graphviz or an editable vector layout with actual library icons as needed. Never invent a service to fit the template.
 
-## 品質紀錄
-每圖留「用途、原始證據、不可丟失的路徑、所選預覽、素材來源、實際輸出、發現與修正」。在同一畫面並排看示例和成圖，可用 PyMuPDF 置入兩張 PNG 等寬檢視。審查舊圖也要做。資料圖保留同單位基準、需求與門檻，金額重算小計、合計及期間。未通過要修正再驗，不能以語法通過取代視覺檢查。
+## Medium
+
+For a README inspect a 760-pixel view on light and dark backgrounds. Embed assets and provide a text alternative. Test narrower containers directly. Reflow vertically or split the figure if necessary. On posters and projection, check the entry and outcome from a distance. For papers, test the final column width, units, symbols and grayscale. Keep text selectable in SVG. Add a PNG fallback for font portability. Test transparent figures on both backgrounds.
+
+## Icons, type and color
+
+Use recognizable silhouettes. The operator, device, action and repository should look different. Respect manufacturer logo proportions and licenses. Search Tabler, Lucide or SVG Repo by synonyms, verify the original author and terms, and log the icon, URL and edits. Keep private data out of queries. If no authorized option fits, generate a transparent isolated illustration of the object from a consistent viewpoint with restrained two-tone strokes and no words or connectors. Add text and arrows separately. With no tool available, use an unambiguous text label and disclose the missing asset.
+
+Start with charcoal type, blue entities and a teal outcome. Use text or line pattern as well as hue for exceptions. Separate heading, entity, parameter and result. A key figure can be around 1.5 times the heading size. Simplify a small label before reducing it. Reserve frames for meaningful groups.
+
+## Check
+
+Record the purpose, source, indispensable routes, selected reference, licenses, final rendered pair, defects and repairs. Verify units, subtotal, total, interval and any target on a common scale. Hide the body and find the switch and recovery conditions. Use equal-width comparisons for old and new work. When an independent review is requested and authorized, provide the original relationship list and artifacts without the author's self-rating. Repeat the check after each meaningful correction.

@@ -82,6 +82,22 @@ with TemporaryDirectory() as folder:
         row['review']='Synthetic test record, never a visual inspection.'
     write(figs,inventory)
     call(*final)
+    import json
+    def verify(workdir, src=example, expected=(2,2), code=1):
+        command=[sys.executable,str(root/'scripts/verify_delivery.py'),str(src),str(base/'permuted.pdf'),'--work',str(workdir)]
+        if expected is not None:
+            command+=['--counts',*map(str,expected)]
+        result=subprocess.run(command,capture_output=True)
+        assert result.returncode==code,result.stderr
+        return json.loads(result.stdout)
+    matched=verify(work,code=0)
+    assert matched['status']=='RECORDS_MATCH' and matched['reused_occurrences']==2
+    assert matched['occurrences'][0]['before']==[2]
+    assert verify(base/'no-evidence')['reason']=='MISSING_EVIDENCE'
+    assert verify(work,src=base/'permuted.pdf')['reason']=='DIFFERENT_PDFS'
+    assert verify(work,expected=None)['reason']=='INDEPENDENT_COUNTS_REQUIRED'
+    assert verify(work,expected=(2,1))['reason']=='INCOMPLETE_OR_STALE'
+    print('PASS Final delivery checks reused images across pages, missing evidence, actual PDFs and independent counts')
     call('check',work,'--counts',2,1,reject='Expected independent counts')
     write(figs,inventory[:-1])
     call(*final,reject='missing or replaced')

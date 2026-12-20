@@ -70,6 +70,40 @@ def notes_for(z, rel):
             arr.append(text(sp))
     return '\n'.join(arr).strip()
 
+
+def footer_numbers(slide, slide_height, steps):
+    """Only accept named footers at the bottom. A body fraction is not pagination."""
+    found=[]
+    if slide_height<=0:
+        return found
+    for sp in slide.findall('./{*}cSld/{*}spTree/{*}sp'):
+        props=sp.find('./{*}nvSpPr/{*}cNvPr')
+        if props is None or props.get('hidden') in ('true','1'):
+            continue
+        pos=sp.find('./{*}spPr/{*}xfrm/{*}off')
+        if pos is None:
+            continue
+        y=int(pos.get('y','0'))
+        if not .85*slide_height<=y<slide_height:
+            continue
+        label=text(sp)
+        match=re.fullmatch(r'(.{1,70}?)\s+([0-9]{1,4})\s*[/／]\s*([0-9]{1,4})',label)
+        if not match:
+            continue
+        key=' '.join(match[1].split())
+        if key in (steps or {}) or not any(c.isalpha() for c in key):
+            continue
+        found.append((key,[int(match[2]),int(match[3])]))
+    return found
+
+
+def stable_footers(slides, height, steps):
+    """A repeated footer must cover all pages and advance in deck order."""
+    rows=[footer_numbers(s,height,steps) for s in slides]
+    if len(rows)<2 or any(len(r)!=1 for r in rows) or len({r[0][0] for r in rows})!=1:
+        return {}
+    return {i:r[0][1] for i,r in enumerate(rows,1)}
+
 def inspect_deck(path, physical=False, steps=None, plan=None):
     issues, pages, all_zoom, actual_links = [], [], [], {}
     def flag(code, p, detail, level='error'):
@@ -88,6 +122,8 @@ def inspect_deck(path, physical=False, steps=None, plan=None):
         numbers = {sid: i for i,(sid,_) in enumerate(order,1)}
         if len(numbers)!=len(order) or len(set(p for _,p in order))!=len(order):
             flag('DUPLICATE_SLIDE',0,'Slide IDs or targets repeat')
+        sz=pres.find('{*}sldSz')
+        footer=stable_footers([xml(z,f) for _,f in order],int(sz.get('cy','0')),steps) if physical and sz is not None else {}
         sections = {}
         for s in children(pres,'section'):
             ids = [numbers.get(e.get('id')) for e in children(s,'sldId')]
@@ -129,6 +165,8 @@ def inspect_deck(path, physical=False, steps=None, plan=None):
                     if steps and key in steps and (int(step[3])!=steps[key] or not 1<=int(step[2])<=steps[key]):
                         flag('STEP_NUMBER',i,label)
             if physical:
+                if i in footer:
+                    nums.append(footer[i])
                 if not nums:
                     flag('MISSING_NUMBER',i,'Expected literal physical n/N')
                 elif len(nums)>1:

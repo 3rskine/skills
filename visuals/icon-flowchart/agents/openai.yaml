@@ -1,4 +1,4 @@
 interface:
-  display_name: "Icon Flowchart 架構圖"
-  short_description: "依真實流程與判斷條件繪製架構圖，保留可編輯 SVG、PNG 與例外路徑"
-  default_prompt: "請用 $icon-flowchart 製作架構圖，先查看最接近的成圖，核對實際流程、素材來源，完成後並排檢查圖與例外路徑。"
+  display_name: "Icon Flowchart · 架構圖"
+  short_description: "Draw verified SVG diagrams · 架構、回路與實圖對照"
+  default_prompt: "Draw and verify an architecture diagram using $icon-flowchart. 請依真實連線製圖並查看等寬對照。"

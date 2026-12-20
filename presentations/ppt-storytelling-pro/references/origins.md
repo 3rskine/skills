@@ -1,3 +1,5 @@
+[English](origins.md) · [繁體中文](origins.zh-TW.md)
+
 # Attribution and scope
 
 PPT Storytelling Pro evolves from Logic-First Presentation (LFP 1.x–3.0), a workflow developed through repeated deck design, revision, and audit. Its teaching inspirations include the instructor 鄭冠中 (MAIJER CONSULTING GROUP, https://mjpcg.com/), the 2026-12-05 presentation workshop, and its Workbook/Review exercises. The original instructor materials are not included. This is an independent engineering and design adaptation, not an authorized course reproduction or endorsement.

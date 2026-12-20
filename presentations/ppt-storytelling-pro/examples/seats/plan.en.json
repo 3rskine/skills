@@ -1,0 +1,399 @@
+{
+  "version": 5,
+  "brief": {
+    "audience": "Department event coordinator",
+    "intent": "Should we add seats at the next event?",
+    "scope": "One fictional event",
+    "takeaway": "Keep 120 seats for now and compare waitlist interest with attendance.",
+    "strategy": "Distinguish capacity, the roster and unmet demand.",
+    "acceptance": "Explain how 30 waitlisted people could coexist with 18 empty seats."
+  },
+  "concepts": [],
+  "known_concepts": [],
+  "contract": {
+    "required_claims": [
+      "empty",
+      "list",
+      "next"
+    ],
+    "required_evidence": [
+      "E-empty",
+      "E-list",
+      "E-next"
+    ],
+    "opening_claims": [
+      "empty"
+    ],
+    "closing_claims": [
+      "next"
+    ]
+  },
+  "claims": [
+    {
+      "id": "empty",
+      "statement": "150 signed up. 18 seats were empty.",
+      "boundary": "One event cannot predict demand for the next.",
+      "evidence": [
+        "E-empty"
+      ],
+      "parent": null
+    },
+    {
+      "id": "list",
+      "statement": "Roster estimate 117. Actual turnout 102.",
+      "boundary": "The gap cannot identify who stayed away or why.",
+      "evidence": [
+        "E-list"
+      ],
+      "parent": null
+    },
+    {
+      "id": "next",
+      "statement": "Keep 120 seats and test confirmations",
+      "boundary": "This is an untested proposal.",
+      "evidence": [
+        "E-next"
+      ],
+      "parent": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E-empty",
+      "source": "Of 150 registrants, 120 received an offer and 30 joined the waiting list. On the day, 102 people attended a 120-seat event.",
+      "kind": "illustration",
+      "boundary": "One event cannot predict demand for the next.",
+      "scope": "One fictional event"
+    },
+    {
+      "id": "E-list",
+      "source": "From 120 initial names, remove 18 cancellations and add 15 replacements from the waiting list. If nothing else changed, 117 names remained, 15 more than attended.",
+      "kind": "illustration",
+      "boundary": "The gap cannot identify who stayed away or why.",
+      "scope": "One fictional event"
+    },
+    {
+      "id": "E-next",
+      "source": "Ask confirmed and waitlisted people about attendance before the event. Compare their responses with attendance. Cost extra capacity only if demand still exceeds supply.",
+      "kind": "design",
+      "boundary": "This is an untested proposal.",
+      "scope": "One fictional event"
+    }
+  ],
+  "threads": [
+    "decision"
+  ],
+  "mechanism": {
+    "nodes": [
+      {
+        "id": "empty",
+        "type": "illustration",
+        "definition": "Of 150 registrants, 120 received an offer and 30 joined the waiting list. On the day, 102 people attended a 120-seat event.",
+        "evidence": "E-empty"
+      },
+      {
+        "id": "list",
+        "type": "illustration",
+        "definition": "From 120 initial names, remove 18 cancellations and add 15 replacements from the waiting list. If nothing else changed, 117 names remained, 15 more than attended.",
+        "evidence": "E-list"
+      },
+      {
+        "id": "next",
+        "type": "design",
+        "definition": "Ask confirmed and waitlisted people about attendance before the event. Compare their responses with attendance. Cost extra capacity only if demand still exceeds supply.",
+        "evidence": "E-next"
+      }
+    ],
+    "edges": [
+      {
+        "id": "empty-to-list",
+        "from": "empty",
+        "to": "list",
+        "type": "derivation",
+        "condition": "No other roster changes",
+        "meaning": "Reconstruct the expected list, then compare it with attendance.",
+        "evidence": "E-list"
+      }
+    ]
+  },
+  "visual_vocabulary": [
+    {
+      "id": "empty",
+      "node": "empty",
+      "visual": "One mark per seat. 102 solid circles and 18 open squares.",
+      "meaning": "Did we run out of seats?",
+      "role": "evidence"
+    },
+    {
+      "id": "list",
+      "node": "list",
+      "visual": "Show roster changes in sequence and attendance separately.",
+      "meaning": "How did cancellations and replacements change the list?",
+      "role": "evidence"
+    },
+    {
+      "id": "next",
+      "node": "next",
+      "visual": "Two actions before and after the event, with the expansion criterion below.",
+      "meaning": "When should we reconsider capacity?",
+      "role": "evidence"
+    }
+  ],
+  "instances": [
+    {
+      "id": "item-empty",
+      "semantic": "empty",
+      "page": "empty",
+      "shape": "evidence-empty"
+    },
+    {
+      "id": "item-list",
+      "semantic": "list",
+      "page": "list",
+      "shape": "evidence-list"
+    },
+    {
+      "id": "item-next",
+      "semantic": "next",
+      "page": "next",
+      "shape": "evidence-next"
+    }
+  ],
+  "segments": [
+    {
+      "id": "empty",
+      "thread": "decision",
+      "question": "Did we run out of seats?",
+      "answer": "150 signed up. 18 seats were empty.",
+      "test": "What is the denominator of seat use?"
+    },
+    {
+      "id": "list",
+      "thread": "decision",
+      "question": "How did cancellations and replacements change the list?",
+      "answer": "Roster estimate 117. Actual turnout 102.",
+      "test": "Are the two groups of 15 necessarily the same people?"
+    },
+    {
+      "id": "next",
+      "thread": "decision",
+      "question": "When should we reconsider capacity?",
+      "answer": "Keep 120 seats and test confirmations",
+      "test": "What else matters if all seats are filled?"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "main",
+      "pages": [
+        "empty",
+        "list",
+        "next"
+      ],
+      "entry": "empty",
+      "entry_claims": [
+        "empty"
+      ],
+      "question": "Should we add seats at the next event?"
+    }
+  ],
+  "pages": [
+    {
+      "id": "empty",
+      "chapter": "main",
+      "role": "required",
+      "title": "150 signed up. 18 seats were empty.",
+      "clicks": 0,
+      "visible_tokens": [
+        "150 signed up. 18 seats were empty.",
+        "85%"
+      ],
+      "note_tokens": [
+        "We had 150 s"
+      ]
+    },
+    {
+      "id": "list",
+      "chapter": "main",
+      "role": "required",
+      "title": "Roster estimate 117. Actual turnout 102.",
+      "clicks": 0,
+      "visible_tokens": [
+        "Roster estimate 117. Actual turnout 102.",
+        "−18"
+      ],
+      "note_tokens": [
+        "We started w"
+      ]
+    },
+    {
+      "id": "next",
+      "chapter": "main",
+      "role": "close",
+      "title": "Keep 120 seats and test confirmations",
+      "clicks": 0,
+      "visible_tokens": [
+        "Keep 120 seats and test confirmations",
+        "waitlist interest"
+      ],
+      "note_tokens": [
+        "Ask both gro"
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "id": "frame-empty",
+      "page": "empty",
+      "click": 0,
+      "segment": "empty",
+      "phase": "show",
+      "focus": "Point to the outlined squares. These are actual empty seats.",
+      "say": "We had 150 signups, 30 more than the room could hold. But only 102 people attended, leaving 18 empty seats. I recommend keeping 120 seats for the next event.",
+      "delta": "150 signed up. 18 seats were empty.",
+      "events": [],
+      "visible_instances": [
+        "item-empty"
+      ],
+      "required_clues": [
+        "item-empty"
+      ],
+      "withheld_instances": [],
+      "bindings": [
+        {
+          "instance": "item-empty",
+          "semantic": "empty"
+        }
+      ],
+      "claims": [
+        "empty"
+      ],
+      "evidence": [
+        "E-empty"
+      ],
+      "closes_threads": [],
+      "example_label": "Simulation"
+    },
+    {
+      "id": "frame-list",
+      "page": "list",
+      "click": 0,
+      "segment": "list",
+      "phase": "show",
+      "focus": "Read the equation. Separate the roster estimate from observed attendance.",
+      "say": "We started with 120 names. Eighteen people cancelled and 15 moved up from the waiting list. Assuming no other changes, that leaves 117 names, 15 more than attended. Without individual records, we cannot identify who stayed home.",
+      "delta": "Roster estimate 117. Actual turnout 102.",
+      "events": [],
+      "visible_instances": [
+        "item-list"
+      ],
+      "required_clues": [
+        "item-list"
+      ],
+      "withheld_instances": [],
+      "bindings": [
+        {
+          "instance": "item-list",
+          "semantic": "list"
+        }
+      ],
+      "claims": [
+        "list"
+      ],
+      "evidence": [
+        "E-list"
+      ],
+      "closes_threads": [],
+      "example_label": "Simulation"
+    },
+    {
+      "id": "frame-next",
+      "page": "next",
+      "click": 0,
+      "segment": "next",
+      "phase": "recap",
+      "focus": "Pause at the expansion rule and ask the coordinator to confirm it.",
+      "say": "Ask both groups to confirm before the event. Offer released places in order. Afterwards compare attendance with unmet demand. Consider a larger room only if every seat was taken and willing people still had no place.",
+      "delta": "Keep 120 seats and test confirmations",
+      "events": [],
+      "visible_instances": [
+        "item-next"
+      ],
+      "required_clues": [
+        "item-next"
+      ],
+      "withheld_instances": [],
+      "bindings": [
+        {
+          "instance": "item-next",
+          "semantic": "next"
+        }
+      ],
+      "claims": [
+        "next"
+      ],
+      "evidence": [
+        "E-next"
+      ],
+      "closes_threads": [
+        "decision"
+      ],
+      "example_label": "Simulation"
+    }
+  ],
+  "hubs": [],
+  "navigation": [],
+  "routes": [
+    {
+      "id": "brief",
+      "kind": "complete",
+      "limit_seconds": 60,
+      "reserve_seconds": 5,
+      "required_claims": [],
+      "required_evidence": [],
+      "required_pages": [
+        "empty",
+        "list",
+        "next"
+      ],
+      "visits": [
+        {
+          "id": "visit-empty",
+          "page": "empty",
+          "frames": [
+            "frame-empty"
+          ],
+          "seconds": 17,
+          "say": "We had 150 signups, 30 more than the room could hold. But only 102 people attended, leaving 18 empty seats. I recommend keeping 120 seats for the next event.",
+          "cue": "Point to the outlined squares. These are actual empty seats.",
+          "action": "next",
+          "target": "list"
+        },
+        {
+          "id": "visit-list",
+          "page": "list",
+          "frames": [
+            "frame-list"
+          ],
+          "seconds": 22,
+          "say": "We started with 120 names. Eighteen people cancelled and 15 moved up from the waiting list. Assuming no other changes, that leaves 117 names, 15 more than attended. Without individual records, we cannot identify who stayed home.",
+          "cue": "Read the equation. Separate the roster estimate from observed attendance.",
+          "action": "next",
+          "target": "next"
+        },
+        {
+          "id": "visit-next",
+          "page": "next",
+          "frames": [
+            "frame-next"
+          ],
+          "seconds": 16,
+          "say": "Ask both groups to confirm before the event. Offer released places in order. Afterwards compare attendance with unmet demand. Consider a larger room only if every seat was taken and willing people still had no place.",
+          "cue": "Pause at the expansion rule and ask the coordinator to confirm it.",
+          "action": "stop",
+          "target": null
+        }
+      ]
+    }
+  ]
+}

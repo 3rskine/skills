@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="822" viewBox="0 0 840 822" role="img" aria-labelledby="title desc" font-family="Microsoft JhengHei, Noto Sans CJK TC, Noto Sans TC, PingFang TC, Arial, sans-serif">
+<title id="title">When can I pick up a reserved book?</title>
+<desc id="desc">If a copy is available, reserve it now. Otherwise join the waiting list. Once a copy is returned, reserve it in queue order. Both paths end with a pickup notice.</desc>
+<metadata>Tabler Icons. MIT. Paweł Kuna. See assets/tabler/LICENSE.</metadata>
+<rect width="100%" height="100%" fill="#FBFBF8"/>
+<defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#486474"/></marker></defs>
+<text x="38" y="36" text-anchor="start" fill="#007269" font-size="19" font-weight="700">LIBRARY    /    HOLDS</text>
+<text x="36" y="85" text-anchor="start" fill="#102E40" font-size="36" font-weight="700">When can I pick up a reserved book?</text>
+<path d="M38 110H802" stroke="#B7C9CE" stroke-width="1.4"/>
+<g transform="translate(227 147) scale(2.66667)" fill="none" stroke="#126599" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M5 4m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z" />
+  <path d="M9 4m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z" />
+  <path d="M5 8h4" />
+  <path d="M9 16h4" />
+  <path d="M13.803 4.56l2.184 -.53c.562 -.135 1.133 .19 1.282 .732l3.695 13.418a1.02 1.02 0 0 1 -.634 1.219l-.133 .041l-2.184 .53c-.562 .135 -1.133 -.19 -1.282 -.732l-3.695 -13.418a1.02 1.02 0 0 1 .634 -1.219l.133 -.041z" />
+  <path d="M14 9l4 -1" />
+  <path d="M16 16l3.923 -.98" />
+</g>
+<text x="320" y="175" text-anchor="start" fill="#102E40" font-size="28" font-weight="700">Place a hold</text>
+<text x="320" y="209" text-anchor="start" fill="#405969" font-size="21" font-weight="500">Check for available copies</text>
+<path d="M420 225V251" fill="none" stroke="#486474" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M420 251H225V275" fill="none" stroke="#486474" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="225" y="312" text-anchor="middle" fill="#007269" font-size="23" font-weight="700">A copy is available</text>
+<rect x="54" y="333" width="342" height="70" rx="12" fill="#F0F5F5" stroke="#BFCECF" stroke-width="1.25"/>
+<g transform="translate(97 368) scale(.68)"><g transform="translate(-32 -32) scale(2.66667)" fill="none" stroke="#007269" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M18 7v14l-6 -4l-6 4v-14a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4z" />
+</g></g>
+<text x="139" y="377" text-anchor="start" fill="#102E40" font-size="24" font-weight="700">Reserve the copy</text>
+<path d="M225 404V675H420" fill="none" stroke="#486474" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M420 251H615V275" fill="none" stroke="#486474" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="615" y="312" text-anchor="middle" fill="#126599" font-size="23" font-weight="700">All copies are on loan</text>
+<rect x="444" y="333" width="342" height="70" rx="12" fill="#F0F5F5" stroke="#BFCECF" stroke-width="1.25"/>
+<g transform="translate(487 368) scale(.68)"><g transform="translate(-32 -32) scale(2.66667)" fill="none" stroke="#126599" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M11 6h9" />
+  <path d="M11 12h9" />
+  <path d="M12 18h8" />
+  <path d="M4 16a2 2 0 1 1 4 0c0 .591 -.5 1 -1 1.5l-3 2.5h4" />
+  <path d="M6 10v-6l-2 2" />
+</g></g>
+<text x="529" y="377" text-anchor="start" fill="#102E40" font-size="24" font-weight="700">Join the queue</text>
+<path d="M615 404V437" fill="none" stroke="#486474" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="444" y="440" width="342" height="70" rx="12" fill="#F0F5F5" stroke="#BFCECF" stroke-width="1.25"/>
+<g transform="translate(487 475) scale(.68)"><g transform="translate(-32 -32) scale(2.66667)" fill="none" stroke="#126599" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0" />
+  <path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0" />
+  <path d="M3 6l0 13" />
+  <path d="M12 6l0 13" />
+  <path d="M21 6l0 13" />
+</g></g>
+<text x="529" y="484" text-anchor="start" fill="#102E40" font-size="24" font-weight="700">Wait for a return</text>
+<path d="M615 511V544" fill="none" stroke="#486474" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="444" y="547" width="342" height="70" rx="12" fill="#F0F5F5" stroke="#BFCECF" stroke-width="1.25"/>
+<g transform="translate(487 582) scale(.68)"><g transform="translate(-32 -32) scale(2.66667)" fill="none" stroke="#126599" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+  <path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+  <path d="M21 21v-2a4 4 0 0 0 -3 -3.85" />
+</g></g>
+<text x="529" y="591" text-anchor="start" fill="#102E40" font-size="24" font-weight="700">Hold in order</text>
+<path d="M615 618V675H420" fill="none" stroke="#486474" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M420 675V712" fill="none" stroke="#486474" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<g transform="translate(227 729) scale(2.66667)" fill="none" stroke="#007269" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+  <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+</g>
+<text x="320" y="757" text-anchor="start" fill="#102E40" font-size="28" font-weight="700">Send a pickup notice</text>
+<text x="320" y="791" text-anchor="start" fill="#405969" font-size="21" font-weight="500">Reserve before notifying</text>
+</svg>

@@ -1,0 +1,1714 @@
+{
+  "version": 5,
+  "brief": {
+    "audience": "在短會中評估試辦的產品、工程與營運主管",
+    "intent": "核准有限範圍的試驗",
+    "scope": "獨立創作的現場維修 SaaS 案例，所有數據均為虛構",
+    "takeaway": "今天只核准資產掃描試驗。",
+    "strategy": "先提出決策，再說明改善機會、可行性及驗證",
+    "acceptance": "能說出授權、機會、成本、評估時間、風險保障及下一步。"
+  },
+  "concepts": [
+    "工單",
+    "準時結案",
+    "test",
+    "guardrails"
+  ],
+  "known_concepts": [
+    "工單"
+  ],
+  "contract": {
+    "required_claims": [
+      "ask",
+      "value",
+      "cost",
+      "validation",
+      "safety"
+    ],
+    "required_evidence": [],
+    "opening_claims": [
+      "ask",
+      "value",
+      "cost",
+      "validation",
+      "safety"
+    ],
+    "closing_claims": [
+      "ask"
+    ]
+  },
+  "claims": [
+    {
+      "id": "ask",
+      "statement": "請在週五前核准下期資產掃描試辦",
+      "evidence": [
+        "E04"
+      ],
+      "boundary": "僅試驗，未授權全面推行",
+      "parent": null
+    },
+    {
+      "id": "value",
+      "statement": "合格工單中有 42% 在 24 小時內正確結案",
+      "evidence": [
+        "E01"
+      ],
+      "boundary": "題設數字，不能歸因",
+      "parent": "ask"
+    },
+    {
+      "id": "cost",
+      "statement": "初估四個工程人日，排程前確認",
+      "evidence": [
+        "E05"
+      ],
+      "boundary": "複核工作範圍與時程",
+      "parent": "ask"
+    },
+    {
+      "id": "validation",
+      "statement": "隨機各半，收案 21 天，追蹤 24 小時，第 22 天判讀",
+      "evidence": [
+        "E10"
+      ],
+      "boundary": "擬議方案，合格案件量與量測仍待核實",
+      "parent": "ask"
+    },
+    {
+      "id": "safety",
+      "statement": "可信改善且品質合格才擴大",
+      "evidence": [
+        "E12"
+      ],
+      "boundary": "事先約定規則，不安全就停止",
+      "parent": "ask"
+    },
+    {
+      "id": "funnel",
+      "statement": "題設由 76% 降到 54%，指出待查瓶頸",
+      "evidence": [
+        "E02",
+        "E03"
+      ],
+      "boundary": "只指出可能性，尚未證實原因",
+      "parent": "value"
+    },
+    {
+      "id": "upside",
+      "statement": "若全面推行且提升 8 個百分點，四週能多 768 件準時正確結案",
+      "evidence": [
+        "E06",
+        "E08",
+        "E09"
+      ],
+      "boundary": "四週全面推行的條件試算，並非預測",
+      "parent": "value"
+    },
+    {
+      "id": "scope",
+      "statement": "掃描帶入資料，保留資產確認及手動備案",
+      "evidence": [
+        "E04",
+        "E05"
+      ],
+      "boundary": "介面為原型，投入為假設，須確認範圍",
+      "parent": "cost"
+    },
+    {
+      "id": "diagnostics",
+      "statement": "分主要、診斷、品質指標，區別結果、障礙和風險",
+      "evidence": [
+        "E11"
+      ],
+      "boundary": "上線前約定分母和門檻",
+      "parent": "validation"
+    },
+    {
+      "id": "policy",
+      "statement": "依事先約定的規則擴大、修訂或延長、停止或回復",
+      "evidence": [
+        "E08",
+        "E12"
+      ],
+      "boundary": "擬議決策，尚無結果",
+      "parent": "safety"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E01",
+      "kind": "illustration",
+      "source": "原創虛構的 Fieldwork 情境，沒有外部資料",
+      "scope": "合格維修工單，24 小時內正確結案",
+      "boundary": "假設歷史母體，並無實測",
+      "statement": "題設基準為 24 小時內 42% 正確結案"
+    },
+    {
+      "id": "E02",
+      "kind": "illustration",
+      "source": "原創虛構的 Fieldwork 情境，沒有外部資料",
+      "scope": "合格維修工單，24 小時內正確結案",
+      "boundary": "同一批合格工單",
+      "statement": "題設漏斗依序為開啟 91%、輸入資產 76%、覆核 54%"
+    },
+    {
+      "id": "E03",
+      "kind": "estimate",
+      "source": "原創虛構的 Fieldwork 情境，沒有外部資料",
+      "scope": "合格維修工單，24 小時內正確結案",
+      "boundary": "76 − 54，只能說明相關性",
+      "statement": "輸入到覆核少 22 個百分點"
+    },
+    {
+      "id": "E04",
+      "kind": "design",
+      "source": "原創虛構的 Fieldwork 情境，沒有外部資料",
+      "scope": "合格維修工單，24 小時內正確結案",
+      "boundary": "方案保留技師確認及手動輸入",
+      "statement": "掃描帶入資產編號和位置"
+    },
+    {
+      "id": "E05",
+      "kind": "estimate",
+      "source": "原創虛構的 Fieldwork 情境，沒有外部資料",
+      "scope": "合格維修工單，24 小時內正確結案",
+      "boundary": "初步假設，人力須確認",
+      "statement": "四個工程人日"
+    },
+    {
+      "id": "E06",
+      "kind": "illustration",
+      "source": "原創虛構的 Fieldwork 情境，沒有外部資料",
+      "scope": "合格維修工單，24 小時內正確結案",
+      "boundary": "題設的案件量假設",
+      "statement": "每週 2,400 件合格工單"
+    },
+    {
+      "id": "E07",
+      "kind": "estimate",
+      "source": "原創虛構的 Fieldwork 情境，沒有外部資料",
+      "scope": "合格維修工單，24 小時內正確結案",
+      "boundary": "2,400 × 3，確認資格和群聚相依",
+      "statement": "21 天 7,200 件合格工單"
+    },
+    {
+      "id": "E08",
+      "kind": "design",
+      "source": "原創虛構的 Fieldwork 情境，沒有外部資料",
+      "scope": "合格維修工單，24 小時內正確結案",
+      "boundary": "擬議的最低門檻，尚無結果",
+      "statement": "最低提升 8 個百分點"
+    },
+    {
+      "id": "E09",
+      "kind": "estimate",
+      "source": "原創虛構的 Fieldwork 情境，沒有外部資料",
+      "scope": "合格維修工單，24 小時內正確結案",
+      "boundary": "2,400 × 4 × 0.08，全面推行的假設",
+      "statement": "四週可多 768 件準時正確結案"
+    },
+    {
+      "id": "E10",
+      "kind": "design",
+      "source": "原創虛構的 Fieldwork 情境，沒有外部資料",
+      "scope": "合格維修工單，24 小時內正確結案",
+      "boundary": "收案 21 天，再追蹤 24 小時",
+      "statement": "第 22 天判讀完整結果"
+    },
+    {
+      "id": "E11",
+      "kind": "design",
+      "source": "原創虛構的 Fieldwork 情境，沒有外部資料",
+      "scope": "合格維修工單，24 小時內正確結案",
+      "boundary": "上線前定義",
+      "statement": "主要、診斷與品質保障指標"
+    },
+    {
+      "id": "E12",
+      "kind": "design",
+      "source": "原創虛構的 Fieldwork 情境，沒有外部資料",
+      "scope": "合格維修工單，24 小時內正確結案",
+      "boundary": "要求可信增幅和品質保障",
+      "statement": "擴大、修訂或停止"
+    }
+  ],
+  "threads": [
+    "decision"
+  ],
+  "mechanism": {
+    "nodes": [
+      {
+        "id": "work_orders",
+        "type": "data",
+        "definition": "合格工單",
+        "evidence": "E06"
+      },
+      {
+        "id": "existing",
+        "type": "process",
+        "definition": "手動輸入資產",
+        "evidence": "E04"
+      },
+      {
+        "id": "proposed",
+        "type": "process",
+        "definition": "掃描及核對，或改用手動備案",
+        "evidence": "E04"
+      },
+      {
+        "id": "assign",
+        "type": "process",
+        "definition": "隨機各半",
+        "evidence": "E10"
+      },
+      {
+        "id": "closeout",
+        "type": "metric",
+        "definition": "24 小時內正確結案",
+        "evidence": "E11"
+      },
+      {
+        "id": "guardrails",
+        "type": "constraint",
+        "definition": "資產錯配、工單重開率及權限",
+        "evidence": "E11"
+      },
+      {
+        "id": "decision",
+        "type": "decision",
+        "definition": "擴大、修訂、停止",
+        "evidence": "E12"
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge0",
+        "from": "work_orders",
+        "to": "assign",
+        "meaning": "隨機分派合格工單",
+        "condition": "擬議設計，未經量測",
+        "type": "data flow",
+        "evidence": "E10"
+      },
+      {
+        "id": "edge1",
+        "from": "assign",
+        "to": "existing",
+        "meaning": "對照組",
+        "condition": "擬議設計，未經量測",
+        "type": "control",
+        "evidence": "E10"
+      },
+      {
+        "id": "edge2",
+        "from": "assign",
+        "to": "proposed",
+        "meaning": "試驗組",
+        "condition": "擬議設計，未經量測",
+        "type": "control",
+        "evidence": "E10"
+      },
+      {
+        "id": "edge3",
+        "from": "existing",
+        "to": "closeout",
+        "meaning": "量測相同結果",
+        "condition": "擬議設計，未經量測",
+        "type": "comparison",
+        "evidence": "E11"
+      },
+      {
+        "id": "edge4",
+        "from": "proposed",
+        "to": "closeout",
+        "meaning": "量測相同結果",
+        "condition": "擬議設計，未經量測",
+        "type": "comparison",
+        "evidence": "E11"
+      },
+      {
+        "id": "edge5",
+        "from": "closeout",
+        "to": "decision",
+        "meaning": "與對照組比較改善",
+        "condition": "擬議設計，未經量測",
+        "type": "comparison",
+        "evidence": "E12"
+      },
+      {
+        "id": "edge6",
+        "from": "guardrails",
+        "to": "decision",
+        "meaning": "限制推行範圍",
+        "condition": "擬議設計，未經量測",
+        "type": "control",
+        "evidence": "E12"
+      }
+    ]
+  },
+  "visual_vocabulary": [
+    {
+      "id": "closeout",
+      "node": "closeout",
+      "meaning": "準時正確結案",
+      "visual": "百分比及指標標籤",
+      "role": "metric"
+    },
+    {
+      "id": "existing",
+      "node": "existing",
+      "meaning": "手動輸入對照",
+      "visual": "原流程標籤",
+      "role": "process"
+    },
+    {
+      "id": "proposed",
+      "node": "proposed",
+      "meaning": "掃描試驗組",
+      "visual": "新流程標籤",
+      "role": "process"
+    },
+    {
+      "id": "decision",
+      "node": "decision",
+      "meaning": "試辦核准",
+      "visual": "行動標題",
+      "role": "decision"
+    },
+    {
+      "id": "guardrails",
+      "node": "guardrails",
+      "meaning": "品質保障",
+      "visual": "保障標籤",
+      "role": "constraint"
+    }
+  ],
+  "instances": [
+    {
+      "id": "S01:closeout",
+      "semantic": "closeout",
+      "page": "S01",
+      "shape": "TextBox 10"
+    },
+    {
+      "id": "S01:decision",
+      "semantic": "decision",
+      "page": "S01",
+      "shape": "TextBox 3"
+    },
+    {
+      "id": "S02:closeout",
+      "semantic": "closeout",
+      "page": "S02",
+      "shape": "TextBox 10"
+    },
+    {
+      "id": "S02:decision",
+      "semantic": "decision",
+      "page": "S02",
+      "shape": "TextBox 3"
+    },
+    {
+      "id": "S03:closeout",
+      "semantic": "closeout",
+      "page": "S03",
+      "shape": "TextBox 8"
+    },
+    {
+      "id": "S05:existing",
+      "semantic": "existing",
+      "page": "S05",
+      "shape": "TextBox 13"
+    },
+    {
+      "id": "S05:proposed",
+      "semantic": "proposed",
+      "page": "S05",
+      "shape": "TextBox 28"
+    },
+    {
+      "id": "S07:existing",
+      "semantic": "existing",
+      "page": "S07",
+      "shape": "TextBox 16"
+    },
+    {
+      "id": "S07:proposed",
+      "semantic": "proposed",
+      "page": "S07",
+      "shape": "TextBox 19"
+    },
+    {
+      "id": "S07:guardrails",
+      "semantic": "guardrails",
+      "page": "S07",
+      "shape": "TextBox 31"
+    },
+    {
+      "id": "S08:guardrails",
+      "semantic": "guardrails",
+      "page": "S08",
+      "shape": "TextBox 16"
+    },
+    {
+      "id": "S10:decision",
+      "semantic": "decision",
+      "page": "S10",
+      "shape": "TextBox 3"
+    }
+  ],
+  "segments": [
+    {
+      "id": "seg-overview",
+      "thread": "decision",
+      "question": "需要決定什麼？",
+      "answer": "核准有限範圍試辦。",
+      "test": "將主張及必要條件複述一次。"
+    },
+    {
+      "id": "seg-value",
+      "thread": "decision",
+      "question": "哪裡有改善機會？",
+      "answer": "在可疑的轉換階段試驗。",
+      "test": "將主張及必要條件複述一次。"
+    },
+    {
+      "id": "seg-cost",
+      "thread": "decision",
+      "question": "這項改動可以安全實施嗎？",
+      "answer": "掃描標籤、確認配對，保留手動輸入。",
+      "test": "將主張及必要條件複述一次。"
+    },
+    {
+      "id": "seg-validation",
+      "thread": "decision",
+      "question": "如何驗證和行動？",
+      "answer": "在相同期間比較追蹤完整的結果，確認安全。",
+      "test": "將主張及必要條件複述一次。"
+    },
+    {
+      "id": "seg-close",
+      "thread": "decision",
+      "question": "今天要核准什麼？",
+      "answer": "僅核准試驗。",
+      "test": "將主張及必要條件複述一次。"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "overview",
+      "pages": [
+        "S01",
+        "S02"
+      ],
+      "entry": "S01",
+      "entry_claims": [],
+      "question": "需要決定什麼？"
+    },
+    {
+      "id": "value",
+      "pages": [
+        "S03",
+        "S04"
+      ],
+      "entry": "S03",
+      "entry_claims": [
+        "value",
+        "funnel"
+      ],
+      "question": "哪裡有改善機會？"
+    },
+    {
+      "id": "cost",
+      "pages": [
+        "S05",
+        "S06"
+      ],
+      "entry": "S05",
+      "entry_claims": [
+        "cost",
+        "scope"
+      ],
+      "question": "這項改動可以安全實施嗎？"
+    },
+    {
+      "id": "validation",
+      "pages": [
+        "S07",
+        "S08",
+        "S09"
+      ],
+      "entry": "S07",
+      "entry_claims": [
+        "validation",
+        "safety"
+      ],
+      "question": "如何驗證和行動？"
+    },
+    {
+      "id": "close",
+      "pages": [
+        "S10"
+      ],
+      "entry": "S10",
+      "entry_claims": [
+        "ask"
+      ],
+      "question": "今天要核准什麼？"
+    }
+  ],
+  "pages": [
+    {
+      "id": "S01",
+      "chapter": "overview",
+      "role": "hub",
+      "title": "請在週五前核准資產掃描試辦",
+      "slide_id": 256,
+      "clicks": 0,
+      "visible_tokens": [
+        "請在週五前核准資產掃描試辦",
+        "原創虛構案例",
+        "快速總覽",
+        "掃描資產",
+        "投入估算，待確認",
+        "判讀結果，查核品質"
+      ],
+      "note_tokens": [
+        "請週五前核准下期試辦。虛構案例只有 42% 工單準時正確結案。開發約四個工程人日。一半工單隨機採用掃描，試三週，第 22 天判讀。提升可信且品質合格才推廣。"
+      ]
+    },
+    {
+      "id": "S02",
+      "chapter": "overview",
+      "role": "hub",
+      "title": "請在週五前核准資產掃描試辦",
+      "slide_id": 257,
+      "clicks": 0,
+      "visible_tokens": [
+        "請在週五前核准資產掃描試辦",
+        "原創虛構案例",
+        "深入總覽",
+        "S03–04 · 2 頁",
+        "S05–06 · 2 頁",
+        "S07–09 · 3 頁",
+        "結案、漏斗、可能效益",
+        "介面、範圍、負責人",
+        "試驗、指標、決策規則"
+      ],
+      "note_tokens": [
+        "請週五前核准下期試辦。虛構案例只有 42% 工單準時正確結案。開發約四個工程人日。一半工單隨機採用掃描，試三週，第 22 天判讀。提升可信且品質合格才推廣。"
+      ]
+    },
+    {
+      "id": "S03",
+      "chapter": "value",
+      "role": "required",
+      "title": "正確結案率 42%，資產輸入可能是瓶頸",
+      "slide_id": 258,
+      "clicks": 0,
+      "visible_tokens": [
+        "正確結案率 42%，資產輸入可能是瓶頸",
+        "原創虛構案例",
+        "76%",
+        "54%",
+        "可能是瓶頸"
+      ],
+      "note_tokens": [
+        "只有 42% 合格工單在 24 小時內正確結案。題設有 91% 開啟、76% 進到資產輸入、54% 進到覆核。後兩步相差 22 個百分點，可據此選測試位置，原因仍待證明。"
+      ]
+    },
+    {
+      "id": "S04",
+      "chapter": "value",
+      "role": "optional",
+      "title": "若提升 8 個百分點，可多 768 件準時結案",
+      "slide_id": 259,
+      "clicks": 0,
+      "visible_tokens": [
+        "若提升 8 個百分點，可多 768 件準時結案",
+        "原創虛構案例",
+        "並非預測",
+        "768"
+      ],
+      "note_tokens": [
+        "每週 2,400 件，四週 9,600 件。若全面推行且提升 8 個百分點，會多 768 件正確準時結案。這是有前提的情境試算，沒有量測到節省，也無法據此預測成效。"
+      ]
+    },
+    {
+      "id": "S05",
+      "chapter": "cost",
+      "role": "required",
+      "title": "掃描標籤直接帶入資產資料",
+      "slide_id": 260,
+      "clicks": 0,
+      "visible_tokens": [
+        "掃描標籤直接帶入資產資料",
+        "原創虛構案例",
+        "手動輸入",
+        "掃描及核對",
+        "資產確認、權限與手動備案"
+      ],
+      "note_tokens": [
+        "掃標籤帶出資產編號與位置，送出前由技師確認，讀不到仍可手動輸入。畫面是自製原型。四個工程人日是情境估計，要再核實。"
+      ]
+    },
+    {
+      "id": "S06",
+      "chapter": "cost",
+      "role": "optional",
+      "title": "試辦範圍限於工單結案流程",
+      "slide_id": 261,
+      "clicks": 0,
+      "visible_tokens": [
+        "試辦範圍限於工單結案流程",
+        "原創虛構案例",
+        "不在範圍內",
+        "上線前檢查"
+      ],
+      "note_tokens": [
+        "範圍限查標籤、自動填欄、確認和手動備案。產品負責畫面，工程和品保查權限、配對與回復，分析人員查事件品質。排除重建庫存系統和自動核准，排程前確認人力。"
+      ]
+    },
+    {
+      "id": "S07",
+      "chapter": "validation",
+      "role": "required",
+      "title": "工單各半試驗，成效可信且安全才擴大",
+      "slide_id": 262,
+      "clicks": 0,
+      "visible_tokens": [
+        "工單各半試驗，成效可信且安全才擴大",
+        "原創虛構案例",
+        "第 21 天",
+        "第 22 天",
+        "品質條件須通過"
+      ],
+      "note_tokens": [
+        "合格工單隨機各半，分手動與掃描。收案 21 天，追蹤最後一件 24 小時。比較兩組 24 小時正確結案率，目標差 8 個百分點。擴大前確認有效獨立證據及品質。"
+      ]
+    },
+    {
+      "id": "S08",
+      "chapter": "validation",
+      "role": "optional",
+      "title": "分開衡量結案品質、速度與資產錯配風險",
+      "slide_id": 263,
+      "clicks": 0,
+      "visible_tokens": [
+        "分開衡量結案品質、速度與資產錯配風險",
+        "原創虛構案例",
+        "診斷指標",
+        "品質保障",
+        "← 深入總覽"
+      ],
+      "note_tokens": [
+        "分母為所有已分派的合格工單，分子是在 24 小時內正確結案的件數。另看輸入時間、掃描失敗和完成情形。監控資產錯配及重開率，上線前確認重複技師、分派、事件定義及品質界限。"
+      ]
+    },
+    {
+      "id": "S09",
+      "chapter": "validation",
+      "role": "optional",
+      "title": "事先約定擴大、修訂或停止的條件",
+      "slide_id": 264,
+      "clicks": 0,
+      "visible_tokens": [
+        "事先約定擴大、修訂或停止的條件",
+        "原創虛構案例",
+        "證據不足",
+        "停止或回復"
+      ],
+      "note_tokens": [
+        "事先約定 8 個百分點及不確定性規則，檢定力須考慮技師重複。可信改善達標且品質合格才擴大，證據不足依約延長或修改。品質失守則停用或回復。"
+      ]
+    },
+    {
+      "id": "S10",
+      "chapter": "close",
+      "role": "close",
+      "title": "請在週五前核准這次試辦",
+      "slide_id": 265,
+      "clicks": 0,
+      "visible_tokens": [
+        "請在週五前核准這次試辦",
+        "原創虛構案例",
+        "下期執行"
+      ],
+      "note_tokens": [
+        "請週五前核准下期約四工程人日的有限試辦。產品與工程再確認範圍和上線條件，第 22 天帶回完整結果。今天只授權試驗。"
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "id": "FS01",
+      "page": "S01",
+      "segment": "seg-overview",
+      "click": 0,
+      "phase": "show",
+      "claims": [
+        "ask",
+        "value",
+        "cost",
+        "validation",
+        "safety"
+      ],
+      "evidence": [
+        "E01",
+        "E04",
+        "E05",
+        "E10",
+        "E12"
+      ],
+      "say": "請週五前核准下期試辦。虛構案例只有 42% 工單準時正確結案。開發約四個工程人日。一半工單隨機採用掃描，試三週，第 22 天判讀。提升可信且品質合格才推廣。",
+      "focus": "請在週五前核准資產掃描試辦",
+      "delta": "交代請求、價值、成本、驗證與安全條件",
+      "events": [
+        {
+          "action": "use",
+          "concept": "工單"
+        },
+        {
+          "action": "define",
+          "concept": "準時結案"
+        },
+        {
+          "action": "define",
+          "concept": "test"
+        },
+        {
+          "action": "define",
+          "concept": "guardrails"
+        }
+      ],
+      "visible_instances": [
+        "S01:closeout",
+        "S01:decision"
+      ],
+      "required_clues": [],
+      "withheld_instances": [],
+      "bindings": [
+        {
+          "instance": "S01:closeout",
+          "semantic": "closeout"
+        },
+        {
+          "instance": "S01:decision",
+          "semantic": "decision"
+        }
+      ],
+      "example_label": "原創虛構案例"
+    },
+    {
+      "id": "FS02",
+      "page": "S02",
+      "segment": "seg-overview",
+      "click": 0,
+      "phase": "recap",
+      "claims": [
+        "ask",
+        "value",
+        "cost",
+        "validation",
+        "safety"
+      ],
+      "evidence": [
+        "E01",
+        "E04",
+        "E05",
+        "E10",
+        "E12"
+      ],
+      "say": "請週五前核准下期試辦。虛構案例只有 42% 工單準時正確結案。開發約四個工程人日。一半工單隨機採用掃描，試三週，第 22 天判讀。提升可信且品質合格才推廣。",
+      "focus": "請在週五前核准資產掃描試辦",
+      "delta": "交代請求、價值、成本、驗證與安全條件",
+      "events": [],
+      "visible_instances": [
+        "S02:closeout",
+        "S02:decision"
+      ],
+      "required_clues": [],
+      "withheld_instances": [],
+      "bindings": [
+        {
+          "instance": "S02:closeout",
+          "semantic": "closeout"
+        },
+        {
+          "instance": "S02:decision",
+          "semantic": "decision"
+        }
+      ],
+      "example_label": "原創虛構案例"
+    },
+    {
+      "id": "FS03",
+      "page": "S03",
+      "segment": "seg-value",
+      "click": 0,
+      "phase": "show",
+      "claims": [
+        "value",
+        "funnel"
+      ],
+      "evidence": [
+        "E01",
+        "E02",
+        "E03"
+      ],
+      "say": "只有 42% 合格工單在 24 小時內正確結案。題設有 91% 開啟、76% 進到資產輸入、54% 進到覆核。後兩步相差 22 個百分點，可據此選測試位置，原因仍待證明。",
+      "focus": "正確結案率 42%，資產輸入可能是瓶頸",
+      "delta": "建立價值及漏斗",
+      "events": [
+        {
+          "action": "use",
+          "concept": "準時結案"
+        }
+      ],
+      "visible_instances": [
+        "S03:closeout"
+      ],
+      "required_clues": [],
+      "withheld_instances": [],
+      "bindings": [
+        {
+          "instance": "S03:closeout",
+          "semantic": "closeout"
+        }
+      ],
+      "example_label": "原創虛構案例"
+    },
+    {
+      "id": "FS04",
+      "page": "S04",
+      "segment": "seg-value",
+      "click": 0,
+      "phase": "show",
+      "claims": [
+        "upside"
+      ],
+      "evidence": [
+        "E06",
+        "E08",
+        "E09"
+      ],
+      "say": "每週 2,400 件，四週 9,600 件。若全面推行且提升 8 個百分點，會多 768 件正確準時結案。這是有前提的情境試算，沒有量測到節省，也無法據此預測成效。",
+      "focus": "若提升 8 個百分點，可多 768 件準時結案",
+      "delta": "說明可能效益",
+      "events": [
+        {
+          "action": "use",
+          "concept": "準時結案"
+        }
+      ],
+      "visible_instances": [],
+      "required_clues": [],
+      "withheld_instances": [],
+      "bindings": [],
+      "example_label": "原創虛構案例"
+    },
+    {
+      "id": "FS05",
+      "page": "S05",
+      "segment": "seg-cost",
+      "click": 0,
+      "phase": "show",
+      "claims": [
+        "cost",
+        "scope"
+      ],
+      "evidence": [
+        "E04",
+        "E05"
+      ],
+      "say": "掃標籤帶出資產編號與位置，送出前由技師確認，讀不到仍可手動輸入。畫面是自製原型。四個工程人日是情境估計，要再核實。",
+      "focus": "掃描標籤直接帶入資產資料",
+      "delta": "說明成本和範圍",
+      "events": [
+        {
+          "action": "use",
+          "concept": "test"
+        }
+      ],
+      "visible_instances": [
+        "S05:existing",
+        "S05:proposed"
+      ],
+      "required_clues": [],
+      "withheld_instances": [],
+      "bindings": [
+        {
+          "instance": "S05:existing",
+          "semantic": "existing"
+        },
+        {
+          "instance": "S05:proposed",
+          "semantic": "proposed"
+        }
+      ]
+    },
+    {
+      "id": "FS06",
+      "page": "S06",
+      "segment": "seg-cost",
+      "click": 0,
+      "phase": "show",
+      "claims": [
+        "cost",
+        "scope"
+      ],
+      "evidence": [
+        "E04",
+        "E05"
+      ],
+      "say": "範圍限查標籤、自動填欄、確認和手動備案。產品負責畫面，工程和品保查權限、配對與回復，分析人員查事件品質。排除重建庫存系統和自動核准，排程前確認人力。",
+      "focus": "試辦範圍限於工單結案流程",
+      "delta": "說明成本和範圍",
+      "events": [
+        {
+          "action": "use",
+          "concept": "test"
+        }
+      ],
+      "visible_instances": [],
+      "required_clues": [],
+      "withheld_instances": [],
+      "bindings": []
+    },
+    {
+      "id": "FS07",
+      "page": "S07",
+      "segment": "seg-validation",
+      "click": 0,
+      "phase": "show",
+      "claims": [
+        "validation",
+        "safety"
+      ],
+      "evidence": [
+        "E06",
+        "E07",
+        "E08",
+        "E10",
+        "E11",
+        "E12"
+      ],
+      "say": "合格工單隨機各半，分手動與掃描。收案 21 天，追蹤最後一件 24 小時。比較兩組 24 小時正確結案率，目標差 8 個百分點。擴大前確認有效獨立證據及品質。",
+      "focus": "工單各半試驗，成效可信且安全才擴大",
+      "delta": "說明驗證及品質保障",
+      "events": [
+        {
+          "action": "use",
+          "concept": "test"
+        }
+      ],
+      "visible_instances": [
+        "S07:existing",
+        "S07:proposed",
+        "S07:guardrails"
+      ],
+      "required_clues": [],
+      "withheld_instances": [],
+      "bindings": [
+        {
+          "instance": "S07:existing",
+          "semantic": "existing"
+        },
+        {
+          "instance": "S07:proposed",
+          "semantic": "proposed"
+        },
+        {
+          "instance": "S07:guardrails",
+          "semantic": "guardrails"
+        }
+      ],
+      "example_label": "原創虛構案例"
+    },
+    {
+      "id": "FS08",
+      "page": "S08",
+      "segment": "seg-validation",
+      "click": 0,
+      "phase": "show",
+      "claims": [
+        "diagnostics"
+      ],
+      "evidence": [
+        "E11"
+      ],
+      "say": "分母為所有已分派的合格工單，分子是在 24 小時內正確結案的件數。另看輸入時間、掃描失敗和完成情形。監控資產錯配及重開率，上線前確認重複技師、分派、事件定義及品質界限。",
+      "focus": "分開衡量結案品質、速度與資產錯配風險",
+      "delta": "說明診斷指標",
+      "events": [
+        {
+          "action": "use",
+          "concept": "準時結案"
+        }
+      ],
+      "visible_instances": [
+        "S08:guardrails"
+      ],
+      "required_clues": [],
+      "withheld_instances": [],
+      "bindings": [
+        {
+          "instance": "S08:guardrails",
+          "semantic": "guardrails"
+        }
+      ]
+    },
+    {
+      "id": "FS09",
+      "page": "S09",
+      "segment": "seg-validation",
+      "click": 0,
+      "phase": "show",
+      "claims": [
+        "policy"
+      ],
+      "evidence": [
+        "E08",
+        "E12"
+      ],
+      "say": "事先約定 8 個百分點及不確定性規則，檢定力須考慮技師重複。可信改善達標且品質合格才擴大，證據不足依約延長或修改。品質失守則停用或回復。",
+      "focus": "事先約定擴大、修訂或停止的條件",
+      "delta": "說明決策規則",
+      "events": [
+        {
+          "action": "use",
+          "concept": "test"
+        }
+      ],
+      "visible_instances": [],
+      "required_clues": [],
+      "withheld_instances": [],
+      "bindings": []
+    },
+    {
+      "id": "FS10",
+      "page": "S10",
+      "segment": "seg-close",
+      "click": 0,
+      "phase": "recap",
+      "claims": [
+        "ask"
+      ],
+      "evidence": [
+        "E04",
+        "E10",
+        "E12"
+      ],
+      "say": "請週五前核准下期約四工程人日的有限試辦。產品與工程再確認範圍和上線條件，第 22 天帶回完整結果。今天只授權試驗。",
+      "focus": "請在週五前核准這次試辦",
+      "delta": "提出請求",
+      "events": [
+        {
+          "action": "use",
+          "concept": "test"
+        }
+      ],
+      "visible_instances": [
+        "S10:decision"
+      ],
+      "required_clues": [],
+      "withheld_instances": [],
+      "bindings": [
+        {
+          "instance": "S10:decision",
+          "semantic": "decision"
+        }
+      ],
+      "closes_threads": [
+        "decision"
+      ]
+    }
+  ],
+  "hubs": [
+    {
+      "id": "quick",
+      "family": "decision-depth",
+      "page": "S01",
+      "mode_label": "快速總覽",
+      "zoom": "slide",
+      "anchors": [
+        {
+          "chapter": "value",
+          "coverage_label": "價值，一頁證據"
+        },
+        {
+          "chapter": "cost",
+          "coverage_label": "成本，一頁證據"
+        },
+        {
+          "chapter": "validation",
+          "coverage_label": "驗證，一頁證據"
+        }
+      ],
+      "visible_cues": [
+        "快速總覽",
+        "30 秒先摘要再決策"
+      ]
+    },
+    {
+      "id": "deep",
+      "family": "decision-depth",
+      "page": "S02",
+      "mode_label": "深入總覽",
+      "zoom": "section",
+      "anchors": [
+        {
+          "chapter": "value",
+          "coverage_label": "S03–04，結案、漏斗及可能效益"
+        },
+        {
+          "chapter": "cost",
+          "coverage_label": "S05–06，介面、範圍和負責人"
+        },
+        {
+          "chapter": "validation",
+          "coverage_label": "S07–09，試驗、指標及決策規則"
+        }
+      ],
+      "visible_cues": [
+        "深入總覽",
+        "結案、漏斗、可能效益",
+        "介面、範圍、負責人",
+        "試驗、指標、決策規則"
+      ]
+    }
+  ],
+  "navigation": [
+    {
+      "id": "S01-zoom-S03",
+      "from": "S01",
+      "to": "S03",
+      "kind": "slide_zoom",
+      "label": "價值，一頁證據",
+      "coverage": [
+        "S03"
+      ],
+      "return_to": "S01"
+    },
+    {
+      "id": "S01-zoom-S05",
+      "from": "S01",
+      "to": "S05",
+      "kind": "slide_zoom",
+      "label": "成本，一頁證據",
+      "coverage": [
+        "S05"
+      ],
+      "return_to": "S01"
+    },
+    {
+      "id": "S01-zoom-S07",
+      "from": "S01",
+      "to": "S07",
+      "kind": "slide_zoom",
+      "label": "驗證，一頁證據",
+      "coverage": [
+        "S07"
+      ],
+      "return_to": "S01"
+    },
+    {
+      "id": "S02-zoom-S03",
+      "from": "S02",
+      "to": "S03",
+      "kind": "section_zoom",
+      "label": "S03–04，結案、漏斗及可能效益",
+      "coverage": [
+        "S03",
+        "S04"
+      ],
+      "return_to": "S02"
+    },
+    {
+      "id": "S02-zoom-S05",
+      "from": "S02",
+      "to": "S05",
+      "kind": "section_zoom",
+      "label": "S05–06，介面、範圍和負責人",
+      "coverage": [
+        "S05",
+        "S06"
+      ],
+      "return_to": "S02"
+    },
+    {
+      "id": "S02-zoom-S07",
+      "from": "S02",
+      "to": "S07",
+      "kind": "section_zoom",
+      "label": "S07–09，試驗、指標及決策規則",
+      "coverage": [
+        "S07",
+        "S08",
+        "S09"
+      ],
+      "return_to": "S02"
+    },
+    {
+      "id": "S01-link-S02",
+      "from": "S01",
+      "to": "S02",
+      "kind": "link",
+      "label": "明確連結"
+    },
+    {
+      "id": "S01-link-S10",
+      "from": "S01",
+      "to": "S10",
+      "kind": "link",
+      "label": "明確連結"
+    },
+    {
+      "id": "S02-link-S01",
+      "from": "S02",
+      "to": "S01",
+      "kind": "link",
+      "label": "明確連結"
+    },
+    {
+      "id": "S02-link-S10",
+      "from": "S02",
+      "to": "S10",
+      "kind": "link",
+      "label": "明確連結"
+    },
+    {
+      "id": "S03-link-S01",
+      "from": "S03",
+      "to": "S01",
+      "kind": "link",
+      "label": "明確連結"
+    },
+    {
+      "id": "S03-link-S02",
+      "from": "S03",
+      "to": "S02",
+      "kind": "link",
+      "label": "明確連結"
+    },
+    {
+      "id": "S04-link-S02",
+      "from": "S04",
+      "to": "S02",
+      "kind": "link",
+      "label": "明確連結"
+    },
+    {
+      "id": "S05-link-S01",
+      "from": "S05",
+      "to": "S01",
+      "kind": "link",
+      "label": "明確連結"
+    },
+    {
+      "id": "S05-link-S02",
+      "from": "S05",
+      "to": "S02",
+      "kind": "link",
+      "label": "明確連結"
+    },
+    {
+      "id": "S06-link-S02",
+      "from": "S06",
+      "to": "S02",
+      "kind": "link",
+      "label": "明確連結"
+    },
+    {
+      "id": "S07-link-S01",
+      "from": "S07",
+      "to": "S01",
+      "kind": "link",
+      "label": "明確連結"
+    },
+    {
+      "id": "S07-link-S02",
+      "from": "S07",
+      "to": "S02",
+      "kind": "link",
+      "label": "明確連結"
+    },
+    {
+      "id": "S08-link-S02",
+      "from": "S08",
+      "to": "S02",
+      "kind": "link",
+      "label": "明確連結"
+    },
+    {
+      "id": "S09-link-S02",
+      "from": "S09",
+      "to": "S02",
+      "kind": "link",
+      "label": "明確連結"
+    },
+    {
+      "id": "S10-link-S01",
+      "from": "S10",
+      "to": "S01",
+      "kind": "link",
+      "label": "明確連結"
+    }
+  ],
+  "routes": [
+    {
+      "id": "30s",
+      "kind": "complete",
+      "limit_seconds": 30,
+      "reserve_seconds": 3,
+      "required_claims": [],
+      "required_evidence": [],
+      "visits": [
+        {
+          "id": "30s-1",
+          "page": "S01",
+          "frames": [
+            "FS01"
+          ],
+          "seconds": 23,
+          "speech_seconds": 21,
+          "say": "請週五前核准資產掃描試辦。題設只有 42% 工單在 24 小時內正確結案。估四個工程人日，一半合格工單改用掃描，試三週。第 22 天看結果，可信且安全才擴大。",
+          "cue": "點選模式或決策連結",
+          "action": "link",
+          "target": "S10",
+          "edge": "S01-link-S10"
+        },
+        {
+          "id": "30s-2",
+          "page": "S10",
+          "frames": [
+            "FS10"
+          ],
+          "seconds": 4,
+          "speech_seconds": 4,
+          "say": "今天先核准這次試辦，可以嗎？",
+          "cue": "停在決策頁",
+          "action": "stop",
+          "target": null
+        }
+      ]
+    },
+    {
+      "id": "2min",
+      "kind": "complete",
+      "limit_seconds": 120,
+      "reserve_seconds": 9,
+      "required_claims": [
+        "funnel",
+        "scope"
+      ],
+      "required_evidence": [],
+      "visits": [
+        {
+          "id": "2min-1",
+          "page": "S01",
+          "frames": [
+            "FS01"
+          ],
+          "seconds": 20,
+          "speech_seconds": 17,
+          "say": "請週五前核准三週試辦，一半合格工單掃描資產標籤。我分別說明改善機會、做法和驗證。",
+          "cue": "點選原生 Zoom 縮圖",
+          "action": "zoom",
+          "target": "S03",
+          "edge": "S01-zoom-S03"
+        },
+        {
+          "id": "2min-2",
+          "page": "S03",
+          "frames": [
+            "FS03"
+          ],
+          "seconds": 22,
+          "speech_seconds": 19,
+          "say": "只有 42% 在 24 小時內正確結案。題設從輸入資產到覆核減少 22 個百分點。這裡值得查，仍不能斷定是手動輸入造成。",
+          "cue": "範圍末頁按下一張返回",
+          "action": "return",
+          "target": "S01"
+        },
+        {
+          "id": "2min-3",
+          "page": "S01",
+          "frames": [
+            "FS01"
+          ],
+          "seconds": 5,
+          "speech_seconds": 2,
+          "say": "接著看怎麼改。",
+          "cue": "點選原生 Zoom 縮圖",
+          "action": "zoom",
+          "target": "S05",
+          "return_reason": "承接上一章判斷，提出下一個決策問題。",
+          "edge": "S01-zoom-S05"
+        },
+        {
+          "id": "2min-4",
+          "page": "S05",
+          "frames": [
+            "FS05"
+          ],
+          "seconds": 24,
+          "speech_seconds": 21,
+          "say": "掃描帶出資產資料，技師仍須確認，掃不到可手動輸入。四工程人日是初估，排程前要再確認。",
+          "cue": "範圍末頁按下一張返回",
+          "action": "return",
+          "target": "S01"
+        },
+        {
+          "id": "2min-5",
+          "page": "S01",
+          "frames": [
+            "FS01"
+          ],
+          "seconds": 5,
+          "speech_seconds": 2,
+          "say": "要怎麼知道有效？",
+          "cue": "點選原生 Zoom 縮圖",
+          "action": "zoom",
+          "target": "S07",
+          "return_reason": "承接上一章判斷，提出下一個決策問題。",
+          "edge": "S01-zoom-S07"
+        },
+        {
+          "id": "2min-6",
+          "page": "S07",
+          "frames": [
+            "FS07"
+          ],
+          "seconds": 26,
+          "speech_seconds": 24,
+          "say": "工單隨機各半。目標是 24 小時正確結案率增加 8 個百分點。收案 21 天，第 22 天判讀。提升可信且品質檢查合格才擴大。",
+          "cue": "範圍末頁按下一張返回",
+          "action": "return",
+          "target": "S01"
+        },
+        {
+          "id": "2min-7",
+          "page": "S01",
+          "frames": [
+            "FS01"
+          ],
+          "seconds": 4,
+          "speech_seconds": 2,
+          "say": "這些條件限制了試辦風險。",
+          "cue": "點選模式或決策連結",
+          "action": "link",
+          "target": "S10",
+          "return_reason": "承接上一章判斷，提出下一個決策問題。",
+          "edge": "S01-link-S10"
+        },
+        {
+          "id": "2min-8",
+          "page": "S10",
+          "frames": [
+            "FS10"
+          ],
+          "seconds": 5,
+          "speech_seconds": 5,
+          "say": "請在週五前核准這項有限範圍試驗。",
+          "cue": "停在決策頁",
+          "action": "stop",
+          "target": null
+        }
+      ]
+    },
+    {
+      "id": "5min",
+      "kind": "complete",
+      "limit_seconds": 300,
+      "reserve_seconds": 49,
+      "required_claims": [
+        "funnel",
+        "scope",
+        "upside",
+        "diagnostics",
+        "policy"
+      ],
+      "required_evidence": [],
+      "visits": [
+        {
+          "id": "5min-1",
+          "page": "S01",
+          "frames": [
+            "FS01"
+          ],
+          "seconds": 26,
+          "speech_seconds": 24,
+          "say": "請週五前核准下期試辦。虛構案例只有 42% 工單準時正確結案。開發約四個工程人日。一半工單隨機採用掃描，試三週，第 22 天判讀。提升可信且品質合格才推廣。",
+          "cue": "點選模式或決策連結",
+          "action": "link",
+          "target": "S02",
+          "edge": "S01-link-S02"
+        },
+        {
+          "id": "5min-2",
+          "page": "S02",
+          "frames": [
+            "FS02"
+          ],
+          "seconds": 8,
+          "speech_seconds": 6,
+          "say": "先看機會，再看做法與驗證。",
+          "cue": "點選原生 Zoom 縮圖",
+          "action": "zoom",
+          "target": "S03",
+          "edge": "S02-zoom-S03"
+        },
+        {
+          "id": "5min-3",
+          "page": "S03",
+          "frames": [
+            "FS03"
+          ],
+          "seconds": 24,
+          "speech_seconds": 22,
+          "say": "只有 42% 合格工單在 24 小時內正確結案。題設有 91% 開啟、76% 進到資產輸入、54% 進到覆核。後兩步相差 22 個百分點，可據此選測試位置，原因仍待證明。",
+          "cue": "下一張",
+          "action": "next",
+          "target": "S04"
+        },
+        {
+          "id": "5min-4",
+          "page": "S04",
+          "frames": [
+            "FS04"
+          ],
+          "seconds": 28,
+          "speech_seconds": 26,
+          "say": "每週 2,400 件，四週 9,600 件。若全面推行且提升 8 個百分點，會多 768 件正確準時結案。這是有前提的情境試算，沒有量測到節省，也無法據此預測成效。",
+          "cue": "範圍末頁按下一張返回",
+          "action": "return",
+          "target": "S02"
+        },
+        {
+          "id": "5min-5",
+          "page": "S02",
+          "frames": [
+            "FS02"
+          ],
+          "seconds": 5,
+          "speech_seconds": 3,
+          "say": "效益有條件，接著看範圍。",
+          "cue": "點選原生 Zoom 縮圖",
+          "action": "zoom",
+          "target": "S05",
+          "return_reason": "承接上一章判斷，提出下一個決策問題。",
+          "edge": "S02-zoom-S05"
+        },
+        {
+          "id": "5min-6",
+          "page": "S05",
+          "frames": [
+            "FS05"
+          ],
+          "seconds": 26,
+          "speech_seconds": 24,
+          "say": "掃標籤帶出資產編號與位置，送出前由技師確認，讀不到仍可手動輸入。畫面是自製原型。四個工程人日是情境估計，要再核實。",
+          "cue": "下一張",
+          "action": "next",
+          "target": "S06"
+        },
+        {
+          "id": "5min-7",
+          "page": "S06",
+          "frames": [
+            "FS06"
+          ],
+          "seconds": 27,
+          "speech_seconds": 26,
+          "say": "範圍限查標籤、自動填欄、確認和手動備案。產品負責畫面，工程和品保查權限、配對與回復，分析人員查事件品質。排除重建庫存系統和自動核准，排程前確認人力。",
+          "cue": "範圍末頁按下一張返回",
+          "action": "return",
+          "target": "S02"
+        },
+        {
+          "id": "5min-8",
+          "page": "S02",
+          "frames": [
+            "FS02"
+          ],
+          "seconds": 4,
+          "speech_seconds": 3,
+          "say": "範圍訂好了，再看怎麼決定。",
+          "cue": "點選原生 Zoom 縮圖",
+          "action": "zoom",
+          "target": "S07",
+          "return_reason": "承接上一章判斷，提出下一個決策問題。",
+          "edge": "S02-zoom-S07"
+        },
+        {
+          "id": "5min-9",
+          "page": "S07",
+          "frames": [
+            "FS07"
+          ],
+          "seconds": 30,
+          "speech_seconds": 29,
+          "say": "合格工單隨機各半，分手動與掃描。收案 21 天，追蹤最後一件 24 小時。比較兩組 24 小時正確結案率，目標差 8 個百分點。擴大前確認有效獨立證據及品質。",
+          "cue": "下一張",
+          "action": "next",
+          "target": "S08"
+        },
+        {
+          "id": "5min-10",
+          "page": "S08",
+          "frames": [
+            "FS08"
+          ],
+          "seconds": 29,
+          "speech_seconds": 28,
+          "say": "分母為所有已分派的合格工單，分子是在 24 小時內正確結案的件數。另看輸入時間、掃描失敗和完成情形。監控資產錯配及重開率，上線前確認重複技師、分派、事件定義及品質界限。",
+          "cue": "下一張",
+          "action": "next",
+          "target": "S09"
+        },
+        {
+          "id": "5min-11",
+          "page": "S09",
+          "frames": [
+            "FS09"
+          ],
+          "seconds": 28,
+          "speech_seconds": 27,
+          "say": "事先約定 8 個百分點及不確定性規則，檢定力須考慮技師重複。可信改善達標且品質合格才擴大，證據不足依約延長或修改。品質失守則停用或回復。",
+          "cue": "範圍末頁按下一張返回",
+          "action": "return",
+          "target": "S02"
+        },
+        {
+          "id": "5min-12",
+          "page": "S02",
+          "frames": [
+            "FS02"
+          ],
+          "seconds": 4,
+          "speech_seconds": 3,
+          "say": "規則已經說明，回到本次請求。",
+          "cue": "點選模式或決策連結",
+          "action": "link",
+          "target": "S10",
+          "return_reason": "承接上一章判斷，提出下一個決策問題。",
+          "edge": "S02-link-S10"
+        },
+        {
+          "id": "5min-13",
+          "page": "S10",
+          "frames": [
+            "FS10"
+          ],
+          "seconds": 12,
+          "speech_seconds": 12,
+          "say": "請週五前核准下期約四工程人日的有限試辦。產品與工程再確認範圍和上線條件，第 22 天帶回完整結果。今天只授權試驗。",
+          "cue": "停在決策頁",
+          "action": "stop",
+          "target": null
+        }
+      ]
+    }
+  ]
+}

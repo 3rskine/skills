@@ -1,0 +1,79 @@
+{
+  "title": "An offline gauge keeps its readings",
+  "description": "Send each reading directly when online. Queue it locally when offline and replay it on reconnection. Keep the sampling time and deduplicate by site and sequence number.",
+  "heading": "FIELD NOTES    /    01",
+  "columns": [
+    [
+      [
+        "station",
+        "antenna",
+        "Tide gauge",
+        "Site + seq."
+      ]
+    ],
+    [
+      [
+        "live",
+        "cloud-upload",
+        "Direct upload",
+        "Send reading"
+      ],
+      [
+        "cache",
+        "archive",
+        "Local queue",
+        "Keep sample time"
+      ]
+    ],
+    [
+      [
+        "receive",
+        "server",
+        "Receiver",
+        "Drop repeats"
+      ]
+    ],
+    [
+      [
+        "store",
+        "database",
+        "Data store",
+        "Log first arrival"
+      ]
+    ]
+  ],
+  "edges": [
+    [
+      "station",
+      "live"
+    ],
+    [
+      "station",
+      "cache"
+    ],
+    [
+      "live",
+      "receive"
+    ],
+    [
+      "cache",
+      "receive"
+    ],
+    [
+      "receive",
+      "store"
+    ]
+  ],
+  "labels": [
+    "Online",
+    "Offline",
+    "Send now",
+    "Reconnect",
+    "Save"
+  ],
+  "note": "The link determines the route. The clock runs from sampling to first receipt.",
+  "accent": [
+    "cache"
+  ],
+  "profile": "trace"
+}

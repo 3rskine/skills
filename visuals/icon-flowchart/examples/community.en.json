@@ -1,0 +1,84 @@
+{
+  "profile": "trace",
+  "heading": "COMMUNITY    /    REPAIRS",
+  "title": "Verify both inputs before assigning a job",
+  "description": "A photo starts image classification and an address check in parallel. Dispatch waits for both results before creating the job. If the details conflict, the dispatcher sends the job back to the desk.",
+  "columns": [
+    [
+      [
+        "resident",
+        "user",
+        "Resident",
+        "Uploads photo"
+      ]
+    ],
+    [
+      [
+        "classify",
+        "photo",
+        "Photo review",
+        "Classify image"
+      ],
+      [
+        "address",
+        "building",
+        "Address check",
+        "Verify location"
+      ]
+    ],
+    [
+      [
+        "center",
+        "server",
+        "Job desk",
+        "Wait for both"
+      ]
+    ],
+    [
+      [
+        "staff",
+        "headset",
+        "Dispatcher",
+        "Review order"
+      ]
+    ]
+  ],
+  "edges": [
+    [
+      "resident",
+      "classify"
+    ],
+    [
+      "resident",
+      "address"
+    ],
+    [
+      "classify",
+      "center"
+    ],
+    [
+      "address",
+      "center"
+    ],
+    [
+      "center",
+      "staff"
+    ]
+  ],
+  "labels": [
+    "Photo",
+    "Start check",
+    "Category",
+    "Location",
+    "Job order"
+  ],
+  "feedback": [
+    "staff",
+    "center",
+    "Conflict? Send back"
+  ],
+  "accent": [
+    "staff"
+  ],
+  "note": "Both checks run together. Create the job only after both results arrive."
+}

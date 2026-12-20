@@ -1,3 +1,5 @@
+[English](01-intent.md) · [繁體中文](01-intent.zh-TW.md)
+
 # L1 — Audience and intent
 
 **Output:** one brief that becomes `brief`, `known_concepts`, shared requirements and route budgets in the Presentation Plan. Do this before content selection or page allocation.

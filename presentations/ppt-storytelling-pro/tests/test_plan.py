@@ -4,7 +4,7 @@ import sys,json,copy
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
 from validate_plan import validate
 from presenter_playbook import render
-lesson=json.loads((ROOT/'examples/lesson/plan.json').read_text()); product=json.loads((ROOT/'examples/product-proposal/plan.json').read_text())
+lesson=json.loads((ROOT/'examples/lesson/plan.json').read_text(encoding='utf-8')); product=json.loads((ROOT/'examples/product-proposal/plan.json').read_text(encoding='utf-8'))
 count=0
 def ok(condition,label):
     global count
@@ -14,10 +14,10 @@ def bad(base,code,change):
 def f(q,i=0):return q['frames'][i]
 def r(q,i=0):return q['routes'][i]
 def v(q,i=0,j=0):return r(q,i)['visits'][j]
-for name,plan in [('lesson',lesson),('product',product),('starter',json.loads((ROOT/'templates/presentation-plan.json').read_text()))]:
+for name,plan in [('lesson',lesson),('product',product),('starter',json.loads((ROOT/'templates/presentation-plan.json').read_text(encoding='utf-8')))]:
     ok(validate(plan)['structural_status']=='PASS',name)
 ok(validate(product)['route_seconds']=={'30s':27,'2min':111,'5min':251},'route arithmetic')
-ok(render(product)==(ROOT/'examples/product-proposal/speaker-notes.md').read_text(),'generated presenter playbook matches plan')
+ok((ROOT/'examples/product-proposal/speaker-notes.md').read_text(encoding='utf8').split('\n\n',1)[1]==render(product),'generated presenter playbook matches plan')
 for code,mutation in [
  ('VERSION',lambda q:q.update(version=4)),
  ('BRIEF',lambda q:q['brief'].update(audience='')),

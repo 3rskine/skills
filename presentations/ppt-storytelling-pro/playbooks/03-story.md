@@ -1,3 +1,5 @@
+[English](03-story.md) · [繁體中文](03-story.zh-TW.md)
+
 # L3 — Narrative and understanding
 
 **Output:** segments, concepts, ordered frames, chapters, route intents and speaking cues in the same plan. Determine the next question before determining the next page.

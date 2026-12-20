@@ -1,4 +1,13 @@
+[English](CHANGELOG.md) · [繁體中文](CHANGELOG.zh-TW.md)
+
 # Changelog
+
+## 1.2.0 — English and Traditional Chinese
+
+- One entry point for both languages, with matched workflows, worksheets, case studies and checks.
+- Editable English editions of both short decks include native notes, v5 plans, re-exported comparisons and rebuild commands. Speaker cues accept a real deck for slide IDs and localized headings.
+- The lesson, mechanism workshop, single-frame workshop and Fieldwork deck also include Traditional Chinese native files, exported previews and a reproducible localization tool.
+- Strict folio checks recognize a consistent footer prefix and still reject wrong counters, misleading evidence titles and hidden targets.
 
 ## 1.1.0 — Rendered comparisons and a short decision briefing
 

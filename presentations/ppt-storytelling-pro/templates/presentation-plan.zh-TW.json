@@ -1,0 +1,1163 @@
+{
+  "version": 5,
+  "brief": {
+    "audience": "熟悉數線的初學者",
+    "intent": "找到最近的參考點，再判斷是否符合接納條件",
+    "scope": "虛構教學例子",
+    "takeaway": "最近的點決定候選組別，距離上限決定能否接受。",
+    "strategy": "預測、揭示、修正與遷移",
+    "acceptance": "用一筆新讀值解釋這兩步，並說出本例的適用範圍。"
+  },
+  "concepts": [
+    "數線",
+    "絕對差",
+    "距離上限"
+  ],
+  "known_concepts": [
+    "數線"
+  ],
+  "contract": {
+    "required_claims": [
+      "nearest",
+      "accept"
+    ],
+    "required_evidence": [
+      "E1",
+      "E2"
+    ],
+    "opening_claims": [],
+    "closing_claims": [
+      "nearest",
+      "accept"
+    ]
+  },
+  "claims": [
+    {
+      "id": "nearest",
+      "statement": "與讀值絕對差最小的參考點最近",
+      "evidence": [
+        "E1"
+      ],
+      "boundary": "虛構規則",
+      "parent": null
+    },
+    {
+      "id": "accept",
+      "statement": "只有最近距離不超過上限，才能接受這筆讀值",
+      "evidence": [
+        "E2"
+      ],
+      "boundary": "虛構規則，未定義平手處理",
+      "parent": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "illustration",
+      "scope": "一維教學例",
+      "source": "參考點 A＝2、B＝8，距離取絕對差",
+      "boundary": "只用數線示意，沒有實際系統量測"
+    },
+    {
+      "id": "E2",
+      "kind": "illustration",
+      "scope": "一維教學例",
+      "source": "虛構規則，最近距離最多 1.5 才能接受",
+      "boundary": "上限只適用於本例，平手未定義"
+    }
+  ],
+  "threads": [
+    "比較",
+    "接受"
+  ],
+  "mechanism": {
+    "nodes": [
+      {
+        "id": "axis",
+        "type": "constraint",
+        "definition": "共用數值尺度",
+        "evidence": "E1"
+      },
+      {
+        "id": "ref",
+        "type": "data",
+        "definition": "已知參考點位置",
+        "evidence": "E1"
+      },
+      {
+        "id": "query",
+        "type": "data",
+        "definition": "要比較的未知讀值",
+        "evidence": "E1"
+      },
+      {
+        "id": "distance",
+        "type": "process",
+        "definition": "絕對差",
+        "evidence": "E1"
+      },
+      {
+        "id": "threshold",
+        "type": "constraint",
+        "definition": "容許的最大差距",
+        "evidence": "E2"
+      },
+      {
+        "id": "decision",
+        "type": "decision",
+        "definition": "找最近的點再套用門檻",
+        "evidence": "E2"
+      }
+    ],
+    "edges": [
+      {
+        "id": "e0",
+        "from": "axis",
+        "to": "distance",
+        "meaning": "scale",
+        "condition": "教學情境",
+        "evidence": "E1",
+        "type": "comparison"
+      },
+      {
+        "id": "e1",
+        "from": "ref",
+        "to": "distance",
+        "meaning": "參考輸入",
+        "condition": "教學情境",
+        "evidence": "E1",
+        "type": "comparison"
+      },
+      {
+        "id": "e2",
+        "from": "query",
+        "to": "distance",
+        "meaning": "查詢輸入",
+        "condition": "教學情境",
+        "evidence": "E1",
+        "type": "comparison"
+      },
+      {
+        "id": "e3",
+        "from": "distance",
+        "to": "decision",
+        "meaning": "comparison",
+        "condition": "教學情境",
+        "evidence": "E1",
+        "type": "comparison"
+      },
+      {
+        "id": "e4",
+        "from": "threshold",
+        "to": "decision",
+        "meaning": "接納標準",
+        "condition": "教學情境",
+        "evidence": "E2",
+        "type": "operation"
+      }
+    ]
+  },
+  "visual_vocabulary": [
+    {
+      "id": "axis",
+      "node": "axis",
+      "meaning": "共用數值尺度",
+      "visual": "數線",
+      "role": "constraint"
+    },
+    {
+      "id": "ref",
+      "node": "ref",
+      "meaning": "已知參考點位置",
+      "visual": "圓形搭配標籤",
+      "role": "data"
+    },
+    {
+      "id": "query",
+      "node": "query",
+      "meaning": "要比較的未知讀值",
+      "visual": "中性菱形",
+      "role": "data"
+    },
+    {
+      "id": "distance",
+      "node": "distance",
+      "meaning": "絕對差",
+      "visual": "長度註記",
+      "role": "process"
+    },
+    {
+      "id": "threshold",
+      "node": "threshold",
+      "meaning": "容許的最大差距",
+      "visual": "條件文字",
+      "role": "constraint"
+    },
+    {
+      "id": "decision",
+      "node": "decision",
+      "meaning": "找最近的點再套用門檻",
+      "visual": "判斷文字",
+      "role": "decision"
+    }
+  ],
+  "instances": [
+    {
+      "id": "guess:axis",
+      "semantic": "axis",
+      "page": "guess",
+      "shape": "axis"
+    },
+    {
+      "id": "guess:refA",
+      "semantic": "ref",
+      "page": "guess",
+      "shape": "N_A"
+    },
+    {
+      "id": "guess:refB",
+      "semantic": "ref",
+      "page": "guess",
+      "shape": "N_B"
+    },
+    {
+      "id": "guess:query",
+      "semantic": "query",
+      "page": "guess",
+      "shape": "N_query"
+    },
+    {
+      "id": "guess:decision",
+      "semantic": "decision",
+      "page": "guess",
+      "shape": "Instruction",
+      "absent": true
+    },
+    {
+      "id": "guess:distance",
+      "semantic": "distance",
+      "page": "guess",
+      "shape": "F_left",
+      "absent": true
+    },
+    {
+      "id": "near:axis",
+      "semantic": "axis",
+      "page": "near",
+      "shape": "axis"
+    },
+    {
+      "id": "near:refA",
+      "semantic": "ref",
+      "page": "near",
+      "shape": "N_A"
+    },
+    {
+      "id": "near:refB",
+      "semantic": "ref",
+      "page": "near",
+      "shape": "N_B"
+    },
+    {
+      "id": "near:query",
+      "semantic": "query",
+      "page": "near",
+      "shape": "N_query"
+    },
+    {
+      "id": "near:decision",
+      "semantic": "decision",
+      "page": "near",
+      "shape": "Instruction"
+    },
+    {
+      "id": "near:distance",
+      "semantic": "distance",
+      "page": "near",
+      "shape": "F_left"
+    },
+    {
+      "id": "edge:axis",
+      "semantic": "axis",
+      "page": "edge",
+      "shape": "axis"
+    },
+    {
+      "id": "edge:refA",
+      "semantic": "ref",
+      "page": "edge",
+      "shape": "N_A"
+    },
+    {
+      "id": "edge:refB",
+      "semantic": "ref",
+      "page": "edge",
+      "shape": "N_B"
+    },
+    {
+      "id": "edge:query",
+      "semantic": "query",
+      "page": "edge",
+      "shape": "N_query"
+    },
+    {
+      "id": "edge:decision",
+      "semantic": "decision",
+      "page": "edge",
+      "shape": "Instruction",
+      "absent": true
+    },
+    {
+      "id": "edge:distance",
+      "semantic": "distance",
+      "page": "edge",
+      "shape": "F_left",
+      "absent": true
+    },
+    {
+      "id": "edge:threshold",
+      "semantic": "threshold",
+      "page": "edge",
+      "shape": "Condition"
+    },
+    {
+      "id": "reject:axis",
+      "semantic": "axis",
+      "page": "reject",
+      "shape": "axis"
+    },
+    {
+      "id": "reject:refA",
+      "semantic": "ref",
+      "page": "reject",
+      "shape": "N_A"
+    },
+    {
+      "id": "reject:refB",
+      "semantic": "ref",
+      "page": "reject",
+      "shape": "N_B"
+    },
+    {
+      "id": "reject:query",
+      "semantic": "query",
+      "page": "reject",
+      "shape": "N_query"
+    },
+    {
+      "id": "reject:decision",
+      "semantic": "decision",
+      "page": "reject",
+      "shape": "Instruction"
+    },
+    {
+      "id": "reject:distance",
+      "semantic": "distance",
+      "page": "reject",
+      "shape": "F_left"
+    },
+    {
+      "id": "reject:threshold",
+      "semantic": "threshold",
+      "page": "reject",
+      "shape": "Condition"
+    },
+    {
+      "id": "check:axis",
+      "semantic": "axis",
+      "page": "check",
+      "shape": "axis"
+    },
+    {
+      "id": "check:refA",
+      "semantic": "ref",
+      "page": "check",
+      "shape": "N_A"
+    },
+    {
+      "id": "check:refB",
+      "semantic": "ref",
+      "page": "check",
+      "shape": "N_B"
+    },
+    {
+      "id": "check:query",
+      "semantic": "query",
+      "page": "check",
+      "shape": "N_query"
+    },
+    {
+      "id": "check:decision",
+      "semantic": "decision",
+      "page": "check",
+      "shape": "Instruction",
+      "absent": true
+    },
+    {
+      "id": "check:distance",
+      "semantic": "distance",
+      "page": "check",
+      "shape": "F_left",
+      "absent": true
+    },
+    {
+      "id": "check:threshold",
+      "semantic": "threshold",
+      "page": "check",
+      "shape": "Condition"
+    },
+    {
+      "id": "close:axis",
+      "semantic": "axis",
+      "page": "close",
+      "shape": "axis"
+    },
+    {
+      "id": "close:refA",
+      "semantic": "ref",
+      "page": "close",
+      "shape": "N_A"
+    },
+    {
+      "id": "close:refB",
+      "semantic": "ref",
+      "page": "close",
+      "shape": "N_B"
+    },
+    {
+      "id": "close:query",
+      "semantic": "query",
+      "page": "close",
+      "shape": "N_query"
+    },
+    {
+      "id": "close:decision",
+      "semantic": "decision",
+      "page": "close",
+      "shape": "Instruction"
+    },
+    {
+      "id": "close:distance",
+      "semantic": "distance",
+      "page": "close",
+      "shape": "F_left"
+    },
+    {
+      "id": "close:threshold",
+      "semantic": "threshold",
+      "page": "close",
+      "shape": "Condition"
+    }
+  ],
+  "segments": [
+    {
+      "id": "S1",
+      "question": "怎麼找到最近的參考點？",
+      "thread": "比較",
+      "answer": "7 離 B 只有 1，離 A 有 5",
+      "test": "指出讀值和兩個參考點各相距多遠",
+      "transfer": "把讀值改成 4.5"
+    },
+    {
+      "id": "S2",
+      "question": "加入距離上限後，原先的判斷還夠嗎？",
+      "thread": "接受",
+      "answer": "4.5 比較靠近 A，但仍超過距離上限",
+      "test": "能一律接受最近組別嗎？請舉反例。",
+      "transfer": "改成 3.5",
+      "revises": "S1",
+      "revision": "仍可按距離排序，是否接受要再看上限。"
+    },
+    {
+      "id": "S3",
+      "question": "剛好等於上限能接受嗎？",
+      "thread": "接受",
+      "answer": "先找最近的參考點，再檢查距離上限",
+      "test": "解釋「小於」和「最多」的差別",
+      "transfer": "改成必須嚴格小於上限，再判斷 3.5"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "A",
+      "pages": [
+        "guess",
+        "near"
+      ],
+      "entry": "guess",
+      "entry_claims": [],
+      "question": "如何比較距離？"
+    },
+    {
+      "id": "B",
+      "pages": [
+        "edge",
+        "reject",
+        "check",
+        "close"
+      ],
+      "entry": "edge",
+      "entry_claims": [],
+      "question": "有了上限，哪些讀值仍能接受？"
+    }
+  ],
+  "pages": [
+    {
+      "id": "guess",
+      "chapter": "A",
+      "role": "required",
+      "title": "讀值為 7，離哪個參考點比較近？",
+      "slide_id": 256,
+      "clicks": 0,
+      "visible_tokens": [
+        "讀值為 7，離哪個參考點比較近？",
+        "教學示意"
+      ],
+      "note_tokens": [
+        "依距離選擇"
+      ]
+    },
+    {
+      "id": "near",
+      "chapter": "A",
+      "role": "required",
+      "title": "7 離 B 只有 1，離 A 有 5",
+      "slide_id": 257,
+      "clicks": 0,
+      "visible_tokens": [
+        "7 離 B 只有 1，離 A 有 5",
+        "教學示意"
+      ],
+      "note_tokens": [
+        "B 較近"
+      ]
+    },
+    {
+      "id": "edge",
+      "chapter": "B",
+      "role": "required",
+      "title": "改成 4.5，可以直接接受嗎？",
+      "slide_id": 258,
+      "clicks": 0,
+      "visible_tokens": [
+        "改成 4.5，可以直接接受嗎？",
+        "教學示意"
+      ],
+      "note_tokens": [
+        "距離不能超過"
+      ]
+    },
+    {
+      "id": "reject",
+      "chapter": "B",
+      "role": "required",
+      "title": "4.5 比較靠近 A，但仍超過距離上限",
+      "slide_id": 259,
+      "clicks": 0,
+      "visible_tokens": [
+        "4.5 比較靠近 A，但仍超過距離上限",
+        "教學示意"
+      ],
+      "note_tokens": [
+        "再覆核"
+      ]
+    },
+    {
+      "id": "check",
+      "chapter": "B",
+      "role": "required",
+      "title": "改成 3.5，這個讀值可以接受嗎？",
+      "slide_id": 260,
+      "clicks": 0,
+      "visible_tokens": [
+        "改成 3.5，這個讀值可以接受嗎？",
+        "教學示意"
+      ],
+      "note_tokens": [
+        "最後試一次"
+      ]
+    },
+    {
+      "id": "close",
+      "chapter": "B",
+      "role": "close",
+      "title": "先找最近的參考點，再檢查距離上限",
+      "slide_id": 261,
+      "clicks": 0,
+      "visible_tokens": [
+        "先找最近的參考點，再檢查距離上限",
+        "教學示意"
+      ],
+      "note_tokens": [
+        "上限決定能否接受"
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "page": "guess",
+      "click": 0,
+      "phase": "predict",
+      "delta": "顯示距離和答案前先預測",
+      "focus": "兩個參考點及未知讀值",
+      "say": "數線上有兩個參考點，A 在 2，B 在 8。現在讀到 7。請忽略顏色，依距離選擇並說明原因。",
+      "clue": "數線上的讀值與兩個參考點",
+      "visible": [
+        "A",
+        "B",
+        "讀值"
+      ],
+      "withhold": [
+        "答案",
+        "距離線段"
+      ],
+      "id": "frame-guess",
+      "visible_instances": [
+        "guess:axis",
+        "guess:refA",
+        "guess:refB",
+        "guess:query"
+      ],
+      "required_clues": [
+        "guess:axis",
+        "guess:refA",
+        "guess:refB",
+        "guess:query"
+      ],
+      "withheld_instances": [
+        "guess:decision",
+        "guess:distance"
+      ],
+      "bindings": [
+        {
+          "instance": "guess:axis",
+          "semantic": "axis"
+        },
+        {
+          "instance": "guess:refA",
+          "semantic": "ref"
+        },
+        {
+          "instance": "guess:refB",
+          "semantic": "ref"
+        },
+        {
+          "instance": "guess:query",
+          "semantic": "query"
+        }
+      ],
+      "events": [
+        {
+          "action": "use",
+          "concept": "數線"
+        },
+        {
+          "action": "define",
+          "concept": "絕對差"
+        }
+      ],
+      "segment": "S1",
+      "evidence": [
+        "E1"
+      ],
+      "claims": [],
+      "example_label": "教學示意"
+    },
+    {
+      "page": "near",
+      "click": 0,
+      "phase": "reveal",
+      "delta": "先選最近點，再問是否能接受",
+      "focus": "同尺度的兩段距離",
+      "say": "看兩段距離，7 離 A 有 5，離 B 只有 1，所以 B 較近。但任何讀值都能直接分到最近的一組嗎？",
+      "opens": [
+        "接受嗎？"
+      ],
+      "id": "frame-near",
+      "visible_instances": [
+        "near:axis",
+        "near:refA",
+        "near:refB",
+        "near:query",
+        "near:decision",
+        "near:distance"
+      ],
+      "required_clues": [
+        "near:axis",
+        "near:refA",
+        "near:refB",
+        "near:query"
+      ],
+      "withheld_instances": [],
+      "bindings": [
+        {
+          "instance": "near:axis",
+          "semantic": "axis"
+        },
+        {
+          "instance": "near:refA",
+          "semantic": "ref"
+        },
+        {
+          "instance": "near:refB",
+          "semantic": "ref"
+        },
+        {
+          "instance": "near:query",
+          "semantic": "query"
+        },
+        {
+          "instance": "near:decision",
+          "semantic": "decision"
+        },
+        {
+          "instance": "near:distance",
+          "semantic": "distance"
+        }
+      ],
+      "events": [
+        {
+          "action": "use",
+          "concept": "數線"
+        },
+        {
+          "action": "use",
+          "concept": "絕對差"
+        }
+      ],
+      "segment": "S1",
+      "evidence": [
+        "E1"
+      ],
+      "claims": [
+        "nearest"
+      ],
+      "example_label": "教學示意"
+    },
+    {
+      "page": "edge",
+      "click": 0,
+      "phase": "predict",
+      "delta": "保留兩個參考點，換讀值並加入上限",
+      "focus": "原參考點位置及新上限",
+      "say": "加一條規則，距離不能超過 1.5。把讀值換成 4.5，先找最近點，再決定是否能接受。",
+      "clue": "絕對差與 1.5 的上限",
+      "visible": [
+        "A",
+        "B",
+        "讀值",
+        "距離上限"
+      ],
+      "withhold": [
+        "答案",
+        "距離線段"
+      ],
+      "id": "frame-edge",
+      "visible_instances": [
+        "edge:axis",
+        "edge:refA",
+        "edge:refB",
+        "edge:query",
+        "edge:threshold"
+      ],
+      "required_clues": [
+        "edge:axis",
+        "edge:refA",
+        "edge:refB",
+        "edge:query",
+        "edge:threshold"
+      ],
+      "withheld_instances": [
+        "edge:decision",
+        "edge:distance"
+      ],
+      "bindings": [
+        {
+          "instance": "edge:axis",
+          "semantic": "axis"
+        },
+        {
+          "instance": "edge:refA",
+          "semantic": "ref"
+        },
+        {
+          "instance": "edge:refB",
+          "semantic": "ref"
+        },
+        {
+          "instance": "edge:query",
+          "semantic": "query"
+        },
+        {
+          "instance": "edge:threshold",
+          "semantic": "threshold"
+        }
+      ],
+      "events": [
+        {
+          "action": "use",
+          "concept": "數線"
+        },
+        {
+          "action": "use",
+          "concept": "絕對差"
+        },
+        {
+          "action": "define",
+          "concept": "距離上限"
+        }
+      ],
+      "segment": "S2",
+      "evidence": [
+        "E1",
+        "E2"
+      ],
+      "claims": [],
+      "example_label": "教學示意"
+    },
+    {
+      "page": "reject",
+      "click": 0,
+      "phase": "reveal",
+      "delta": "修正原來的判斷，允許兩組都不接受",
+      "focus": "最近距離與上限",
+      "say": "到 A 是 2.5，到 B 是 3.5。雖然 A 較近，但最短距離仍超過 1.5。先不接受這筆讀值，再覆核。",
+      "resolves": [
+        "接受嗎？"
+      ],
+      "id": "frame-reject",
+      "visible_instances": [
+        "reject:axis",
+        "reject:refA",
+        "reject:refB",
+        "reject:query",
+        "reject:threshold",
+        "reject:decision",
+        "reject:distance"
+      ],
+      "required_clues": [
+        "reject:axis",
+        "reject:refA",
+        "reject:refB",
+        "reject:query",
+        "reject:threshold"
+      ],
+      "withheld_instances": [],
+      "bindings": [
+        {
+          "instance": "reject:axis",
+          "semantic": "axis"
+        },
+        {
+          "instance": "reject:refA",
+          "semantic": "ref"
+        },
+        {
+          "instance": "reject:refB",
+          "semantic": "ref"
+        },
+        {
+          "instance": "reject:query",
+          "semantic": "query"
+        },
+        {
+          "instance": "reject:threshold",
+          "semantic": "threshold"
+        },
+        {
+          "instance": "reject:decision",
+          "semantic": "decision"
+        },
+        {
+          "instance": "reject:distance",
+          "semantic": "distance"
+        }
+      ],
+      "events": [
+        {
+          "action": "use",
+          "concept": "數線"
+        },
+        {
+          "action": "use",
+          "concept": "絕對差"
+        },
+        {
+          "action": "use",
+          "concept": "距離上限"
+        }
+      ],
+      "segment": "S2",
+      "evidence": [
+        "E1",
+        "E2"
+      ],
+      "claims": [
+        "nearest",
+        "accept"
+      ],
+      "example_label": "教學示意"
+    },
+    {
+      "page": "check",
+      "click": 0,
+      "phase": "predict",
+      "delta": "以新案例檢查正好等於上限的情況",
+      "focus": "未知點改變，兩個參考位置不動",
+      "say": "最後試一次，讀值為 3.5。規則仍是距離最多 1.5。選最近點，再決定是否接受。",
+      "clue": "絕對差與 1.5 的上限",
+      "visible": [
+        "A",
+        "B",
+        "讀值",
+        "距離上限"
+      ],
+      "withhold": [
+        "答案",
+        "距離線段"
+      ],
+      "id": "frame-check",
+      "visible_instances": [
+        "check:axis",
+        "check:refA",
+        "check:refB",
+        "check:query",
+        "check:threshold"
+      ],
+      "required_clues": [
+        "check:axis",
+        "check:refA",
+        "check:refB",
+        "check:query",
+        "check:threshold"
+      ],
+      "withheld_instances": [
+        "check:decision",
+        "check:distance"
+      ],
+      "bindings": [
+        {
+          "instance": "check:axis",
+          "semantic": "axis"
+        },
+        {
+          "instance": "check:refA",
+          "semantic": "ref"
+        },
+        {
+          "instance": "check:refB",
+          "semantic": "ref"
+        },
+        {
+          "instance": "check:query",
+          "semantic": "query"
+        },
+        {
+          "instance": "check:threshold",
+          "semantic": "threshold"
+        }
+      ],
+      "events": [
+        {
+          "action": "use",
+          "concept": "數線"
+        },
+        {
+          "action": "use",
+          "concept": "絕對差"
+        },
+        {
+          "action": "use",
+          "concept": "距離上限"
+        }
+      ],
+      "segment": "S3",
+      "evidence": [
+        "E1",
+        "E2"
+      ],
+      "claims": [],
+      "example_label": "教學示意"
+    },
+    {
+      "page": "close",
+      "click": 0,
+      "phase": "reveal",
+      "delta": "解釋界線並回答排序和接納問題",
+      "focus": "邊界及結論",
+      "say": "3.5 到 A 剛好 1.5，等於上限仍符合條件，所以接受並歸入 A 組。最近點決定組別，上限決定能否接受。",
+      "id": "frame-close",
+      "visible_instances": [
+        "close:axis",
+        "close:refA",
+        "close:refB",
+        "close:query",
+        "close:threshold",
+        "close:decision",
+        "close:distance"
+      ],
+      "required_clues": [
+        "close:axis",
+        "close:refA",
+        "close:refB",
+        "close:query",
+        "close:threshold"
+      ],
+      "withheld_instances": [],
+      "bindings": [
+        {
+          "instance": "close:axis",
+          "semantic": "axis"
+        },
+        {
+          "instance": "close:refA",
+          "semantic": "ref"
+        },
+        {
+          "instance": "close:refB",
+          "semantic": "ref"
+        },
+        {
+          "instance": "close:query",
+          "semantic": "query"
+        },
+        {
+          "instance": "close:threshold",
+          "semantic": "threshold"
+        },
+        {
+          "instance": "close:decision",
+          "semantic": "decision"
+        },
+        {
+          "instance": "close:distance",
+          "semantic": "distance"
+        }
+      ],
+      "events": [
+        {
+          "action": "use",
+          "concept": "數線"
+        },
+        {
+          "action": "use",
+          "concept": "絕對差"
+        },
+        {
+          "action": "use",
+          "concept": "距離上限"
+        }
+      ],
+      "closes_threads": [
+        "比較",
+        "接受"
+      ],
+      "segment": "S3",
+      "evidence": [
+        "E1",
+        "E2"
+      ],
+      "claims": [
+        "nearest",
+        "accept"
+      ],
+      "example_label": "教學示意"
+    }
+  ],
+  "hubs": [],
+  "navigation": [],
+  "routes": [
+    {
+      "id": "lesson",
+      "kind": "complete",
+      "limit_seconds": 90,
+      "reserve_seconds": 10,
+      "required_claims": [],
+      "required_evidence": [],
+      "required_pages": [
+        "guess",
+        "near",
+        "edge",
+        "reject",
+        "check",
+        "close"
+      ],
+      "visits": [
+        {
+          "id": "lesson-1",
+          "page": "guess",
+          "frames": [
+            "frame-guess"
+          ],
+          "seconds": 14,
+          "say": "數線上有兩個參考點，A 在 2，B 在 8。現在讀到 7。請忽略顏色，依距離選擇並說明原因。",
+          "cue": "停兩秒後前進",
+          "action": "next",
+          "target": "near",
+          "speech_seconds": 12
+        },
+        {
+          "id": "lesson-2",
+          "page": "near",
+          "frames": [
+            "frame-near"
+          ],
+          "seconds": 13,
+          "say": "看兩段距離，7 離 A 有 5，離 B 只有 1，所以 B 較近。但任何讀值都能直接分到最近的一組嗎？",
+          "cue": "說完後前進",
+          "action": "next",
+          "target": "edge"
+        },
+        {
+          "id": "lesson-3",
+          "page": "edge",
+          "frames": [
+            "frame-edge"
+          ],
+          "seconds": 14,
+          "say": "加一條規則，距離不能超過 1.5。把讀值換成 4.5，先找最近點，再決定是否能接受。",
+          "cue": "停兩秒後前進",
+          "action": "next",
+          "target": "reject"
+        },
+        {
+          "id": "lesson-4",
+          "page": "reject",
+          "frames": [
+            "frame-reject"
+          ],
+          "seconds": 14,
+          "say": "到 A 是 2.5，到 B 是 3.5。雖然 A 較近，但最短距離仍超過 1.5。先不接受這筆讀值，再覆核。",
+          "cue": "說完後前進",
+          "action": "next",
+          "target": "check"
+        },
+        {
+          "id": "lesson-5",
+          "page": "check",
+          "frames": [
+            "frame-check"
+          ],
+          "seconds": 11,
+          "say": "最後試一次，讀值為 3.5。規則仍是距離最多 1.5。選最近點，再決定是否接受。",
+          "cue": "停兩秒後前進",
+          "action": "next",
+          "target": "close"
+        },
+        {
+          "id": "lesson-6",
+          "page": "close",
+          "frames": [
+            "frame-close"
+          ],
+          "seconds": 13,
+          "say": "3.5 到 A 剛好 1.5，等於上限仍符合條件，所以接受並歸入 A 組。最近點決定組別，上限決定能否接受。",
+          "cue": "停在這一頁",
+          "action": "stop",
+          "target": null
+        }
+      ]
+    }
+  ]
+}

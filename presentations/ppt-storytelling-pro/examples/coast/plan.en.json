@@ -1,0 +1,609 @@
+{
+  "version": 5,
+  "brief": {
+    "audience": "Tide network duty supervisor",
+    "intent": "Choose the first site to investigate and agree on a retest threshold",
+    "scope": "One simulated run across three sites",
+    "takeaway": "Check South first. The next run needs 324 on-time arrivals out of 360.",
+    "strategy": "Separate eventual receipt from timeliness, trace one reading and use the distribution to set priorities.",
+    "acceptance": "Recalculate the gap without attributing a cause to a site count."
+  },
+  "concepts": [
+    "on time",
+    "denominator"
+  ],
+  "known_concepts": [
+    "denominator"
+  ],
+  "contract": {
+    "required_claims": [
+      "coverage",
+      "deadline",
+      "location",
+      "action"
+    ],
+    "required_evidence": [
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "opening_claims": [
+      "coverage"
+    ],
+    "closing_claims": [
+      "action"
+    ]
+  },
+  "claims": [
+    {
+      "id": "coverage",
+      "statement": "All 360 readings arrived. 60 were late.",
+      "boundary": "A single simulation cannot establish field reliability.",
+      "evidence": [
+        "E1"
+      ],
+      "parent": null
+    },
+    {
+      "id": "deadline",
+      "statement": "Sampled at 09:00, received five minutes late",
+      "boundary": "This example describes one reading only.",
+      "evidence": [
+        "E2"
+      ],
+      "parent": null
+    },
+    {
+      "id": "location",
+      "statement": "South accounts for 6 in 10 late readings",
+      "boundary": "The site count alone cannot identify the cause of a fault.",
+      "evidence": [
+        "E3"
+      ],
+      "parent": null
+    },
+    {
+      "id": "action",
+      "statement": "We need 24 more on time to reach 90%",
+      "boundary": "This is an arithmetic threshold. No repair benefit has been forecast.",
+      "evidence": [
+        "E4"
+      ],
+      "parent": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "illustration",
+      "source": "Each station contributes 120 expected readings. There were 360 unique site and sequence pairs before cutoff. Of these, 300 first arrived within 120 seconds. The target was at least 90%.",
+      "scope": "Simulation A",
+      "boundary": "A single simulation cannot establish field reliability."
+    },
+    {
+      "id": "E2",
+      "kind": "illustration",
+      "source": "Sampled at 09:00. The deadline is 09:02. First received at 09:07. The original sampling time starts the clock. Exactly 120 seconds is on time.",
+      "scope": "Simulation A",
+      "boundary": "This example describes one reading only."
+    },
+    {
+      "id": "E3",
+      "kind": "illustration",
+      "source": "North, East and South each owe 120 readings. On time counts are 120, 96 and 84. Late counts are 0, 24 and 36. South accounts for 36/60 late arrivals.",
+      "scope": "Simulation A",
+      "boundary": "The site count alone cannot identify the cause of a fault.",
+      "rows": [
+        [
+          "North",
+          120,
+          120
+        ],
+        [
+          "East",
+          120,
+          96
+        ],
+        [
+          "South",
+          120,
+          84
+        ]
+      ]
+    },
+    {
+      "id": "E4",
+      "kind": "illustration",
+      "source": "With a fixed denominator of 360, the threshold is 0.9 × 360 = 324, leaving a gap of 24 from the current 300.",
+      "scope": "Simulation A",
+      "boundary": "This is an arithmetic threshold. No repair benefit has been forecast."
+    }
+  ],
+  "threads": [
+    "on time",
+    "Investigate"
+  ],
+  "mechanism": {
+    "nodes": [
+      {
+        "id": "coverage",
+        "type": "result",
+        "definition": "Each station contributes 120 expected readings. There were 360 unique site and sequence pairs before cutoff. Of these, 300 first arrived within 120 seconds. The target was at least 90%.",
+        "evidence": "E1"
+      },
+      {
+        "id": "deadline",
+        "type": "rule",
+        "definition": "Sampled at 09:00. The deadline is 09:02. First received at 09:07. The original sampling time starts the clock. Exactly 120 seconds is on time.",
+        "evidence": "E2"
+      },
+      {
+        "id": "location",
+        "type": "data",
+        "definition": "North, East and South each owe 120 readings. On time counts are 120, 96 and 84. Late counts are 0, 24 and 36. South accounts for 36/60 late arrivals.",
+        "evidence": "E3"
+      },
+      {
+        "id": "action",
+        "type": "decision",
+        "definition": "With a fixed denominator of 360, the threshold is 0.9 × 360 = 324, leaving a gap of 24 from the current 300.",
+        "evidence": "E4"
+      }
+    ],
+    "edges": [
+      {
+        "id": "deadline-coverage",
+        "from": "deadline",
+        "to": "coverage",
+        "type": "derivation",
+        "condition": "One cohort of unique readings",
+        "meaning": "Classify by elapsed time",
+        "evidence": "E1"
+      },
+      {
+        "id": "coverage-location",
+        "from": "coverage",
+        "to": "location",
+        "type": "derivation",
+        "condition": "One cohort of unique readings",
+        "meaning": "Split late arrivals by site",
+        "evidence": "E3"
+      },
+      {
+        "id": "coverage-action",
+        "from": "coverage",
+        "to": "action",
+        "type": "derivation",
+        "condition": "One cohort of unique readings",
+        "meaning": "Subtract the current on-time count",
+        "evidence": "E4"
+      },
+      {
+        "id": "location-action",
+        "from": "location",
+        "to": "action",
+        "type": "derivation",
+        "condition": "One cohort of unique readings",
+        "meaning": "Set the investigation order",
+        "evidence": "E3"
+      }
+    ]
+  },
+  "visual_vocabulary": [
+    {
+      "id": "coverage",
+      "node": "coverage",
+      "meaning": "Does eventual receipt meet the service deadline?",
+      "visual": "Grid of 360 readings",
+      "role": "evidence"
+    },
+    {
+      "id": "deadline",
+      "node": "deadline",
+      "meaning": "How should a replayed reading count?",
+      "visual": "Mark the cutoff on a timeline",
+      "role": "evidence"
+    },
+    {
+      "id": "location",
+      "node": "location",
+      "meaning": "Which station had the most late readings?",
+      "visual": "Late arrivals by station",
+      "role": "evidence"
+    },
+    {
+      "id": "action",
+      "node": "action",
+      "meaning": "Where do we start, and what counts as a pass?",
+      "visual": "Minimum minus actual",
+      "role": "evidence"
+    }
+  ],
+  "instances": [
+    {
+      "id": "item-coverage",
+      "semantic": "coverage",
+      "page": "coverage",
+      "shape": "evidence-coverage"
+    },
+    {
+      "id": "item-deadline",
+      "semantic": "deadline",
+      "page": "deadline",
+      "shape": "evidence-deadline"
+    },
+    {
+      "id": "item-location",
+      "semantic": "location",
+      "page": "location",
+      "shape": "evidence-location"
+    },
+    {
+      "id": "item-action",
+      "semantic": "action",
+      "page": "action",
+      "shape": "evidence-action"
+    }
+  ],
+  "segments": [
+    {
+      "id": "coverage",
+      "thread": "on time",
+      "question": "Does eventual receipt meet the service deadline?",
+      "answer": "All 360 readings arrived. 60 were late.",
+      "test": "Give the totals received and on time separately."
+    },
+    {
+      "id": "deadline",
+      "thread": "on time",
+      "question": "How should a replayed reading count?",
+      "answer": "Sampled at 09:00, received five minutes late",
+      "test": "What if a reading arrives at exactly 120 seconds?"
+    },
+    {
+      "id": "location",
+      "thread": "Investigate",
+      "question": "Which station had the most late readings?",
+      "answer": "South accounts for 6 in 10 late readings",
+      "test": "Which readings make up the denominator for 60%?"
+    },
+    {
+      "id": "action",
+      "thread": "Investigate",
+      "question": "Where do we start, and what counts as a pass?",
+      "answer": "We need 24 more on time to reach 90%",
+      "test": "State the retest denominator and the minimum on-time count."
+    }
+  ],
+  "chapters": [
+    {
+      "id": "A",
+      "pages": [
+        "coverage",
+        "deadline"
+      ],
+      "entry": "coverage",
+      "entry_claims": [
+        "coverage"
+      ],
+      "question": "Does eventual receipt meet the service deadline?"
+    },
+    {
+      "id": "B",
+      "pages": [
+        "location",
+        "action"
+      ],
+      "entry": "location",
+      "entry_claims": [
+        "location"
+      ],
+      "question": "Which station had the most late readings?"
+    }
+  ],
+  "pages": [
+    {
+      "id": "coverage",
+      "chapter": "A",
+      "role": "required",
+      "title": "All 360 readings arrived. 60 were late.",
+      "slide_id": 256,
+      "clicks": 0,
+      "visible_tokens": [
+        "All 360 readings arrived. 60 were late.",
+        "Simulation",
+        "83.3%"
+      ],
+      "note_tokens": [
+        "All three"
+      ]
+    },
+    {
+      "id": "deadline",
+      "chapter": "A",
+      "role": "required",
+      "title": "Sampled at 09:00, received five minutes late",
+      "slide_id": 257,
+      "clicks": 0,
+      "visible_tokens": [
+        "Sampled at 09:00, received five minutes late",
+        "Simulation",
+        "09:07"
+      ],
+      "note_tokens": [
+        "Consider one"
+      ]
+    },
+    {
+      "id": "location",
+      "chapter": "B",
+      "role": "required",
+      "title": "South accounts for 6 in 10 late readings",
+      "slide_id": 258,
+      "clicks": 0,
+      "visible_tokens": [
+        "South accounts for 6 in 10 late readings",
+        "Simulation",
+        "60%"
+      ],
+      "note_tokens": [
+        "Each site"
+      ]
+    },
+    {
+      "id": "action",
+      "chapter": "B",
+      "role": "close",
+      "title": "We need 24 more on time to reach 90%",
+      "slide_id": 259,
+      "clicks": 0,
+      "visible_tokens": [
+        "We need 24 more on time to reach 90%",
+        "Simulation",
+        "324"
+      ],
+      "note_tokens": [
+        "With 360"
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "id": "frame-coverage",
+      "page": "coverage",
+      "segment": "coverage",
+      "click": 0,
+      "phase": "show",
+      "delta": "Does eventual receipt meet the service deadline?",
+      "focus": "Point to the two bottom rows of squares. Pause.",
+      "say": "All three stations sent a total of 360 readings. Every reading arrived by the reporting cutoff, yet only 300 arrived within two minutes. We missed our 90% target. How can a complete set still be late?",
+      "events": [
+        {
+          "action": "use",
+          "concept": "denominator"
+        },
+        {
+          "action": "define",
+          "concept": "on time"
+        }
+      ],
+      "visible_instances": [
+        "item-coverage"
+      ],
+      "required_clues": [
+        "item-coverage"
+      ],
+      "withheld_instances": [],
+      "bindings": [
+        {
+          "instance": "item-coverage",
+          "semantic": "coverage"
+        }
+      ],
+      "claims": [
+        "coverage"
+      ],
+      "evidence": [
+        "E1"
+      ],
+      "example_label": "Simulation",
+      "closes_threads": []
+    },
+    {
+      "id": "frame-deadline",
+      "page": "deadline",
+      "segment": "deadline",
+      "click": 0,
+      "phase": "show",
+      "delta": "How should a replayed reading count?",
+      "focus": "Trace past the deadline to the first receipt.",
+      "say": "Consider one sample taken at nine. A first receipt at nine oh two still meets the deadline. If it arrives at nine oh seven after reconnection, we have the reading, but it is five minutes late. Replaying it does not restart the clock.",
+      "events": [
+        {
+          "action": "use",
+          "concept": "denominator"
+        },
+        {
+          "action": "use",
+          "concept": "on time"
+        }
+      ],
+      "visible_instances": [
+        "item-deadline"
+      ],
+      "required_clues": [
+        "item-deadline"
+      ],
+      "withheld_instances": [],
+      "bindings": [
+        {
+          "instance": "item-deadline",
+          "semantic": "deadline"
+        }
+      ],
+      "claims": [
+        "deadline"
+      ],
+      "evidence": [
+        "E2"
+      ],
+      "example_label": "Simulation",
+      "closes_threads": [
+        "on time"
+      ]
+    },
+    {
+      "id": "frame-location",
+      "page": "location",
+      "segment": "location",
+      "click": 0,
+      "phase": "show",
+      "delta": "Which station had the most late readings?",
+      "focus": "Read the counts before identifying the denominator behind 60%.",
+      "say": "Each site had 120 readings. North had no late arrivals, East had 24 and South had 36. South accounts for 60% of all late readings. That makes it the best place to start, but the chart cannot tell us why they were late.",
+      "events": [
+        {
+          "action": "use",
+          "concept": "denominator"
+        },
+        {
+          "action": "use",
+          "concept": "on time"
+        }
+      ],
+      "visible_instances": [
+        "item-location"
+      ],
+      "required_clues": [
+        "item-location"
+      ],
+      "withheld_instances": [],
+      "bindings": [
+        {
+          "instance": "item-location",
+          "semantic": "location"
+        }
+      ],
+      "claims": [
+        "location"
+      ],
+      "evidence": [
+        "E3"
+      ],
+      "example_label": "Simulation",
+      "closes_threads": []
+    },
+    {
+      "id": "frame-action",
+      "page": "action",
+      "segment": "action",
+      "click": 0,
+      "phase": "recap",
+      "delta": "Where do we start, and what counts as a pass?",
+      "focus": "Pause at the threshold and ask the supervisor to confirm the retest.",
+      "say": "With 360 readings in the next run, at least 324 must arrive on time. That is 24 more than we saw here. Please check the sampling, outage and arrival times at South, then run all three stations under the same two-minute rule.",
+      "events": [
+        {
+          "action": "use",
+          "concept": "denominator"
+        },
+        {
+          "action": "use",
+          "concept": "on time"
+        }
+      ],
+      "visible_instances": [
+        "item-action"
+      ],
+      "required_clues": [
+        "item-action"
+      ],
+      "withheld_instances": [],
+      "bindings": [
+        {
+          "instance": "item-action",
+          "semantic": "action"
+        }
+      ],
+      "claims": [
+        "action"
+      ],
+      "evidence": [
+        "E4"
+      ],
+      "example_label": "Simulation",
+      "closes_threads": [
+        "Investigate"
+      ]
+    }
+  ],
+  "hubs": [],
+  "navigation": [],
+  "routes": [
+    {
+      "id": "brief",
+      "kind": "complete",
+      "limit_seconds": 110,
+      "reserve_seconds": 12,
+      "required_claims": [],
+      "required_evidence": [],
+      "required_pages": [
+        "coverage",
+        "deadline",
+        "location",
+        "action"
+      ],
+      "visits": [
+        {
+          "id": "visit-coverage",
+          "page": "coverage",
+          "frames": [
+            "frame-coverage"
+          ],
+          "seconds": 19,
+          "say": "All three stations sent a total of 360 readings. Every reading arrived by the reporting cutoff, yet only 300 arrived within two minutes. We missed our 90% target. How can a complete set still be late?",
+          "cue": "Point to the two bottom rows of squares. Pause.",
+          "action": "next",
+          "target": "deadline"
+        },
+        {
+          "id": "visit-deadline",
+          "page": "deadline",
+          "frames": [
+            "frame-deadline"
+          ],
+          "seconds": 23,
+          "say": "Consider one sample taken at nine. A first receipt at nine oh two still meets the deadline. If it arrives at nine oh seven after reconnection, we have the reading, but it is five minutes late. Replaying it does not restart the clock.",
+          "cue": "Trace past the deadline to the first receipt.",
+          "action": "next",
+          "target": "location"
+        },
+        {
+          "id": "visit-location",
+          "page": "location",
+          "frames": [
+            "frame-location"
+          ],
+          "seconds": 24,
+          "say": "Each site had 120 readings. North had no late arrivals, East had 24 and South had 36. South accounts for 60% of all late readings. That makes it the best place to start, but the chart cannot tell us why they were late.",
+          "cue": "Read the counts before identifying the denominator behind 60%.",
+          "action": "next",
+          "target": "action"
+        },
+        {
+          "id": "visit-action",
+          "page": "action",
+          "frames": [
+            "frame-action"
+          ],
+          "seconds": 24,
+          "say": "With 360 readings in the next run, at least 324 must arrive on time. That is 24 more than we saw here. Please check the sampling, outage and arrival times at South, then run all three stations under the same two-minute rule.",
+          "cue": "Pause at the threshold and ask the supervisor to confirm the retest.",
+          "action": "stop",
+          "target": null
+        }
+      ]
+    }
+  ]
+}

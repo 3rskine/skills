@@ -1,0 +1,61 @@
+{
+  "title": "Using an index to answer a question",
+  "columns": [
+    [
+      [
+        "q",
+        "message",
+        "Question",
+        "Natural language"
+      ],
+      [
+        "d",
+        "files",
+        "Documents",
+        "Licensed sources"
+      ]
+    ],
+    [
+      [
+        "r",
+        "search",
+        "Search index",
+        "Select passages"
+      ]
+    ],
+    [
+      [
+        "m",
+        "brain",
+        "Draft answer",
+        "Cite sources"
+      ]
+    ],
+    [
+      [
+        "o",
+        "file-text",
+        "Reply",
+        "Include citations"
+      ]
+    ]
+  ],
+  "edges": [
+    [
+      "q",
+      "r"
+    ],
+    [
+      "d",
+      "r"
+    ],
+    [
+      "r",
+      "m"
+    ],
+    [
+      "m",
+      "o"
+    ]
+  ]
+}

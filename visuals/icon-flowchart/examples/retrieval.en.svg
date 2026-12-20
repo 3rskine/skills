@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1516" height="660" viewBox="0 0 1516 660" role="img" aria-labelledby="title desc" font-family="Microsoft JhengHei, Noto Sans CJK TC, Noto Sans TC, PingFang TC, Arial, sans-serif">
+<title id="title">Two searches feed one list of sources</title>
+<desc id="desc">Search keywords and embeddings in parallel. Merge by rank and remove duplicate passages. Verify citations before release. Send unsupported claims back to the candidate list.</desc>
+<metadata>Icons: Tabler Icons (MIT), Paweł Kuna. See assets/tabler/LICENSE.</metadata>
+<rect width="100%" height="100%" fill="#0C2336"/>
+<defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#91ADBF"/></marker></defs>
+<text x="34" y="35" text-anchor="start" fill="#63DFC3" font-size="17" font-weight="700">RETRIEVAL    /    QUERY PATH</text>
+<text x="32" y="87" text-anchor="start" fill="#F5FAFF" font-size="35" font-weight="700">Two searches feed one list of sources</text>
+<path d="M34 111H1482" stroke="#335269" stroke-width="1.4"/>
+<path d="M184 279.0H215" fill="none" stroke="#91ADBF" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M215 279.0V183.5H384" fill="none" stroke="#91ADBF" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="299.5" y="170.5" text-anchor="middle" fill="#B4C9D8" font-size="18" font-weight="600">Terms</text>
+<path d="M215 279.0V374.5H384" fill="none" stroke="#91ADBF" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="299.5" y="361.5" text-anchor="middle" fill="#B4C9D8" font-size="18" font-weight="600">Vector</text>
+<path d="M669 279.0H700" fill="none" stroke="#91ADBF" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M500 183.5H669V279.0" fill="none" stroke="#91ADBF" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="584.5" y="170.5" text-anchor="middle" fill="#B4C9D8" font-size="18" font-weight="600">Rank</text>
+<path d="M500 374.5H669V279.0" fill="none" stroke="#91ADBF" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="584.5" y="361.5" text-anchor="middle" fill="#B4C9D8" font-size="18" font-weight="600">Rank</text>
+<path d="M816 279.0H916.0V279.0H1016" fill="none" stroke="#91ADBF" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="916" y="266" text-anchor="middle" fill="#B4C9D8" font-size="18" font-weight="600">Excerpts</text>
+<path d="M1132 279.0H1232.0V279.0H1332" fill="none" stroke="#91ADBF" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="1232" y="266" text-anchor="middle" fill="#B4C9D8" font-size="18" font-weight="600">Verify</text>
+<path d="M1390 383.0V517H758V383.0" fill="none" stroke="#91ADBF" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="1074" y="547" text-anchor="middle" fill="#B4C9D8" font-size="18" font-weight="600">Unsupported claim. Revisit the sources.</text>
+<g transform="translate(94 247) scale(2.66667)" fill="none" stroke="#72C3FF" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M8 9h8" />
+  <path d="M8 13h6" />
+  <path d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12z" />
+</g>
+<text x="126" y="342" text-anchor="middle" fill="#F5FAFF" font-size="24" font-weight="700">Question</text>
+<text x="126" y="371" text-anchor="middle" fill="#B4C9D8" font-size="19" font-weight="500">One query</text>
+<g transform="translate(410 151.5) scale(2.66667)" fill="none" stroke="#72C3FF" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+  <path d="M21 21l-6 -6" />
+</g>
+<text x="442" y="246.5" text-anchor="middle" fill="#F5FAFF" font-size="24" font-weight="700">Word index</text>
+<text x="442" y="275.5" text-anchor="middle" fill="#B4C9D8" font-size="19" font-weight="500">Match terms</text>
+<g transform="translate(410 342.5) scale(2.66667)" fill="none" stroke="#72C3FF" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M15.5 13a3.5 3.5 0 0 0 -3.5 3.5v1a3.5 3.5 0 0 0 7 0v-1.8" />
+  <path d="M8.5 13a3.5 3.5 0 0 1 3.5 3.5v1a3.5 3.5 0 0 1 -7 0v-1.8" />
+  <path d="M17.5 16a3.5 3.5 0 0 0 0 -7h-.5" />
+  <path d="M19 9.3v-2.8a3.5 3.5 0 0 0 -7 0" />
+  <path d="M6.5 16a3.5 3.5 0 0 1 0 -7h.5" />
+  <path d="M5 9.3v-2.8a3.5 3.5 0 0 1 7 0v10" />
+</g>
+<text x="442" y="437.5" text-anchor="middle" fill="#F5FAFF" font-size="24" font-weight="700">Vector index</text>
+<text x="442" y="466.5" text-anchor="middle" fill="#B4C9D8" font-size="19" font-weight="500">Rank by meaning</text>
+<g transform="translate(726 247) scale(2.66667)" fill="none" stroke="#72C3FF" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M19 8.268a2 2 0 0 1 1 1.732v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-8a2 2 0 0 1 2 -2h3" />
+  <path d="M5 15.734a2 2 0 0 1 -1 -1.734v-8a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-3" />
+</g>
+<text x="758" y="342" text-anchor="middle" fill="#F5FAFF" font-size="24" font-weight="700">Merge hits</text>
+<text x="758" y="371" text-anchor="middle" fill="#B4C9D8" font-size="19" font-weight="500">Deduplicate</text>
+<g transform="translate(1042 247) scale(2.66667)" fill="none" stroke="#72C3FF" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M9 9l1 0" />
+  <path d="M9 13l6 0" />
+  <path d="M9 17l6 0" />
+</g>
+<text x="1074" y="342" text-anchor="middle" fill="#F5FAFF" font-size="24" font-weight="700">Draft answer</text>
+<text x="1074" y="371" text-anchor="middle" fill="#B4C9D8" font-size="19" font-weight="500">Keep source IDs</text>
+<g transform="translate(1358 247) scale(2.66667)" fill="none" stroke="#63DFC3" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2" />
+  <path d="M9 3m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z" />
+  <path d="M9 14l2 2l4 -4" />
+</g>
+<text x="1390" y="342" text-anchor="middle" fill="#F5FAFF" font-size="24" font-weight="700">Check sources</text>
+<text x="1390" y="371" text-anchor="middle" fill="#B4C9D8" font-size="19" font-weight="500">Publish if verified</text>
+<path d="M34 592H1482" stroke="#335269" stroke-width="1.4"/>
+<text x="34" y="633" text-anchor="start" fill="#B4C9D8" font-size="19" font-weight="500">Both searches use the same query. Leave the question open if the sources are insufficient.</text>
+</svg>

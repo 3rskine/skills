@@ -1,0 +1,139 @@
+{
+  "title": "Tide gauges | How many arrived within two minutes?",
+  "slides": [
+    {
+      "title": {
+        "text": "All 360 readings arrived. 60 were late."
+      },
+      "series": {
+        "text": "Tide gauges    /    Simulation"
+      },
+      "chapter": {
+        "text": "Timeliness"
+      },
+      "footer": {
+        "text": "One batch of 360 readings, deduplicated by site and sequence."
+      },
+      "criteria": {
+        "text": "Target   At least 90% of readings must arrive within 120 seconds."
+      },
+      "count": {
+        "text": "300 on time"
+      },
+      "base": {
+        "text": "All 360 in the denominator"
+      },
+      "arrival-grid": {
+        "alt": "Each mark is one reading. Ten rows of circles represent 300 on-time arrivals. Two rows of squares represent 60 late arrivals."
+      },
+      "legend-yes": {
+        "text": "Circles   300 on time"
+      },
+      "legend-late": {
+        "text": "Squares   60 late"
+      }
+    },
+    {
+      "title": {
+        "text": "Sampled at 09:00, received five minutes late"
+      },
+      "series": {
+        "text": "Tide gauges    /    Simulation"
+      },
+      "chapter": {
+        "text": "One reading"
+      },
+      "footer": {
+        "text": "This example shows one reading. Other readings can have different delays."
+      },
+      "scenario": {
+        "text": "The station reconnects after 7 minutes. Keep the original sampling time."
+      },
+      "point-0": {
+        "text": "Sample"
+      },
+      "point-2": {
+        "text": "Deadline"
+      },
+      "point-7": {
+        "text": "First receipt"
+      },
+      "allowance": {
+        "text": "120 s included"
+      },
+      "evidence-deadline": {
+        "text": "5 minutes late"
+      },
+      "effect": {
+        "text": "Count this reading as received and late."
+      }
+    },
+    {
+      "title": {
+        "text": "South accounts for 6 in 10 late readings"
+      },
+      "series": {
+        "text": "Tide gauges    /    Simulation"
+      },
+      "chapter": {
+        "text": "Site comparison"
+      },
+      "footer": {
+        "text": "Expect 120 readings per site. Counts help set priorities."
+      },
+      "measure": {
+        "text": "Late readings by station"
+      },
+      "evidence-location": {
+        "alt": "Late arrivals by site. North 0, East 24, South 36."
+      },
+      "station-0": {
+        "text": "North"
+      },
+      "station-1": {
+        "text": "East"
+      },
+      "station-2": {
+        "text": "South"
+      },
+      "ratio-label": {
+        "text": "South’s share of delays"
+      },
+      "fraction-source": {
+        "text": "36 out of 60"
+      },
+      "priority": {
+        "text": "Compare South’s receipt times with the outage log."
+      }
+    },
+    {
+      "title": {
+        "text": "We need 24 more on time to reach 90%"
+      },
+      "series": {
+        "text": "Tide gauges    /    Simulation"
+      },
+      "chapter": {
+        "text": "Retest"
+      },
+      "footer": {
+        "text": "Use the same 120-second deadline and duplicate check."
+      },
+      "criteria": {
+        "text": "Of 360 readings, at least 324 must arrive within two minutes."
+      },
+      "explain-0": {
+        "text": "Required"
+      },
+      "explain-1": {
+        "text": "On time now"
+      },
+      "explain-2": {
+        "text": "Shortfall"
+      },
+      "next": {
+        "text": "Check South first. Retest all three sites."
+      }
+    }
+  ]
+}

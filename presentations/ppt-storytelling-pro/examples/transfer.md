@@ -1,3 +1,5 @@
+[English](transfer.md) · [繁體中文](transfer.zh-TW.md)
+
 # Transfer across presentation types
 
 **Technical research:** Start with the task and measured result; use a familiar operation, then identify input, mechanism, output, supervision and use. Build reference records and unknown query using the same model only if verified. Distinguish a didactic example from an experiment. For a validation lesson, illustrate selecting a simple setting (e.g., how many seconds of a signal to observe), then show a separately labeled real experiment with actual scope and source. Never substitute hypothetical results for measured evidence. Show why a bundle of changes cannot establish individual effects. Keep each optional detail in its own chapter.

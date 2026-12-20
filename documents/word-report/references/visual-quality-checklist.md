@@ -1,58 +1,53 @@
-# 並排目視驗收
+[English](visual-quality-checklist.md) · [繁體中文](visual-quality-checklist.zh-TW.md)
 
-1. **先看再畫。** 每次製圖任務開工前用看圖工具實際開啟以下三張原圖及反例，讓圖像進入當前製圖者的視覺上下文。不可用讀檔名、雜湊、OCR 或上次印象代替。若分派製圖，每位製圖者都須自行看圖。
-   - [01 多角色、工具與回路](../assets/visual-references/01-agents.png)
-   - [02 多路模型與分數融合](../assets/visual-references/02-fusion.png)
-   - [03 雙輸入、分流與數值輸出](../assets/visual-references/03-metrics.png)
-   - [反例｜不同實體共用三點方框](../assets/anti-examples/ambiguous.png)
-2. 每張圖先記「圖號、讀者問題、主標竿、採用的兩個具體視覺特徵、不沿用的情境細節、必要節點與連線」。依題材選擇，不能把範例數字、品牌或流程當作本次事實。標竿只供內部設計對照。
-3. 依[製圖細則](page-and-figures.md)取得圖示並製圖。完稿必須用 scripts/compare_visual.py 或等效工具產生標竿與成圖並排畫面，實際開圖逐項驗收。Word 另查最終 PDF 內的圖。任一項未達標就重畫、重新嵌入並再次並排檢查。無法看圖或未達標只能標示未驗收與具體原因，不可宣稱完成。
+# Compare images side by side
 
-在技能目錄執行下列命令。需 Python 和 PyMuPDF。輸入原尺寸成圖 PNG 或 JPG，輸出到工作區新檔。左側標竿，右側成圖。比較檔只用於工作紀錄。
+1. **Look before drawing.** The person doing the work must open the three actual references and counterexample with an image viewer before each illustration task. Text descriptions cannot convey the standard.
+   - [01 Actors, tools and returns](../assets/visual-references/01-agents.png)
+   - [02 Parallel models and fusion](../assets/visual-references/02-fusion.png)
+   - [03 Two inputs, separate numerical outputs](../assets/visual-references/03-metrics.png)
+   - [Counterexample with indistinguishable roles](../assets/anti-examples/ambiguous.png)
+2. For each figure record ID, reader question, closest benchmark, two visible features to adopt, details to leave behind and required entities and edges. Use 04 for a threshold, 05 for an experimental difference, 06 for a cumulative total and 07 for timing when applicable.
+3. Follow [asset and layout rules](page-and-figures.md). Compare the finished image with the closest reference at equal widths. Use Python and PyMuPDF from the skill directory, a full-size PNG or JPG and a fresh output path.
 
-    python scripts/compare_visual.py 03 "D:/work/figure.png" "D:/work/check-v1.png"
+    python scripts/compare_visual.py 03 "work/figure.png" "work/check-v1.png"
 
-開啟並排檔看整體，放大檢查細節，再看 Word 匯出的實際頁面。逐圖記錄「圖號與版本｜標竿｜並排檔｜各項觀察｜問題與重畫處置｜複驗結果」。工具只提供對照，不能代替目視判斷。
+Open the pair, zoom into details, then inspect the image on the actual exported page. Record version, reference, pair path, observations, repair and retest.
 
-- 第一眼能指出入口、方向、分支與終點嗎？逐一走過所有正常、例外和回復路徑。
-- 暫時遮住標籤，能否分辨實體種類？反例裡每個節點都是三點矩形，改用有辨識特徵的專業素材。相同角色可重用圖示。
-- 圖示視角、線寬、填色、留白與標竿相稱嗎？若有廉價拼圖感，換同系列素材或重新生成。
-- 是否過度卡片化？若刪掉外框仍能看懂分組，就撤除多餘框線。02 有多行參數時保留必要細框。
-- 是否所有文字同樣醒目？混雜時重排物件、名稱、參數、答案四層，縮小後先看到核心結論。
-- 查跨線、箭頭終點、錯字、單位、門檻、權重、數值來源、素材授權與必要署名。主流程與原文逐一比對。
-- 嵌入後檢查裁切、對比、圖說、相鄰段落與跨頁。獨立圖片按交付尺寸檢查。
+- Locate the entrance, reading direction, split and end at a glance. Trace every normal, exceptional and restoration path.
+- Cover labels. Distinguish roles from form. Replace generic three-dot boxes and improvised devices with recognizable assets. Reuse an icon for the same role.
+- Compare perspective, stroke weight, fill and spacing. Resolve mismatches with a coherent family or generated replacement.
+- Remove frames that do not carry grouping. Thin borders may support multi-line parameters in 02.
+- Distinguish object, name, parameter and answer. The central finding should survive reduction.
+- Inspect crossings, arrow ends, spelling, units, thresholds, weights, numeric sources, rights and credits against the actual process.
+- At final size inspect clipping, contrast, caption, neighboring prose and page breaks.
 
-任何適用項不合格就回到相應步驟。構圖混亂要重新布線或拆圖，不能只換顏色。重畫後輸出新版本，重查全部項目直到達標。確實受限時留下未通過項與原因。
+Reroute or split a confused diagram. Re-export after every substantive repair and repeat the applicable checks. Disclose any remaining concrete limitation.
 
-### 舊圖與缺圖必須先驗收
+## Include old and missing illustrations
 
-全面整理時先將原稿所有圖解逐一編號，包含原生繪圖、組合圖、局部圖示。逐頁列出沒有圖的關鍵流程。先做下列檢查才可決定沿用，以下規則優先於後文的沿用選項。使用者明定不可改的原件、照片、實測證據及簽名保留原貌，必要時另附解說圖。局部修訂依指定範圍。
+Before committing to reuse, number every visible original, including native drawings, groups and small embedded illustrations. List unsupported key processes on text pages too.
 
-1. **每張原圖先與最接近的標竿等寬並排開圖。** 按嵌入尺寸檢查資訊完整性、閱讀順序、實體輪廓、文字層級、線路與單位。對組合圖放大逐個看，包括從原圖裁下、描摹、轉檔或重新排入的物件。現有素材不等於使用者要求保留。
-2. **任何一項失敗就實際重畫。** 遮住文字後只能看見三點盒、半圓、人形積木等簡陋代用品，設備缺少辨識特徵，或精緻度明顯落後標竿，均須替換。先搜尋專業圖庫並核對授權，缺件用生圖工具。禁止裁回原有低品質圖示，或只改字、顏色、箭頭、尺寸、檔案編碼。重新組版並保留正確拓樸與數值。有意義的座標點、曲線及統計量按資料圖標準驗收，不加裝飾圖示。
-3. **純文字頁也要查缺圖。** 若讀者須跨段或跨表自行拼出設備實體接線、輸入輸出、決策路徑或例外切換，且來源足夠，必須補成圖並嵌入。列出一條可由圖直接追蹤的實例。表格只列清單不能代替關係圖。缺資料只畫已知部分。
-4. **交付證據。** 在工作目錄保存逐圖紀錄及原圖、成圖各自對標的並排檔，交付時附紀錄路徑。每列寫頁碼、原圖或缺圖、標竿編號、具體差距、處理、素材來源、對照檔、複驗結論。沿用須列出兩項可見達標證據及讀者實際查找結果，完全相同可共用一次對照。凡未覆蓋、只看整頁縮圖、未換失敗元件或未看並排結果皆未完成。回到失敗環節修到通過，客觀阻礙需如實說明。
+1. Open each existing figure beside the closest reference at equal widths. Test completeness, order, silhouettes, hierarchy, routing and units at the embedded size. Try a consequential lookup with the prose hidden.
+2. Redraw any failed component. A missing condition, weak device shape or ambiguous route requires a visible change. Protect photographs, signed material and fixed inserts. Keep original evidence alongside any explanation.
+3. Where source facts allow, draw missing wiring, inputs and outputs, decisions or failover conditions that currently require assembling fragments from several paragraphs or tables.
+4. Keep both sets of pairs and a row with page, original or omission, reference, concrete gap, action, asset source, pair and result. For reuse record two observable strengths and an actual lookup answer. Identical output may share a pair but still needs an entry for every use. A page thumbnail cannot stand in for a figure audit.
 
+## Test diagrams and quantitative comparisons separately
 
-### 圖解與數據分開驗收，兩者均須通過
+For each page trace entities, connections, branches and return conditions in one column. In the other record values, basis and acceptance marks. Check each independently using the designated source.
 
-全面整理時，先為每頁建立兩欄查找任務。左欄追蹤實體、接線、分支和回復條件，右欄找出讀者必須比較的數字、計算基準與驗收值。逐欄檢查，補了流程圖仍要檢查數據，重畫數據圖仍要補足缺失的流程圖與專業圖示。從指定原稿推導，不依賴其他版本。
+- Place requirements, capacity and a supported target on a shared scale. Mark any limit derived from an explicit formula. Show scope, units and the critical margin. Never invent a threshold.
+- Reconcile one-time cost, installments, period, formula and precise total in an editable budget table. Distinguish estimates from quotes, exclusions and rounding. Add comparable bars where composition matters. State the bottleneck, value and acceptance location early, then give an order of action.
+- Recheck each applicable task on final pages. Identify the most restrictive item, reconstruct the total and follow a complete connection and return path. Repair missing answers and re-export.
 
-- 比較需求、容量、限制或安全餘裕時，若原文有同口徑門檻或可由明示公式計算，必須在同一張圖用同尺度並列各項需求及門檻，例如條長與短刻線搭配直接數值。只畫需求而把驗收值放在別段判為未完成。區分預估、最低要求與實測，標明單位及公式。預留容量比例與額外加成的分母不同，逐列重算。未知值不推造。
-- 預算須在同一張可編輯表內列一次性小計、分期支出、期間、計算式及精確總額，讓讀者不用翻段加總。區分估計與報價、已含與排除項，核對進位。需要比較占比時加等尺度資料條。首頁用精簡對照指出關鍵瓶頸、數值與驗收位置，結論交代行動順序。
-- 交付前逐頁回測，讀者能否直接找出限制最嚴的一項與所需門檻、從明細核回合計、追過一條完整接線和例外回路。缺少任何適用答案都須補回再匯出。
+## Evidence for a single-figure job
 
-### 留下可查的逐圖證據
-
-製圖前先從原稿列出所有圖號與頁碼，含未變動圖。完稿後獨立從最終 PDF 重新清點，新增、刪除、合拆逐一交代。每次用下列工具對標，單圖委託亦同。已完全相同的原圖和成圖可共用對照檔，但兩份清單均應列出。
+For a full document use [the integrated workflow](proof-workflow.md). For an isolated image use a separate new directory and a UTF-8 CSV with `phase,page,id,ref,image,review`. Independently count the before and after images by source, section and figure ID. Account for additions, removal, merges and splits.
 
     python scripts/audit_figures.py figures.csv evidence
     python scripts/audit_figures.py figures.csv evidence --check --expected-before 3 --expected-after 4
 
-UTF-8 CSV 表頭為 phase,page,id,ref,image,review，每列代表一張圖。phase 填 before 或 after，ref 填 01 至 07，image 為相對 CSV 的單圖 PNG 或 JPG，review 初留空。可先加入 before 再追加 after。逐一用看圖工具開啟 evidence 下的並排圖，才填 review，寫兩項可見判據及實際查找答案。失敗就改圖重跑並重新檢視。交付前執行 --check，核對 index.csv 兩組數量與獨立清點一致，提供清單與對照資料夾路徑。檔案核驗不能證明目視或自動判斷美感。缺工具時手動製作等效清單與每一張對照，不得省略。
+Set `phase` to `before` or `after`, `ref` to 01–07 and `image` to a PNG or JPG relative to the CSV. Leave `review` empty initially. Open each generated pair, then enter two observable criteria and a real lookup in the input CSV. Repair failures and repeat. Use the actual independent counts in place of 3 and 4. A new figure can start at 0. Prose-only work still gets a page inventory.
 
-上例 3 和 4 換成獨立清點的張數。新寫文件沒有原始圖可填 0。只有文字的文件保留逐頁盤點，不捏造空圖。圖解、圖中的重要實體及數據圖逐項看，禁止把一張混排頁當成所有圖的驗收。
-
-- 產圖時程式在工作夾留下成對圖與 index.csv。用看圖工具打開實圖，填寫**輸入的 figures.csv** 的 review。必須包含兩項可見依據與一次查找結果。不可只填「通過」。
-- 最後的 --check 只核對檔案，不改輸入 CSV 和索引。一起保留兩者及並排圖。原圖、成圖或標竿變更時清空對應評語，重產並重看。刪除、重新編號或對照圖遭替換時，保留舊紀錄，改用新資料夾重做。遇到上版無 pair_sha256 的索引也用新資料夾。
-- 核對圖表前後對應以來源、章題與圖號為準。相同輸出可共用對照檔，每次出現仍獨立登記。不要依賴自動影像計數，因為同一張列表可能由數十個原生物件形成。
+The final check leaves input and index unchanged. Retain the CSV, `index.csv` and pairs. Clear stale review text and recheck after changes. Start a fresh directory for removals, renumbering, replaced pairs or legacy indices without `pair_sha256`. File checks cannot prove visual inspection. If a tool is unavailable, create the equivalent evidence manually and disclose what remains unverified.

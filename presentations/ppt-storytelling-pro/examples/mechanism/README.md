@@ -1,3 +1,5 @@
+[English](README.md) · [繁體中文](README.zh-TW.md)
+
 # Multi-frame visual semantics: signal classification
 
 Original synthetic example. See the [Go player-identification design walkthrough](go-player-identification.md) for the real-world communication problem that inspired this public analogue. [Editable PPTX](mechanism.pptx) · [Rendered contact sheet](contact-sheet.jpg) · [Builder](build.py).
@@ -13,3 +15,7 @@ Original synthetic example. See the [Go player-identification design walkthrough
 The numbers on the last two slides are deliberately fictional. A one-dimensional distance example is not the actual representation or evidence of model accuracy. A real study needs a separately labeled measured experiment with scope, metric, source, and limits. To test understanding, change query to 3, and ask why A is now closer. If the example used a decision threshold, define that threshold separately. Frames are physical slides, not native animation states. No claim of live Zoom, Morph or human comprehension.
 
 Builder uses python-pptx and Pillow; all vectors, shapes and source illustration are original. Rebuild also creates the visual workshop.
+
+[Editable Traditional Chinese edition](mechanism.zh-TW.pptx) · [Actual export](preview.zh-TW.png). Install lxml and run the following command from the skill directory to apply the [reviewed translations](labels.zh-TW.json) to the same editable objects.
+
+    python scripts/build_zh.py mechanism new-mechanism.pptx

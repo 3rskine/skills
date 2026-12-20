@@ -50,11 +50,12 @@ def run(args):
                       for name in ('plan','deck','pdf')},'issues':issues,
             'limits':'Review every panel, projection, build and live route. A PDF cannot prove runtime behavior or meaning.'}
     (args.output/'checks.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n',encoding='utf8')
-    (args.output/'cues.md').write_text(render(plan),encoding='utf8')
+    (args.output/'cues.md').write_text(render(plan, slide_ids=None if scan['issues'] else [p['slide_id'] for p in scan['pages']]),encoding='utf8')
     for n in range(0,len(plan['pages']),4):
         indices=','.join(str(i+1) for i in range(n,min(n+4,len(plan['pages']))))
         sheet(SimpleNamespace(pdf=args.pdf,output=args.output/f'frames-{n+1:03d}.png',pages=indices,
-                              baseline=None,before_pages=None,width=680))
+                              baseline=None,before_pages=None,width=680,
+                              lang='zh-TW' if re.search('[\u3400-\u9fff]', plan['brief']['takeaway']) else 'en'))
     print(json.dumps(report,ensure_ascii=False))
     return int(status!='FILES_MATCH')
 

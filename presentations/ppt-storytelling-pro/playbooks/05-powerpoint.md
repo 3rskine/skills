@@ -1,3 +1,5 @@
+[English](05-powerpoint.md) · [繁體中文](05-powerpoint.zh-TW.md)
+
 # L5 — Presentation engineering
 
 **Output:** actual deck plus the same plan's physical slides, frames, object instances, sections, navigation edges and visit sequences. Use the available native PPTX workflow where supported. Do not pretend unavailable PowerPoint features work.

@@ -83,24 +83,24 @@ def heading(k,s,br=False):
     para(s,23,INK,True,'Heading 1',0,8,1.17)
 
 
-def furniture():
+def furniture(en=False):
     for p in (sec.header.paragraphs[0],sec.footer.paragraphs[0]):
         p.style=doc.styles['Normal']
         p.paragraph_format.space_after=Pt(0)
         p.paragraph_format.tab_stops.add_tab_stop(Mm(168),WD_TAB_ALIGNMENT.RIGHT)
         p.paragraph_format.line_spacing=1
     p=sec.header.paragraphs[0]
-    run(p,'潮位觀測網     /     FIELD NOTES',9,TEAL,True)
-    run(p,'\t通訊品質檢核     •     模擬演練',9,MUTED)
+    run(p,'TIDE GAUGES     /     FIELD NOTES' if en else '潮位觀測網     /     FIELD NOTES',9,TEAL,True)
+    run(p,'\tService quality     •     Simulation' if en else '\t通訊品質檢核     •     模擬演練',9,MUTED)
     p=sec.footer.paragraphs[0]
-    run(p,'資料來源　虛構三站回傳紀錄，僅供教學。',9,MUTED)
+    run(p,'Source   /   Simulated data from three stations.' if en else '資料來源　虛構三站回傳紀錄，僅供教學。',9,MUTED)
     run(p,'\t',9)
     p._p.append(item('fldSimple',instr='PAGE'))
     run(p,'   /   ',9,MUTED)
     p._p.append(item('fldSimple',instr='NUMPAGES'))
 
 
-def table(caption,rows,widths,numeric=True):
+def table(caption,rows,widths,numeric=True,pad=5):
     p=para(caption,9.5,TEAL,True,'Caption',7,5,1.1)
     p.paragraph_format.keep_with_next=True
     table=doc.add_table(rows=len(rows),cols=len(widths))
@@ -125,7 +125,7 @@ def table(caption,rows,widths,numeric=True):
             p=cell.paragraphs[0]
             if numeric and j:
                 p.alignment=WD_ALIGN_PARAGRAPH.RIGHT
-            p.paragraph_format.space_before=p.paragraph_format.space_after=Pt(5)
+            p.paragraph_format.space_before=p.paragraph_format.space_after=Pt(pad)
             p.paragraph_format.line_spacing=1.16
             run(p,value,10,'FFFFFF' if not i else TEAL if total else INK,i==0 or total or j==0)
 
@@ -142,9 +142,12 @@ def pic(blob,alt,caption):
     para(caption,9,MUTED,False,'Caption',0,7,1.2)
 
 
-def chart():
+def chart(en=False):
     # A common zero, explicit denominator, and shape-coded target tick.
     def label(x,y,txt,color=INK,size=24,end=False):
+        if en:
+            txt={'測站':'Station','從 0 到 100%':'0 to 100%','全網目標 90%':'Network target 90%','準時率':'On time','逾時':'Late',
+                 '北岬':'North','東灣':'East','南堤':'South'}.get(txt,txt)
         anchor='end' if end else 'start'
         return f'<text x="{x}" y="{y}" font-size="{size}" fill="#{color}" text-anchor="{anchor}">{escape(txt)}</text>'
     body=['<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="258" font-family="Microsoft JhengHei, Noto Sans CJK TC, Noto Sans TC, Arial, sans-serif" font-weight="600">',
@@ -190,11 +193,47 @@ def build():
     para('圖示　Tabler Icons，Paweł Kuna，MIT。授權全文見隨附檔案。',9,MUTED,before=1)
 
 
+
+def build_en(first_export=False):
+    furniture(True)
+    heading('01     /     SERVICE LEVEL','All 360 readings arrived. 60 were late.')
+    para('The network must deliver 90% of readings within 120 seconds of sampling. Only 300 of 360 arrived on time (83.3%). The shortfall was 24 readings.',12)
+    section('A','Start with the South station')
+    pic(chart(True),'North met the deadline for 100% of readings, East for 80% and South for 70%. The network target is 90%.',
+        'Figure 1   The dashed line marks the network target. It is not a separate requirement for each station.')
+    para('South accounted for 36 of the 60 late readings. This makes it the first place to investigate. The station totals alone cannot establish what caused the delay.')
+    table('Table 1   Count each site and sequence number once, even after a retry.',
+          [['Station','Expected','On time','Late','Received','Rate']]+
+          [[label,str(n),str(v),str(n-v),str(n),f'{v/n:.1%}'] for label,(_,n,v) in zip(['North','East','South'],ROWS)]+
+          [['Network','360','300','60','360','83.3%']],[29,28,26,22,33,30],pad=5 if first_export else 9)
+    section('B','Use the same denominator for both rates')
+    para('All 360 expected readings arrived by the reporting cutoff, a receipt rate of 100%. Exclude the 60 late arrivals from the on-time numerator. The denominator stays at 360.')
+    para('Minimum on time    360 × 90% = 324           Shortfall    324 − 300 = 24 readings',11,TEAL,True,before=3 if first_export else 10)
+    heading('02     /     MEASUREMENT','The clock starts when the gauge samples',not first_export)
+    para('An offline station stores each reading with its original timestamp. On reconnection, the queue sends the readings in order. The receiver counts the first arrival for each site and sequence number.',12)
+    pic((HERE/'transmission.en.png').read_bytes(),
+        'Direct uploads and queued readings reach one receiver. It drops duplicates and records the time of first receipt.',
+        'Figure 2   A direct upload can also arrive late. The path alone does not tell us whether it met the deadline.')
+    section('C','A single reading sampled at 09:00')
+    table('Table 2   Alternative examples of one reading. Neither adds a record to Table 1.',
+          [['First receipt','Elapsed','Status','Reported totals'],['09:02','120 s','On time, at cutoff','On time and received'],['09:07','420 s','5 minutes late','Received only']],[33,27,45,63],False)
+    section('D','What should the next check establish?')
+    para('Compare the sampling and first-receipt times of the 36 late South readings with the station outage log. If the log is unavailable, keep the cause open.')
+    para('In the next run, collect 120 readings per station. Match each ID. At least 324 of 360 must arrive within 120 seconds. Investigating South first does not guarantee a gain of 24 readings.')
+    para('Scope   Synchronized clocks are assumed. Check clock skew and missing readings before applying this test in the field.',9.5,MUTED,before=6)
+    para('Icons   Tabler Icons by Paweł Kuna, MIT. The license is included.',9,MUTED,before=1)
+
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('output',type=Path)
-    target=parser.parse_args().output
+    parser.add_argument('--lang',choices=('zh-TW','en'),default='zh-TW')
+    parser.add_argument('--first-export',action='store_true',help='Reproduce the English pagination defect for comparison')
+    args=parser.parse_args()
+    if args.first_export and args.lang!='en':
+        parser.error('The archived first export switch is for English only.')
+    target=args.output
     if target.exists() or target.suffix.lower()!='.docx':
         parser.error('Choose a fresh .docx path')
-    build()
+    build_en(args.first_export) if args.lang=="en" else build()
     doc.save(target)
