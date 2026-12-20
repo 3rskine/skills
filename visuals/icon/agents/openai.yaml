@@ -1,0 +1,4 @@
+interface:
+  display_name: "Icon 架構圖"
+  short_description: "從實際資料流、判斷條件與例外路徑製作可獨立交付的 SVG 和 PNG 架構圖"
+  default_prompt: "請用 $icon 製作架構圖，先核對實際流程，完成後檢查可讀性。"
