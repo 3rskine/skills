@@ -2,6 +2,26 @@
 
 # PPT Storytelling Pro
 
+## Style studies and reconstruction
+
+1. Name the slide role and reading problem. Inspect actual work on Pinterest, portfolios or other requested design sites. Distinguish full work from a preview or search snippet. Report access limits.
+2. Record why each selection matters. Save a local reference only when the source permits it and repeated measurement or comparison warrants it. Otherwise keep the URL. Keep studies outside published packages and delivery assets. Every copy needs a note naming the creator if known, source, reason to save, target slide, useful technique and exclusions.
+3. Translate observations into rules for eye order, alignment, whitespace, type ratios, leading, color roles, subject, lighting and focus. Label estimates separately from measurements. Reconstruct the composition with fresh content and editable type and charts. Reserve text space before generating or photographing a new scene. Keep reference screenshots, borrowed copy and brand marks out of the slide.
+4. Compare the actual render and reference at equal width at thumbnail and projection scale. Check first impression, legibility and evidence integrity. Log the defect, revision and retest. Recompose or reshoot until it works. Promote only successful patterns with use cases, variables and exclusions.
+
+Example note. Save a decision slide to measure space for two metrics in shadow. Recreate the diagonal subject at right in a new setting. Set the primary figure near four times label size. Distinguish the target with both a warm tone and a label. If it reads as an achieved result in miniature, relabel and retest.
+
+For photo backgrounds, run [photo calibration](references/photo-calibration.md) on actual exports before selection. Save the jobs and results. Report unavailable values explicitly.
+
+## Visual hierarchy acceptance
+
+Before varying filters, name what white does in the reference. Separate white type, a white evidence strip and a white wash. Map the full-width headline, metric baselines, divider, supporting evidence and caption relative to the canvas. Text may cross a contextual subject if its brightest and darkest areas preserve contrast. Compare light, dark or theme tints only where relevant. When adapting a leaderboard, use a sourced row or an explicitly labeled calculation. Do not invent a screenshot. Compare the rendered result with the highest-resolution reference.
+
+1. Name the first two intended signals, such as the pilot question and the current 42%. Preserve evidence photos and annotations at full clarity. Apply this test to contextual backgrounds only. Keep type, numbers, evidence and navigation sharp.
+2. For each new background layout, lock the photo, crop and foreground. Keep both a plain control and the untreated original. Render at least three treatments. Vary blur at constant opacity, then opacity at constant blur. Record canvas size, radius, tint and opacity. On a 960 × 540 pt slide try 6 pt with 20% black, 16 pt with 20%, and 16 pt with 48% as starting points only.
+3. Export and compare at equal width beside the reference. Check the intended reading order in thumbnails and grayscale. At full size inspect highlights, texture, edge halos, label contrast and return controls. The claim must survive hiding the photo. The scene must remain identifiable when restored. Recheck every populated slide.
+4. If an object dominates, soften texture or dim and reframe highlights. Ease off if context disappears. Choose a plain fill when it reads better and the image adds nothing. Re-export and retest failures. Record page, expected and observed order, tradeoff, correction and retest. Distinguish self-review from audience testing.
+
 ## Start with the reader's task
 
 State the one fact or decision that should register first. Study a transferable choice such as a shared baseline, whitespace, type contrast or color role. Recompose with your own material and record the source and tradeoff. Never paste a designer's finished page as the background. Use photos for context, charts for verification and explicit labels for generated illustrations.

@@ -1,0 +1,178 @@
+{
+  "pdf_sha256": "de3967805db96bdc766caa49aa3afcd97dd32d60c36c2aaeecb1c67887025a1f",
+  "pages": [
+    {
+      "page": 1,
+      "size_pt": [
+        595.3,
+        841.9
+      ],
+      "modal_pt": 12.0,
+      "max_pt": 35.0,
+      "max_to_mode": 2.92,
+      "font_chars": {
+        "10.0": 113,
+        "34.0": 22,
+        "12.0": 444,
+        "35.0": 11,
+        "21.0": 22,
+        "11.0": 90,
+        "16.0": 25
+      },
+      "text_box_pct": 14.38,
+      "image_box_pct": 0.0,
+      "free_layout_pct": 85.62,
+      "near_white_pct": 77.83,
+      "bottom_free_pct": 20.19,
+      "longest_gap_mm": 14.46,
+      "line_width_p50_mm": 27.0,
+      "recurring_left_mm": [
+        20.1
+      ],
+      "review": []
+    },
+    {
+      "page": 2,
+      "size_pt": [
+        595.3,
+        841.9
+      ],
+      "modal_pt": 12.0,
+      "max_pt": 32.0,
+      "max_to_mode": 2.67,
+      "font_chars": {
+        "10.0": 186,
+        "28.0": 33,
+        "12.0": 434,
+        "32.0": 3,
+        "11.0": 20,
+        "15.0": 15,
+        "18.0": 18
+      },
+      "text_box_pct": 12.11,
+      "image_box_pct": 16.72,
+      "free_layout_pct": 71.17,
+      "near_white_pct": 84.33,
+      "bottom_free_pct": 24.7,
+      "longest_gap_mm": 12.35,
+      "line_width_p50_mm": 76.73,
+      "recurring_left_mm": [
+        20.1,
+        67.7
+      ],
+      "review": []
+    },
+    {
+      "page": 3,
+      "size_pt": [
+        595.3,
+        841.9
+      ],
+      "modal_pt": 12.0,
+      "max_pt": 26.0,
+      "max_to_mode": 2.17,
+      "font_chars": {
+        "10.0": 183,
+        "26.0": 35,
+        "12.0": 468,
+        "18.0": 29,
+        "19.0": 22,
+        "11.0": 54,
+        "17.0": 12
+      },
+      "text_box_pct": 13.49,
+      "image_box_pct": 0.0,
+      "free_layout_pct": 86.51,
+      "near_white_pct": 78.92,
+      "bottom_free_pct": 20.78,
+      "longest_gap_mm": 17.99,
+      "line_width_p50_mm": 27.54,
+      "recurring_left_mm": [
+        20.1,
+        129.1
+      ],
+      "review": []
+    },
+    {
+      "page": 4,
+      "size_pt": [
+        595.3,
+        841.9
+      ],
+      "modal_pt": 12.0,
+      "max_pt": 28.0,
+      "max_to_mode": 2.33,
+      "font_chars": {
+        "10.0": 109,
+        "11.0": 14,
+        "28.0": 23,
+        "20.0": 32,
+        "12.0": 583,
+        "13.0": 20,
+        "17.0": 18
+      },
+      "text_box_pct": 12.78,
+      "image_box_pct": 0.0,
+      "free_layout_pct": 87.22,
+      "near_white_pct": 82.82,
+      "bottom_free_pct": 18.29,
+      "longest_gap_mm": 19.4,
+      "line_width_p50_mm": 64.48,
+      "recurring_left_mm": [
+        20.1,
+        58.2
+      ],
+      "review": []
+    }
+  ],
+  "section_layouts": [
+    {
+      "count": 1,
+      "usable_mm": 170.0,
+      "columns_mm": [
+        170.0
+      ]
+    }
+  ],
+  "table_grids_mm": [
+    [
+      59.0,
+      56.99,
+      53.99
+    ],
+    [
+      89.99,
+      32.0,
+      48.0
+    ],
+    [
+      48.0,
+      122.01
+    ],
+    [
+      115.01,
+      55.0
+    ],
+    [
+      65.0,
+      52.0,
+      53.0
+    ],
+    [
+      170.0
+    ],
+    [
+      37.99,
+      131.99
+    ],
+    [
+      37.99,
+      131.99
+    ],
+    [
+      37.99,
+      131.99
+    ]
+  ],
+  "docx_sha256": "6f35f52d00bb7d17f69148bdafa1f4bd2fe5508ef015a41211f639226f9d992b"
+}

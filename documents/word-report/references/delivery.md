@@ -2,6 +2,24 @@
 
 # Final review and handoff
 
+## Required comparison before delivery
+
+1. **Keep the strongest accurate figure.** Compare each original and any approved alternative supplied for this task with the proposed design, side by side at equal print width and again in place. Protect source evidence. Hide surrounding prose. Use the same question in both proof records (`probe`, `finding`, `review`). Can readers see the zero line, read +6.8, +3.8 and −1.2 dB and identify which link fails? A clearance sketch alone loses that answer. Check branch direction, labels and retrieval effort. Reject inaccurate versions first. If the valid original wins or ties, use `keep` → `kept`. Fix only the weak element when possible. Redraw for missing evidence or an actual gain with no lost answer. Retest caption, references and legibility after placement.
+2. **Check both empty and crowded space.** Pair by section and task, including moved and split pages. Use the same renderer and paper size. Inspect new flags, a gap growing by ≥8 mm, bottom space growing by ≥5 percentage points, smaller typical type and every unmatched page. These are review triggers. Even without flags inspect the worst gap, tightest heading, table breaks, caption distance and footer at print size. Repair chained keep settings, empty paragraphs or misplaced breaks before changing type. Preserve intentional chapter space and standalone forms with a recorded reason. Never shrink text or remove all spacing to hit a number.
+3. **Verify terminology and meaning.** Record the source passage, accepted expansion, translation, unit, forbidden variants and scope for each critical term. Check first use and all repeats in native text, tables, headers, footers, captions and rendered figures in each language. Separate signal level (dBm) from margin (dB), Mbps from MB/s, and separate clients sharing an uplink from independent uplinks. Preserve proposed versus deployed status. Resolve conflicts from the supplied specification or an authoritative reference. Flag uncertainty explicitly.
+
+Adapt this plan to the actual page pairs (one-based, before then after) and glossary. Repeat for a stronger approved baseline when supplied.
+
+    python scripts/page_metrics.py original.pdf --docx original.docx -o before.json
+    python scripts/page_metrics.py final.pdf --docx final.docx -o after.json
+    python scripts/check_regression.py before.json after.json plan.json final.pdf
+
+```json
+{"pairs":[[1,1],[2,3]],"terms":[{"term":"Network Address Translation (NAT)","source":"RFC 3022 section 1","forbid":["Internet address translation"]}]}
+```
+
+The scan finds case-insensitive substrings across whitespace within a PDF page. Inspect hits in context, missing text, raster labels, acronym expansions and case-sensitive units manually. A clean scan cannot verify meaning. Log page, decision, rationale and retest outside the report. Re-export and rerun after fixes. Unresolved factual or readability losses block acceptance.
+
 ## Two language editions
 
 When both editions are available, reconcile quantities appearing on one side only. Check scope, conversion and precision in summaries and tables. Sum the exact line items using the same precision in both editions and mark rounded estimates. Separately check graphic labels, units supplied only by a table header, negatives and ownership.

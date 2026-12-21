@@ -1,6 +1,8 @@
+[English](README.md) · [繁體中文](README.zh-TW.md)
+
 # Evolution Showcase｜從真實的失敗到 Skill 規則
 
-[English](README.md) · [英文完整案例](casebook.md) · [匿名來源盤點](archive-index.md) · [機器可讀規則追溯](rule-trace.json)
+[中文案例](casebook.zh-TW.md) · [中文索引](archive-index.zh-TW.md) · [英文完整案例](casebook.md) · [匿名來源盤點](archive-index.md) · [機器可讀規則追溯](rule-trace.json)
 
 這次回顧的中心不是美化，而是讓原本不熟悉圍棋棋手辨識的聽眾，能正確說出機制、證據的意義與限制。私有來源包含 102 份頂層檔案，連同封裝成員及重複檔共 898 筆，去重後 541 份不同內容；其中 41 份不同 PPTX、595 張實體頁。全部 PPTX 完成結構、文字、備忘與靜態渲染，關鍵前後對照另作目視檢查；並非宣稱所有頁面逐頁完成獨立人工視覺驗收。
 

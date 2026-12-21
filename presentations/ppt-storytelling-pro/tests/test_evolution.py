@@ -3,10 +3,10 @@ from pathlib import Path
 import copy, hashlib, json, re
 ROOT = Path(__file__).resolve().parents[1]
 EVO = ROOT / "examples/evolution"
-TRACE = json.loads((EVO / "rule-trace.json").read_text())
-ASSETS = json.loads((ROOT / "docs/public-assets.json").read_text())["assets"]
-INDEX = (EVO / "archive-index.md").read_text()
-CASEBOOK = (EVO / "casebook.md").read_text()
+TRACE = json.loads((EVO / "rule-trace.json").read_text(encoding="utf-8"))
+ASSETS = json.loads((ROOT / "docs/public-assets.json").read_text(encoding="utf-8"))["assets"]
+INDEX = (EVO / "archive-index.md").read_text(encoding="utf-8")
+CASEBOOK = (EVO / "casebook.md").read_text(encoding="utf-8")
 SOURCE_IDS = set(re.findall(r"^\| ([AGLP]\d{2}) \|", INDEX, re.M))
 count = 0
 def ok(condition, label):
@@ -25,11 +25,11 @@ def validate(trace, assets):
         assert c["source_ids"] and set(c["source_ids"]) <= SOURCE_IDS
         assert set(re.findall(r"\b[AGLP]\d{2}\b",c["evidence"])) <= set(c["source_ids"])
         path = ROOT / "playbooks" / (c["playbook"]+".md")
-        assert path.is_file() and f"## {c['heading']}\n" in path.read_text()
+        assert path.is_file() and f"## {c['heading']}\n" in path.read_text(encoding="utf-8")
         assert f"## {c['id']} — {c['title']}" in CASEBOOK
         assert c["rule"] in CASEBOOK and c["verification"] in CASEBOOK
         visual = EVO / "visuals" / c["visual"]
-        key = str(visual.relative_to(ROOT))
+        key = visual.relative_to(ROOT).as_posix()
         assert visual.is_file() and key in assets
         assert assets[key]["sha256"] == hashlib.sha256(visual.read_bytes()).hexdigest()
         assert assets[key]["source"].startswith("Original educational schematic")

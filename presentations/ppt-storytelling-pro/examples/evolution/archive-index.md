@@ -1,3 +1,5 @@
+[English](archive-index.md) · [繁體中文](archive-index.zh-TW.md)
+
 # Anonymized archive inventory
 
 The archive was deduplicated by file content in a private workspace. The anonymous identifiers below are stable within this casebook, not filenames or public-access links. No exact results, team data, dates, original imagery, notes, hashes or original file names are included. Physical page and interaction counts describe document structure only. A complete chronological lineage cannot be established for every branch.

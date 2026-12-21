@@ -2,6 +2,10 @@
 
 # Help the reader find the answer and verify its basis
 
+**Before delivery, [compare figures, spacing and terminology](references/delivery.md).** Keep the better valid original on a tie or loss. Pair pages by content, resolve new gaps and verify terms against sources.
+
+For full redesigns follow [editorial studies, four layouts and page metrics](examples/editorial/README.md). Open the samples, select two techniques, render two structures for the hardest page, measure both original and final, and retain the choice and retest. Keep local edits scoped.
+
 ## Start with the reader's task
 
 State the one fact or decision that should register first. Study a transferable choice such as a shared baseline, whitespace, type contrast or color role. Recompose with your own material and record the source and tradeoff. Never paste a designer's finished page as the background. Use photos for context, charts for verification and explicit labels for generated illustrations.

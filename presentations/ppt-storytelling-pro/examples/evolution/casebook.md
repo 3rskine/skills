@@ -1,3 +1,5 @@
+[English](casebook.md) · [繁體中文](casebook.zh-TW.md)
+
 # Evolution casebook
 
 Twelve concrete failure classes pair archival observations with a transferable rule. The before/after figures are **new, schematic reconstructions**, not archived screenshots or exact visual matches; all numbers, labels and shapes in the illustrations are invented. Human-supervised means the documented final snapshot, not proof of who made individual edits. Evidence IDs refer to the [archive index](archive-index.md).
@@ -195,4 +197,3 @@ The two panels are side by side for reviewer comparison only; in a live predicti
 **Rule:** Define the audience decision/understanding, explicitly protected scope and shortest adequate path before choosing page count, animation or Zoom. → [Minimum complete communication](../../playbooks/01-intent.md#minimum-complete-communication).
 
 **Verification:** Compare listener requirements, local budget and complete coverage; measured rehearsal not inferred. (manual + budget checks). Historical observation is not a new independent human test.
-

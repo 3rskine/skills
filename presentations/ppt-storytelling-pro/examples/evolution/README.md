@@ -1,3 +1,5 @@
+[English](README.md) · [繁體中文](README.zh-TW.md)
+
 # Evolution Showcase — how review became executable rules
 
 [Casebook: 12 failures and corrections](casebook.md) · [Anonymized archive inventory](archive-index.md) · [Machine-readable rule trace](rule-trace.json) · [Current skill](../../SKILL.md)
