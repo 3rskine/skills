@@ -8,11 +8,13 @@
 
 [技能入口](SKILL.md) · [繁中操作指南](guide.zh-TW.md) · [分層提案](examples/product-proposal/README.zh-TW.md) · [評測方法](evals/benchmark.zh-TW.md)
 
+[Maintenance policy · 版本固定 1.0.0](AGENTS.md)
+
 ## Evolution Showcase：從錯誤到規則
 
 [完整演進展示](examples/evolution/README.zh-TW.md) · [12 組錯誤／修正對照](examples/evolution/casebook.md) · [匿名盤點](examples/evolution/archive-index.md) · [規則追溯表](examples/evolution/rule-trace.json)
 
-重檢 41 份不同簡報、595 張實體投影片，整理 12 組失敗與修正案例，附 9 張原創重繪圖。辨別人工監修前後、既有 QA、事後歸納規則，不公開原始比賽檔或成果。
+重檢 41 份不同簡報、595 張實體投影片，整理 12 組失敗與修正案例，附 9 張原創重繪圖。辨別人工監修前後、既有 QA、事後歸納規則，可直接[下載 15 份完整匿名 PPTX（242 張實體頁）](examples/evolution/decks/README.md)，12 案皆對應實體頁碼。不公開未匿名原始比賽檔或真實成果。
 
 ![先理解功能與可觀察行為](examples/evolution/visuals/01-function.png)
 

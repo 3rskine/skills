@@ -4,6 +4,8 @@
 
 [中文案例](casebook.zh-TW.md) · [中文索引](archive-index.zh-TW.md) · [英文完整案例](casebook.md) · [匿名來源盤點](archive-index.md) · [機器可讀規則追溯](rule-trace.json)
 
+**[Download the 15 full anonymized PPTX files / 下載 15 份完整匿名 PPTX](decks/README.md)** · [Machine-readable deck / case index](deck-index.json). All 12 cases link to physical slide numbers in native historical snapshots. The schematics below remain a quick visual index, not substitutes for the full files.
+
 這次回顧的中心不是美化，而是讓原本不熟悉圍棋棋手辨識的聽眾，能正確說出機制、證據的意義與限制。私有來源包含 102 份頂層檔案，連同封裝成員及重複檔共 898 筆，去重後 541 份不同內容；其中 41 份不同 PPTX、595 張實體頁。全部 PPTX 完成結構、文字、備忘與靜態渲染，關鍵前後對照另作目視檢查；並非宣稱所有頁面逐頁完成獨立人工視覺驗收。
 
 以下圖是根據已記錄修正自行重繪的匿名示意，**不是原始投影片**。未公開原始比賽資料、人物、真實數字或第三方素材。原始檔案分支不能一律視為連續提交，各次修正作者亦不一定可辨。

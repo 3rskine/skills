@@ -69,7 +69,7 @@ The ordering groups related families and makes the main evolution intelligible; 
 
 Scope: 102 top-level selected source files, 898 enumerated file occurrences (including archive members and duplicates), 541 distinct byte contents, including 41 unique PowerPoint documents and one six-page audit PDF. All 41 unique PPTX slide XML and notes were extracted, covering 595 physical slides. All 41 decks were successfully statically rendered; hidden slides were also rendered in private QA copies. Key before/after sequences were inspected visually; the remainder received structural/text extraction and static-render checks, not a claimed exhaustive manual perceptual review. Archived reveal-state records were consulted; desktop animation playback was not newly tested. Text/code/configuration and image/archive metadata were checked. Duplicate archive bytes were expanded once, not counted as independently reviewed replicas. No decode/open failures were recorded. The inventory includes earlier instructional references only for private provenance; they are not redistributable.
 
-The review is retrospective. No original deck or direct reproduction is included; independent reviewers cannot recheck private artifacts from this repository. The anonymous snapshots are evidence locators for the maintainer, not publicly accessible research data. See [casebook](casebook.md) for the actual evidence-to-rule reasoning.
+The review is retrospective. The 15 source-derived redacted archival copies are downloadable from the [deck catalog](decks/README.md); the remaining 26 decks are inventory-only. No raw private source deck is distributed. Independent reviewers can inspect the published structure but not recover omitted evidence. See [casebook](casebook.md) for the actual evidence-to-rule reasoning.
 
 ### Distinct content by file type
 
@@ -93,3 +93,6 @@ The review is retrospective. No original deck or direct reproduction is included
 | .docx | 1 |
 | .example | 1 |
 | .pdf | 1 |
+
+
+**Public native archive / 公開原生檔案：** [15 full anonymized source-derived PPTX / 15 份完整匿名簡報](decks/README.md). Others remain inventory-only; no raw private deck.

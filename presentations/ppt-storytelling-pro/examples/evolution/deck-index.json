@@ -1,0 +1,534 @@
+{
+  "release_version": "1.0.0",
+  "scope": {
+    "private_unique_decks": 41,
+    "public_full_snapshots": 15,
+    "private_inventory_only": 26,
+    "public_physical_slides": 242
+  },
+  "decks": [
+    {
+      "id": "G05",
+      "path": "decks/G05.pptx",
+      "physical_slides": 16,
+      "zoom_objects": 0,
+      "timing_slides": 0,
+      "hidden_slides": 0,
+      "source_media_count": 0,
+      "title": "Technical-module baseline",
+      "title_zh_tw": "技術模組初稿",
+      "sha256": "39afe801bc3c4f24074e0d02d6369ef248c564a2058c50cb1c667ba32be07c8b",
+      "source_derived": true,
+      "source_slide_order_preserved": true,
+      "source_shape_ids_exact": true,
+      "source_timing_xml_exact": true,
+      "source_zoom_type_sequence_preserved": true,
+      "original_media_bytes_retained": 0,
+      "redaction": "Names, identifying data and source media removed/replaced; native object positions, order and intentional errors retained where compatible with redaction. Notes scrubbed."
+    },
+    {
+      "id": "G06",
+      "path": "decks/G06.pptx",
+      "physical_slides": 12,
+      "zoom_objects": 4,
+      "timing_slides": 2,
+      "hidden_slides": 4,
+      "source_media_count": 5,
+      "title": "End-hub navigation baseline",
+      "title_zh_tw": "尾端樞紐初稿",
+      "sha256": "02652ebc2a9b7dafbe9bb7517d1c173469b4232df5675203040a17245997d061",
+      "source_derived": true,
+      "source_slide_order_preserved": true,
+      "source_shape_ids_exact": true,
+      "source_timing_xml_exact": true,
+      "source_zoom_type_sequence_preserved": true,
+      "original_media_bytes_retained": 0,
+      "redaction": "Names, identifying data and source media removed/replaced; native object positions, order and intentional errors retained where compatible with redaction. Notes scrubbed."
+    },
+    {
+      "id": "G07",
+      "path": "decks/G07.pptx",
+      "physical_slides": 12,
+      "zoom_objects": 5,
+      "timing_slides": 2,
+      "hidden_slides": 0,
+      "source_media_count": 6,
+      "title": "Front-hub iteration",
+      "title_zh_tw": "前置樞紐修正",
+      "sha256": "47492c13fa2460ab42e0f3b10e094965df4df5c005f175a655796e955fe0dd86",
+      "source_derived": true,
+      "source_slide_order_preserved": true,
+      "source_shape_ids_exact": true,
+      "source_timing_xml_exact": true,
+      "source_zoom_type_sequence_preserved": true,
+      "original_media_bytes_retained": 0,
+      "redaction": "Names, identifying data and source media removed/replaced; native object positions, order and intentional errors retained where compatible with redaction. Notes scrubbed."
+    },
+    {
+      "id": "G10",
+      "path": "decks/G10.pptx",
+      "physical_slides": 16,
+      "zoom_objects": 16,
+      "timing_slides": 10,
+      "hidden_slides": 0,
+      "source_media_count": 11,
+      "title": "Pre-QA draft",
+      "title_zh_tw": "QA 前初稿",
+      "sha256": "337866034e9e9b9e4a41f866b773fc161678a4dfcb460849eaf54a4f306d05c3",
+      "source_derived": true,
+      "source_slide_order_preserved": true,
+      "source_shape_ids_exact": true,
+      "source_timing_xml_exact": true,
+      "source_zoom_type_sequence_preserved": true,
+      "original_media_bytes_retained": 0,
+      "redaction": "Names, identifying data and source media removed/replaced; native object positions, order and intentional errors retained where compatible with redaction. Notes scrubbed."
+    },
+    {
+      "id": "G11",
+      "path": "decks/G11.pptx",
+      "physical_slides": 16,
+      "zoom_objects": 16,
+      "timing_slides": 10,
+      "hidden_slides": 0,
+      "source_media_count": 13,
+      "title": "QA correction snapshot",
+      "title_zh_tw": "QA 修正版",
+      "sha256": "a8ce12a6505a811ff74824dc43c68bc68e77b547dad799d0cb952a207c127af6",
+      "source_derived": true,
+      "source_slide_order_preserved": true,
+      "source_shape_ids_exact": true,
+      "source_timing_xml_exact": true,
+      "source_zoom_type_sequence_preserved": true,
+      "original_media_bytes_retained": 0,
+      "redaction": "Names, identifying data and source media removed/replaced; native object positions, order and intentional errors retained where compatible with redaction. Notes scrubbed."
+    },
+    {
+      "id": "G12",
+      "path": "decks/G12.pptx",
+      "physical_slides": 8,
+      "zoom_objects": 0,
+      "timing_slides": 7,
+      "hidden_slides": 0,
+      "source_media_count": 10,
+      "title": "Compact linear branch",
+      "title_zh_tw": "短講線性分支",
+      "sha256": "5978631ff0b6c9c4796ed6f8e16899ba6ae1859a0147c44a4928ebd28ab5a15f",
+      "source_derived": true,
+      "source_slide_order_preserved": true,
+      "source_shape_ids_exact": true,
+      "source_timing_xml_exact": true,
+      "source_zoom_type_sequence_preserved": true,
+      "original_media_bytes_retained": 0,
+      "redaction": "Names, identifying data and source media removed/replaced; native object positions, order and intentional errors retained where compatible with redaction. Notes scrubbed."
+    },
+    {
+      "id": "G13",
+      "path": "decks/G13.pptx",
+      "physical_slides": 25,
+      "zoom_objects": 11,
+      "timing_slides": 5,
+      "hidden_slides": 6,
+      "source_media_count": 26,
+      "title": "Visual explanation branch",
+      "title_zh_tw": "視覺解說分支",
+      "sha256": "2650df636efe17d7325d20522b19885878d69f6e5cbc177797ff6f0911a0dcfd",
+      "source_derived": true,
+      "source_slide_order_preserved": true,
+      "source_shape_ids_exact": true,
+      "source_timing_xml_exact": true,
+      "source_zoom_type_sequence_preserved": true,
+      "original_media_bytes_retained": 0,
+      "redaction": "Names, identifying data and source media removed/replaced; native object positions, order and intentional errors retained where compatible with redaction. Notes scrubbed."
+    },
+    {
+      "id": "G21",
+      "path": "decks/G21.pptx",
+      "physical_slides": 30,
+      "zoom_objects": 17,
+      "timing_slides": 7,
+      "hidden_slides": 0,
+      "source_media_count": 28,
+      "title": "Before human supervision",
+      "title_zh_tw": "人工監修前",
+      "sha256": "b6c1e078ade4c50732deb6e4446b02f01e680afc3058d2833fdc0fe87877152a",
+      "source_derived": true,
+      "source_slide_order_preserved": true,
+      "source_shape_ids_exact": true,
+      "source_timing_xml_exact": true,
+      "source_zoom_type_sequence_preserved": true,
+      "original_media_bytes_retained": 0,
+      "redaction": "Names, identifying data and source media removed/replaced; native object positions, order and intentional errors retained where compatible with redaction. Notes scrubbed."
+    },
+    {
+      "id": "G22",
+      "path": "decks/G22.pptx",
+      "physical_slides": 31,
+      "zoom_objects": 17,
+      "timing_slides": 7,
+      "hidden_slides": 0,
+      "source_media_count": 32,
+      "title": "Human-supervised snapshot",
+      "title_zh_tw": "人工監修後",
+      "sha256": "b68194efd5fd5d7461b66863689ea886eebb076d1b7319f02e57b5692cbc31c9",
+      "source_derived": true,
+      "source_slide_order_preserved": true,
+      "source_shape_ids_exact": true,
+      "source_timing_xml_exact": true,
+      "source_zoom_type_sequence_preserved": true,
+      "original_media_bytes_retained": 0,
+      "redaction": "Names, identifying data and source media removed/replaced; native object positions, order and intentional errors retained where compatible with redaction. Notes scrubbed."
+    },
+    {
+      "id": "G23",
+      "path": "decks/G23.pptx",
+      "physical_slides": 31,
+      "zoom_objects": 17,
+      "timing_slides": 7,
+      "hidden_slides": 0,
+      "source_media_count": 32,
+      "title": "Narrow numbering correction",
+      "title_zh_tw": "頁碼窄幅修正版",
+      "sha256": "6ce1b62d4c78e3b992f867caaeecd281f24bd5f5504f1c3f17c86cbe2adf950b",
+      "source_derived": true,
+      "source_slide_order_preserved": true,
+      "source_shape_ids_exact": true,
+      "source_timing_xml_exact": true,
+      "source_zoom_type_sequence_preserved": true,
+      "original_media_bytes_retained": 0,
+      "redaction": "Names, identifying data and source media removed/replaced; native object positions, order and intentional errors retained where compatible with redaction. Notes scrubbed."
+    },
+    {
+      "id": "L08",
+      "path": "decks/L08.pptx",
+      "physical_slides": 6,
+      "zoom_objects": 0,
+      "timing_slides": 0,
+      "hidden_slides": 0,
+      "source_media_count": 0,
+      "title": "Deliberate broken footer fixture",
+      "title_zh_tw": "刻意注入頁碼錯誤的測試檔",
+      "sha256": "99811d725d5f43a8e29c2f6e4d347e540e0307f8ad5df69f179348ebc31160ea",
+      "source_derived": true,
+      "source_slide_order_preserved": true,
+      "source_shape_ids_exact": true,
+      "source_timing_xml_exact": true,
+      "source_zoom_type_sequence_preserved": true,
+      "original_media_bytes_retained": 0,
+      "redaction": "Names, identifying data and source media removed/replaced; native object positions, order and intentional errors retained where compatible with redaction. Notes scrubbed."
+    },
+    {
+      "id": "L09",
+      "path": "decks/L09.pptx",
+      "physical_slides": 6,
+      "zoom_objects": 0,
+      "timing_slides": 0,
+      "hidden_slides": 0,
+      "source_media_count": 0,
+      "title": "Corrected footer fixture",
+      "title_zh_tw": "頁碼修復測試檔",
+      "sha256": "559947b09f4cf775c38862f809e69bc95daf4b9496eb8516ff0daf5bfc8471b8",
+      "source_derived": true,
+      "source_slide_order_preserved": true,
+      "source_shape_ids_exact": true,
+      "source_timing_xml_exact": true,
+      "source_zoom_type_sequence_preserved": true,
+      "original_media_bytes_retained": 0,
+      "redaction": "Names, identifying data and source media removed/replaced; native object positions, order and intentional errors retained where compatible with redaction. Notes scrubbed."
+    },
+    {
+      "id": "P01",
+      "path": "decks/P01.pptx",
+      "physical_slides": 13,
+      "zoom_objects": 3,
+      "timing_slides": 0,
+      "hidden_slides": 0,
+      "source_media_count": 3,
+      "title": "Long product proposal",
+      "title_zh_tw": "長篇提案初稿",
+      "sha256": "1a0c4dfe59b4f2d2322f5efa4d186cc47b647b39e8e8bfe1e2536c68ede70c68",
+      "source_derived": true,
+      "source_slide_order_preserved": true,
+      "source_shape_ids_exact": true,
+      "source_timing_xml_exact": true,
+      "source_zoom_type_sequence_preserved": true,
+      "original_media_bytes_retained": 0,
+      "redaction": "Names, identifying data and source media removed/replaced; native object positions, order and intentional errors retained where compatible with redaction. Notes scrubbed."
+    },
+    {
+      "id": "P02",
+      "path": "decks/P02.pptx",
+      "physical_slides": 10,
+      "zoom_objects": 6,
+      "timing_slides": 0,
+      "hidden_slides": 0,
+      "source_media_count": 3,
+      "title": "First multi-depth proposal",
+      "title_zh_tw": "首次多深度提案",
+      "sha256": "b293410f51ded7ecc068660bbe80af37ab75a7e5d096707209c37b88b24f6b89",
+      "source_derived": true,
+      "source_slide_order_preserved": true,
+      "source_shape_ids_exact": true,
+      "source_timing_xml_exact": true,
+      "source_zoom_type_sequence_preserved": true,
+      "original_media_bytes_retained": 0,
+      "redaction": "Names, identifying data and source media removed/replaced; native object positions, order and intentional errors retained where compatible with redaction. Notes scrubbed."
+    },
+    {
+      "id": "P03",
+      "path": "decks/P03.pptx",
+      "physical_slides": 10,
+      "zoom_objects": 6,
+      "timing_slides": 0,
+      "hidden_slides": 0,
+      "source_media_count": 3,
+      "title": "Revised multi-depth proposal",
+      "title_zh_tw": "多深度提案修正版",
+      "sha256": "939a6f330e103a788d2391a8fabf261db5d1512430cffd62c4ee61e7c7fd2a5b",
+      "source_derived": true,
+      "source_slide_order_preserved": true,
+      "source_shape_ids_exact": true,
+      "source_timing_xml_exact": true,
+      "source_zoom_type_sequence_preserved": true,
+      "original_media_bytes_retained": 0,
+      "redaction": "Names, identifying data and source media removed/replaced; native object positions, order and intentional errors retained where compatible with redaction. Notes scrubbed."
+    }
+  ],
+  "cases": [
+    {
+      "id": "E01",
+      "before": [
+        {
+          "deck": "G21",
+          "pages": "8"
+        }
+      ],
+      "after": [
+        {
+          "deck": "G22",
+          "pages": "8"
+        }
+      ],
+      "comparison_kind": "human-supervised comparison"
+    },
+    {
+      "id": "E02",
+      "before": [
+        {
+          "deck": "G10",
+          "pages": "7"
+        }
+      ],
+      "after": [
+        {
+          "deck": "G11",
+          "pages": "7"
+        },
+        {
+          "deck": "G22",
+          "pages": "8–9"
+        }
+      ],
+      "comparison_kind": "documented agent QA and final snapshot"
+    },
+    {
+      "id": "E03",
+      "before": [
+        {
+          "deck": "G21",
+          "pages": "10"
+        }
+      ],
+      "after": [
+        {
+          "deck": "G22",
+          "pages": "10"
+        }
+      ],
+      "comparison_kind": "human-supervised comparison"
+    },
+    {
+      "id": "E04",
+      "before": [
+        {
+          "deck": "G05",
+          "pages": "5–9"
+        }
+      ],
+      "after": [
+        {
+          "deck": "G22",
+          "pages": "11–14, 22–24"
+        }
+      ],
+      "comparison_kind": "comparative baseline; inferred principle, not same-slide edit"
+    },
+    {
+      "id": "E05",
+      "before": [
+        {
+          "deck": "G21",
+          "pages": "19"
+        }
+      ],
+      "after": [
+        {
+          "deck": "G22",
+          "pages": "19"
+        }
+      ],
+      "comparison_kind": "human-supervised comparison"
+    },
+    {
+      "id": "E06",
+      "before": [
+        {
+          "deck": "G10",
+          "pages": "9"
+        }
+      ],
+      "after": [
+        {
+          "deck": "G11",
+          "pages": "9"
+        },
+        {
+          "deck": "G22",
+          "pages": "13–14"
+        }
+      ],
+      "comparison_kind": "documented agent QA"
+    },
+    {
+      "id": "E07",
+      "before": [
+        {
+          "deck": "G10",
+          "pages": "12–15"
+        }
+      ],
+      "after": [
+        {
+          "deck": "G11",
+          "pages": "12–15"
+        },
+        {
+          "deck": "G13",
+          "pages": "12–16"
+        },
+        {
+          "deck": "G22",
+          "pages": "18–25"
+        }
+      ],
+      "comparison_kind": "QA and comparative structure; not an isolated causal edit"
+    },
+    {
+      "id": "E08",
+      "before": [
+        {
+          "deck": "G06",
+          "pages": "2–8"
+        }
+      ],
+      "after": [
+        {
+          "deck": "G07",
+          "pages": "3"
+        },
+        {
+          "deck": "G11",
+          "pages": "3, 6, 8, 11"
+        },
+        {
+          "deck": "G22",
+          "pages": "4–7"
+        }
+      ],
+      "comparison_kind": "documented navigation iteration"
+    },
+    {
+      "id": "E09",
+      "before": [
+        {
+          "deck": "P01",
+          "pages": "1–13"
+        }
+      ],
+      "after": [
+        {
+          "deck": "P02",
+          "pages": "1–10"
+        },
+        {
+          "deck": "P03",
+          "pages": "1–10"
+        }
+      ],
+      "comparison_kind": "documented product feedback; anonymized fictional adaptation"
+    },
+    {
+      "id": "E10",
+      "before": [
+        {
+          "deck": "G10",
+          "pages": "15"
+        }
+      ],
+      "after": [
+        {
+          "deck": "G11",
+          "pages": "15"
+        },
+        {
+          "deck": "G22",
+          "pages": "22–25"
+        }
+      ],
+      "comparison_kind": "documented agent QA and final structure"
+    },
+    {
+      "id": "E11",
+      "before": [
+        {
+          "deck": "G22",
+          "pages": "all"
+        },
+        {
+          "deck": "L08",
+          "pages": "2"
+        }
+      ],
+      "after": [
+        {
+          "deck": "G23",
+          "pages": "all"
+        },
+        {
+          "deck": "L09",
+          "pages": "2"
+        }
+      ],
+      "comparison_kind": "historical numbering repair plus separately deliberate fixture"
+    },
+    {
+      "id": "E12",
+      "before": [
+        {
+          "deck": "G12",
+          "pages": "all"
+        }
+      ],
+      "after": [
+        {
+          "deck": "G13",
+          "pages": "all"
+        },
+        {
+          "deck": "G22",
+          "pages": "all"
+        }
+      ],
+      "comparison_kind": "alternative briefs, not wrong/right or direct lineage"
+    }
+  ]
+}

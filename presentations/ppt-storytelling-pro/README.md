@@ -10,13 +10,15 @@ A logic-first Agent Skill for transforming complex ideas into clear, persuasive,
 
 [English guide](guide.md) · [Skill entry](SKILL.md) · [Flagship showcase](examples/product-proposal/README.md) · [Evaluation](evals/benchmark.md)
 
+[Maintenance policy · 版本固定 1.0.0](AGENTS.md)
+
 ## Evolution Showcase — from real review to skill rules
 
 [Explore the evolution](examples/evolution/README.md) · [12-case before/after casebook](examples/evolution/casebook.md) · [Anonymous inventory](examples/evolution/archive-index.md) · [Rule trace](examples/evolution/rule-trace.json)
 
 ![Observable behavior before technical specifications](examples/evolution/visuals/01-function.png)
 
-A retrospective of 41 distinct PowerPoint snapshots, 595 physical slides, 12 evidence-to-rule cases and nine original schematics. Human-supervised comparisons, prior QA and inferred transfer rules are deliberately separated. No private source slides or competition results are published.
+A retrospective of 41 distinct PowerPoint snapshots, 595 physical slides, 12 evidence-to-rule cases and nine original schematics. Human-supervised comparisons, prior QA and inferred transfer rules are deliberately separated. Download 15 full native, anonymized historical decks (242 slides) through the [PPTX archive](examples/evolution/decks/README.md); all twelve cases link to exact pages. Raw private decks and actual competition results are not published.
 
 ## Bilingual workflows and editable examples
 

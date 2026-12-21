@@ -9,6 +9,8 @@ metadata:
 
 **Start by reading one complete guide. 先讀一份完整指南。**
 
+For maintenance, follow [AGENTS.md](AGENTS.md): the official version stays 1.0.0. For real historical errors and corrections, consult the [downloadable evolution archive](examples/evolution/decks/README.md).
+
 [English guide](guide.md) · [繁體中文指南](guide.zh-TW.md)
 
 先決定這頁要讓人看懂什麼，再分配顏色與空間。封面、轉場和樞紐看[實拍雙入口範例](examples/photo-hubs/README.zh-TW.md)。

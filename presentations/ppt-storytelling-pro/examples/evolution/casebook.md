@@ -6,6 +6,10 @@ Twelve concrete failure classes pair archival observations with a transferable r
 
 ## E01 — Meaning before technical dimensions
 
+
+**Download the complete native snapshots / 完整 PPTX：** Earlier / 初稿 [G21](decks/G21.pptx) (p. 8) → Later / 後續 [G22](decks/G22.pptx) (p. 8). (human-supervised comparison.)
+
+
 **Evidence:** G21 p8 → G22 p8; A01 pp2–3. **Provenance:** Human-supervised snapshot comparison.
 
 **Before:** The early frame names input groups and vector dimensions but provides little intuitive meaning.
@@ -21,6 +25,10 @@ Twelve concrete failure classes pair archival observations with a transferable r
 **Verification:** Newcomer describes each input and predicts the next operation; inspect actual screen and script. (manual). Historical observation is not a new independent human test.
 
 ## E02 — Separate model, output and label
+
+
+**Download the complete native snapshots / 完整 PPTX：** Earlier / 初稿 [G10](decks/G10.pptx) (p. 7) → Later / 後續 [G11](decks/G11.pptx) (p. 7), [G22](decks/G22.pptx) (p. 8–9). (documented agent QA and final snapshot.)
+
 
 **Evidence:** G10 p7 → G11 p7; G22 pp8–9; A02. **Provenance:** Documented agent QA repair, reinforced in final snapshot.
 
@@ -38,6 +46,10 @@ Twelve concrete failure classes pair archival observations with a transferable r
 
 ## E03 — Change one condition, not the whole scene
 
+
+**Download the complete native snapshots / 完整 PPTX：** Earlier / 初稿 [G21](decks/G21.pptx) (p. 10) → Later / 後續 [G22](decks/G22.pptx) (p. 10). (human-supervised comparison.)
+
+
 **Evidence:** G21 p10 → G22 p10; A01 pp2–3. **Provenance:** Human-supervised snapshot comparison.
 
 **Before:** Earlier representation comparison uses several simultaneous items and exposes condition change through separate visual cues.
@@ -54,6 +66,10 @@ Twelve concrete failure classes pair archival observations with a transferable r
 
 ## E04 — A sequence may share one title
 
+
+**Download the complete native snapshots / 完整 PPTX：** Earlier / 初稿 [G05](decks/G05.pptx) (p. 5–9) → Later / 後續 [G22](decks/G22.pptx) (p. 11–14, 22–24). (comparative baseline; inferred principle, not same-slide edit.)
+
+
 **Evidence:** G22 pp11–14,22–24; A01 pp1,3–4. **Provenance:** Final snapshot observation; transfer rule inferred.
 
 **Before:** A rigid one-new-title-per-page rule would treat repeated titles as redundant. The early module draft G05 arranges by technical topics.
@@ -69,6 +85,10 @@ Twelve concrete failure classes pair archival observations with a transferable r
 **Verification:** Delete middle state; check prerequisites and whether audience can answer the segment question. (manual + plan concepts). Historical observation is not a new independent human test.
 
 ## E05 — Do not reveal a requested prediction
+
+
+**Download the complete native snapshots / 完整 PPTX：** Earlier / 初稿 [G21](decks/G21.pptx) (p. 19) → Later / 後續 [G22](decks/G22.pptx) (p. 19). (human-supervised comparison.)
+
 
 **Evidence:** G21 p19 → G22 p19; A01 pp2–3; A03. **Provenance:** Human-supervised snapshot comparison plus later review.
 
@@ -88,6 +108,10 @@ The two panels are side by side for reviewer comparison only; in a live predicti
 
 ## E06 — Keep known reference and unknown query separate
 
+
+**Download the complete native snapshots / 完整 PPTX：** Earlier / 初稿 [G10](decks/G10.pptx) (p. 9) → Later / 後續 [G11](decks/G11.pptx) (p. 9), [G22](decks/G22.pptx) (p. 13–14). (documented agent QA.)
+
+
 **Evidence:** G10 p9 → G11 p9; A02. **Provenance:** Documented agent QA repair.
 
 **Before:** The QA records a draft connector that could imply unknown input participates in adaptation.
@@ -103,6 +127,10 @@ The two panels are side by side for reviewer comparison only; in a live predicti
 **Verification:** Trace every input and endpoint; reject a wrong or ambiguous connector even if labels are present. (manual + mechanism structure). Historical observation is not a new independent human test.
 
 ## E07 — An evaluation counterexample is not a causal result
+
+
+**Download the complete native snapshots / 完整 PPTX：** Earlier / 初稿 [G10](decks/G10.pptx) (p. 12–15) → Later / 後續 [G11](decks/G11.pptx) (p. 12–15), [G13](decks/G13.pptx) (p. 12–16), [G22](decks/G22.pptx) (p. 18–25). (QA and comparative structure; not an isolated causal edit.)
+
 
 **Evidence:** G11 pp12–15; G13 pp12–16; G22 pp18–25; A02,A04. **Provenance:** Documented agent QA repair; retained final structure.
 
@@ -120,6 +148,10 @@ The two panels are side by side for reviewer comparison only; in a live predicti
 
 ## E08 — A hub returns understanding, not only position
 
+
+**Download the complete native snapshots / 完整 PPTX：** Earlier / 初稿 [G06](decks/G06.pptx) (p. 2–8) → Later / 後續 [G07](decks/G07.pptx) (p. 3), [G11](decks/G11.pptx) (p. 3, 6, 8, 11), [G22](decks/G22.pptx) (p. 4–7). (documented navigation iteration.)
+
+
 **Evidence:** G06 → G07 p3 → G11 pp3,6,8,11 → G22 pp4–7; A02,A05. **Provenance:** Documented navigation iteration; final snapshot retains principle.
 
 **Before:** Earlier detail was hidden at the end; a later hub marked progress without sufficiently recapping knowledge.
@@ -135,6 +167,10 @@ The two panels are side by side for reviewer comparison only; in a live predicti
 **Verification:** Follow normal and interruption paths; compare each recap with visited evidence. (manual + route structure). Historical observation is not a new independent human test.
 
 ## E09 — A short route must be independently complete
+
+
+**Download the complete native snapshots / 完整 PPTX：** Earlier / 初稿 [P01](decks/P01.pptx) (p. 1–13) → Later / 後續 [P02](decks/P02.pptx) (p. 1–10), [P03](decks/P03.pptx) (p. 1–10). (documented product feedback; anonymized fictional adaptation.)
+
 
 **Evidence:** P01 pp1–7 → P02 pp1–9 → P03; current Fieldwork example; A03. **Provenance:** Documented product showcase feedback; later original example.
 
@@ -152,6 +188,10 @@ The two panels are side by side for reviewer comparison only; in a live predicti
 
 ## E10 — Reveal the evidence before the conclusion
 
+
+**Download the complete native snapshots / 完整 PPTX：** Earlier / 初稿 [G10](decks/G10.pptx) (p. 15) → Later / 後續 [G11](decks/G11.pptx) (p. 15), [G22](decks/G22.pptx) (p. 22–25). (documented agent QA and final structure.)
+
+
 **Evidence:** G10 p15 → G11 p15; G22 pp22–25; A01,A02. **Provenance:** Documented agent QA repair, final snapshot observation.
 
 **Before:** QA found an improvement arrow appearing before its endpoint. A set of simultaneous changes could also invite per-change attribution.
@@ -168,6 +208,10 @@ The two panels are side by side for reviewer comparison only; in a live predicti
 
 ## E11 — Narrow edits must preserve the story
 
+
+**Download the complete native snapshots / 完整 PPTX：** Earlier / 初稿 [G22](decks/G22.pptx) (full deck), [L08](decks/L08.pptx) (p. 2) → Later / 後續 [G23](decks/G23.pptx) (full deck), [L09](decks/L09.pptx) (p. 2). (historical numbering repair plus separately deliberate fixture.)
+
+
 **Evidence:** G22 → G23; A01 pp3,5–6; L08,L09. **Provenance:** Documented numbering repair; later regression fixture.
 
 **Before:** The archive found stale full-deck and section numbering; one note discussed the previous stage after another stage was shown.
@@ -183,6 +227,10 @@ The two panels are side by side for reviewer comparison only; in a live predicti
 **Verification:** Run footer mutation and artifact comparison; visually check dynamic collisions. (manual + literal artifact checks). Historical observation is not a new independent human test.
 
 ## E12 — Same material, different audience priorities
+
+
+**Download the complete native snapshots / 完整 PPTX：** Earlier / 初稿 [G12](decks/G12.pptx) (full deck) → Later / 後續 [G13](decks/G13.pptx) (full deck), [G22](decks/G22.pptx) (full deck). (alternative briefs, not wrong/right or direct lineage.)
+
 
 **Evidence:** G12 → G13 → G22 (branches, not proven direct ancestry); A04,A06; P01–P03. **Provenance:** Explicit briefs and archive comparison; inferred generalization.
 
