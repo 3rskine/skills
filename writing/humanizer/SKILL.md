@@ -46,11 +46,32 @@ Applies to paragraphs, program output and figure text alike.
 
 Self-test: could someone who never saw the work repeat the reason in their own words after one read?
 
-## 6. Checklist before delivering
+## 6. Code and prose explain each other
+
+In a demo notebook, the markdown says what a step does and why, briefly; the code comments carry the detail next to the line it explains.
+
+- Comments are complete sentences, the same as prose (rule 3). No arrow chains or keyword fragments such as 「🐔 → 雞舍 → 農場：通通舉 1」 or 「→ 上層不用動」.
+- Before each logical step, a short block comment says what the step achieves and why it is needed. A line comment explains a cryptic expression in words (`i >> 6` is which integer one level up, `i & 63` is which bit in it).
+- Every test or measurement program gets the same treatment: what case it checks and why that case matters.
+- An analogy stays only if it explains the mechanism directly. If the reader has to translate the analogy back to the mechanism, drop it and use the plain name.
+
+## 7. Explain a mechanism in the order the reader needs
+
+Applies to on-screen text and to answering the user's questions about code alike.
+
+1. **Purpose first**: say what the piece is for and who uses it ("lowest_bit is a tool: given a 64-bit state line, it returns where the lowest 1 is; deleteQ calls it three times") before any internals. Without a purpose the steps have nowhere to land.
+2. **Concrete numbers, not letters**: walk one real example (100 號 → t = 0, w = 1, l = 36). Introduce a letter only after the example and only with its meaning. Never leave 第 i 位 undefined.
+3. **Include a contrast case**: put a second item in the example that the mechanism must skip or reject (5000 號 skipped in step 1), so the reader sees the rule work instead of being told it.
+4. **Answer the actual sticking point**: find which link the reader cannot connect (how a tool plugs into the bigger flow, why 0x3 not 0x2) and explain that link; do not re-explain the parts they already have.
+5. **Align code and prose**: show the whole block once, mark steps (①②③) in its comments, and walk the example in the same order.
+6. **If it still fails, change the approach**, not the wording: switch to a simpler method or a different picture instead of restating the same explanation.
+
+## 8. Checklist before delivering
 
 1. Who reads this? Remove anything meant for the presenter or operator.
 2. Any "你", chatty verbs, or "我們" where a neutral phrasing works?
 3. Any clipped fragment that should be a full condition → consequence sentence?
 4. Is every claim at its true strength (contrast, 即使, 可能)?
 5. Can someone who did not take part understand the point without inferring it? Conclusion and cause before evidence?
-6. Typos and homophones (放部下 → 放不下, 名面上 → 名義上).
+6. Does each mechanism start with its purpose, walk a concrete example with a contrast case, and line up with the code?
+7. Typos and homophones (放部下 → 放不下, 名面上 → 名義上).
