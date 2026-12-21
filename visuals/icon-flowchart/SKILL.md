@@ -2,13 +2,17 @@
 name: icon-flowchart
 description: Design, redraw or review standalone architecture diagrams, data flows, decision paths, recovery and metric diagrams for websites, READMEs, papers, Word or slides. Produce editable SVG and PNG. 製作或重畫獨立架構圖、流程圖、系統拓樸、分支、回復與雙指標圖解。使用者說 icon、/icon 或 icon-flowchart 時適用。
 metadata:
-  version: '1.3.1'
+  version: '1.4.0'
 ---
 # Icon Flowchart · 架構圖與流程圖
 
 **Open the guide before drawing. Use one edition. 先讀一份完整指南再製圖。**
 
 [English guide](guide.md) · [繁體中文指南](guide.zh-TW.md)
+
+先讓人看出分支和先後。圖示用來辨認角色，縮小後仍要能沿箭頭走完例外路徑。
+
+Prioritize branches and sequence. Use icons to identify actors. Readers must be able to trace the exception at reduced size.
 
 Follow the requested output language, otherwise match the user. Read the chosen guide and open its closest **rendered image** and source JSON before drafting. For bilingual output keep one graph with two sets of labels. Preserve every direction, actor, number, unit and condition. Reflow and inspect each export separately.
 

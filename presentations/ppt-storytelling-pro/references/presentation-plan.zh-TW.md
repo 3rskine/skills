@@ -2,6 +2,8 @@
 
 # Presentation Plan v5 共用計畫
 
+單頁 Zoom 的 anchors 可指定 slide_target 直達同章內的證據頁。省略時採章節首頁。整節 Zoom 必須從首頁開始並涵蓋完整章節。
+
 單一路徑、每頁一個狀態和一組證據的短講，可用 [Briefing](../scripts/briefing.py) 直接產生 v5。參考[三筆實例](../examples/seats/author.py)。每筆要有標題以外的原文證據、PPTX 裡真實的物件名稱、來源、限制、講稿和複測。示例要在投影片上標明。沒有根據的依賴留空。複雜需求直接使用完整格式。
 
 [起始檔](../templates/presentation-plan.zh-TW.json)是可驗證的短課程。[教學案例](../examples/lesson/plan.zh-TW.json)與[分層決策](../examples/product-proposal/plan.zh-TW.json)示範不同路徑。範例內容、ID 和時間一律改為本案資料。計畫說明預計怎麼做，實檔要另驗。驗證器使用 Python 3.10 以上標準函式庫。

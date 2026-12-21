@@ -2,6 +2,14 @@
 
 # Can the reader trace one real case?
 
+## Start with the reader's task
+
+State the one fact or decision that should register first. Study a transferable choice such as a shared baseline, whitespace, type contrast or color role. Recompose with your own material and record the source and tradeoff. Never paste a designer's finished page as the background. Use photos for context, charts for verification and explicit labels for generated illustrations.
+
+Lay out the content without decoration first. Use a consistent grid, type hierarchy and spacing. Reserve each accent for one meaning and back it up with words or shape. Compare two compositions of the hardest page at equal width, at thumbnail size, in grayscale and at delivery size. If decoration wins the first glance or removing an image helps, reduce or remove it. Keep rejected variants outside the published package.
+
+**Trace before styling.** Use small icons from one family to identify actors. Label the input, decision, exclusive outcomes and recovery in order. Tint only the decision when it needs emphasis. Isometric views can clarify physical placement or wiring. Prefer a simple line diagram when removing equipment detail preserves the sequence. Cover the icons and identify the owner, threshold, equality case and next action.
+
 Deliver the requested format. For standalone work, the default files are an editable SVG, a high-resolution PNG and a reproducible source. Keep output in a work folder. If asked to review, report findings without changing the file.
 
 **Assign ownership before drawing.** When several recipients need an unchanged object, branch from the originator of that version unless the source specifies forwarding, approval or transformation. This denotes logical flow. Leave physical deployment unspecified when unknown. Never route through the closest box for convenience. Test just before, on and just after each boundary. Preserve the trigger, object ID and end state. For a custom drawing attach data-node and data-flow as in [SVG route checks](references/advanced.md), then run python scripts/check_routes.py file.svg.

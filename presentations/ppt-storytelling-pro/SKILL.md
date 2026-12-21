@@ -2,7 +2,7 @@
 name: ppt-storytelling-pro
 description: Plan, create, audit and improve editable PowerPoint presentations, evidence-based stories, short briefings, teaching decks, speaker notes and interactive Zoom routes. 規劃、製作、修改、重建及驗收 PPTX 簡報、提案、課程、研究說明、講稿及互動導覽。
 metadata:
-  version: '1.3.0'
+  version: '1.4.0'
   methodology: Logic-First Presentation (LFP)
 ---
 # PPT Storytelling Pro · 簡報敘事與製作
@@ -10,6 +10,10 @@ metadata:
 **Start by reading one complete guide. 先讀一份完整指南。**
 
 [English guide](guide.md) · [繁體中文指南](guide.zh-TW.md)
+
+先決定這頁要讓人看懂什麼，再分配顏色與空間。封面、轉場和樞紐看[實拍雙入口範例](examples/photo-hubs/README.zh-TW.md)。
+
+Choose the first thing the audience must understand. Assign color and space accordingly. See the [photo cover, chapter tabs and two working hubs](examples/photo-hubs/README.md).
 
 Follow the requested delivery language, otherwise match the user. For bilingual work preserve facts, decision, objects and routes. Reshape lines and rehearse each language independently. Use the relevant layers for story-only, review and local edits.
 

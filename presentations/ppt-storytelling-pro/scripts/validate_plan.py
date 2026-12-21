@@ -112,7 +112,11 @@ def validate(p):
             elif pages[e['to']]['role']=='optional' and pages[e['from']]['role']!='hub': req(pages[e['from']]['chapter']==pages[e['to']]['chapter'],'OPTIONAL_OUTSIDE_SECTION',k)
         for k,h in hubs.items():
             for a in h['anchors']:
-                target=chapters[a['chapter']]['entry']; kind={'slide':'slide_zoom','section':'section_zoom','summary':'summary_zoom','link':'link'}[h['zoom']]
+                chapter=chapters[a['chapter']]
+                target=a.get('slide_target',chapter['entry'])
+                if 'slide_target' in a:
+                    req(h['zoom']=='slide' and target in chapter['pages'],'HUB_SLIDE_TARGET',k)
+                kind={'slide':'slide_zoom','section':'section_zoom','summary':'summary_zoom','link':'link'}[h['zoom']]
                 req(any(e['from']==h['page'] and e['to']==target and e['kind']==kind for e in edges.values()),'HUB_NAVIGATION',k+':'+target)
         visited_all=set(); visit_ids=set(); complete=0
         for rid,r in routes.items():

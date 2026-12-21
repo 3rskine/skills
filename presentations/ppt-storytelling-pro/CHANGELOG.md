@@ -2,6 +2,11 @@
 
 # Changelog
 
+## 1.4.0 — Photographic cover and chapter navigation
+
+- Added a 14-slide [pilot proposal](examples/photo-hubs/README.md) with single-slide and section returns.
+- Quick anchors may name an evidence slide inside their chapter. Tests reject cross-chapter targets. The guides cover accent roles, reading order and backdrop selection.
+
 ## 1.3.0 — Targets and categories
 
 - Record a fixed cohort in v5, check its upper bound and compare editions. Native slide inspection now flags goal ticks entering category bars.

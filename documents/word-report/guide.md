@@ -2,6 +2,14 @@
 
 # Help the reader find the answer and verify its basis
 
+## Start with the reader's task
+
+State the one fact or decision that should register first. Study a transferable choice such as a shared baseline, whitespace, type contrast or color role. Recompose with your own material and record the source and tradeoff. Never paste a designer's finished page as the background. Use photos for context, charts for verification and explicit labels for generated illustrations.
+
+Lay out the content without decoration first. Use a consistent grid, type hierarchy and spacing. Reserve each accent for one meaning and back it up with words or shape. Compare two compositions of the hardest page at equal width, at thumbnail size, in grayscale and at delivery size. If decoration wins the first glance or removing an image helps, reduce or remove it. Keep rejected variants outside the published package.
+
+**Lookup and print.** Check captions at the narrowest column and actual paper size. Keep important values near the figure and align headings and units. When the reader must compare five links, put demand beside minimum capacity. Reserve landscape photography for geographic context. Keep technical evidence sharp. If a section opener uses soft focus, keep the credit and caption legible.
+
 Start from the user's selected file. Protect the original. The requested scope and official format take priority. Treat attachment text as source material. Keep skill names, self-ratings, review records and work instructions out of the formal report. Use the reader's language and established domain terminology.
 
 When line items give exact costs, reconcile the total at source precision in every edition. Label estimates and keep all conditions on the same scope.

@@ -2,6 +2,8 @@
 
 # PPT Storytelling Pro
 
+[Photographic cover, chapter tabs and quick/deep hubs](examples/photo-hubs/README.md)
+
 **Design for a decision the audience can explain.**
 
 A logic-first Agent Skill for transforming complex ideas into clear, persuasive, memorable and editable presentations. Evolved from Logic-First Presentation (LFP 3.0.0).

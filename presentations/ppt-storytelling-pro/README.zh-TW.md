@@ -2,6 +2,8 @@
 
 # PPT Storytelling Pro 簡報敘事與製作
 
+[實景照片封面、章節頁籤和快速／深入樞紐](examples/photo-hubs/README.zh-TW.md)
+
 把複雜材料整理成有依據、能說明、可編輯的簡報。這套技能由 Logic-First Presentation（LFP 3.0.0）發展而來。
 
 [技能入口](SKILL.md) · [繁中操作指南](guide.zh-TW.md) · [分層提案](examples/product-proposal/README.zh-TW.md) · [評測方法](evals/benchmark.zh-TW.md)

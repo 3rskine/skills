@@ -17,6 +17,7 @@ from presenter_playbook import render, render_file
 from validate_plan import validate
 
 CASES = {
+    'photo-hubs': (14, {'30s': 27, '2min': 111, '5min': 261}),
     'seats': (3, {'brief': 55}),
     'coast': (4, {'brief': 90}),
     'lesson': (6, {'lesson': 79}),
@@ -80,12 +81,13 @@ def test_speaking(folder, plan_path, plan, deck, scan, zh, times):
 
 
 def check():
+    files = dict(STEMS, **{'photo-hubs': 'Fieldwork'})
     for name, (n, times) in CASES.items():
         folder = ROOT / 'examples' / name
         baseline = None
         for zh in (False, True):
-            ext = ('.zh-TW' if zh else '') if name in STEMS else ('' if zh else '.en')
-            deck = folder / (STEMS.get(name, name) + ext + '.pptx')
+            ext = ('.zh-TW' if zh else '') if name in files else ('' if zh else '.en')
+            deck = folder / (files.get(name, name) + ext + '.pptx')
             plan_path = folder / ('plan' + ext + '.json')
             plan = data(plan_path) if times else None
             audit = inspect_deck(deck, bool(plan), plan=plan)
@@ -93,6 +95,11 @@ def check():
                     and not audit['issues']), (deck.name, audit['issues'])
             if times:
                 test_speaking(folder, plan_path, plan, deck, audit, zh, times)
+            if name == 'photo-hubs':
+                assert [(e['from'], e['to'], e['return_attr']) for e in audit['zooms']] == [(2, [5], '1'), (2, [8], '1'), (2, [11], '1'), (3, [4,5,6], '1'), (3, [7,8,9], '1'), (3, [10,11,12,13], '1')]
+                bad = data(plan_path)
+                bad['hubs'][0]['anchors'][0]['slide_target'] = 'S08'
+                assert 'HUB_SLIDE_TARGET' in str(validate(bad)['issues'])
             signature = (contract(plan) if plan else None, marks(deck, n, zh), audit['zooms'],
                          [(p['slide_id'], p['hidden'], p['click_groups']) for p in audit['pages']])
             if zh:
@@ -106,7 +113,7 @@ def check():
                 baseline, english = signature, deck
         print('PASS', name, n, 'slides per language, notes, native marks and physical IDs,',
               str(times) if times else 'design workshop without a timed route')
-    print('PASS 6 pairs, 68 slides. Check translation, clipping and live navigation separately.')
+    print('PASS 7 pairs, 96 slides. Check translation, clipping and live navigation separately.')
 
 
 if __name__ == '__main__':

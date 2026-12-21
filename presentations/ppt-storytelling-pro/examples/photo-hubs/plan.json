@@ -1,0 +1,1983 @@
+{
+  "version": 5,
+  "brief": {
+    "audience": "Product, engineering and operations leads in a short review",
+    "intent": "Authorize a bounded experiment",
+    "scope": "Independently authored fictional field-service SaaS; all figures synthetic",
+    "takeaway": "Approve an experiment on asset-tag scanning, not a permanent rollout.",
+    "strategy": "Decision-first with opportunity, feasibility and validation branches",
+    "acceptance": "State authorization, opportunity, cost, evaluation window, downside protection and next action."
+  },
+  "concepts": [
+    "work order",
+    "on-time closeout",
+    "test",
+    "guardrails"
+  ],
+  "known_concepts": [
+    "work order"
+  ],
+  "contract": {
+    "required_claims": [
+      "ask",
+      "value",
+      "cost",
+      "validation",
+      "safety"
+    ],
+    "required_evidence": [],
+    "opening_claims": [
+      "ask",
+      "value",
+      "cost",
+      "validation",
+      "safety"
+    ],
+    "closing_claims": [
+      "ask"
+    ]
+  },
+  "claims": [
+    {
+      "id": "ask",
+      "statement": "Approve the asset-scan pilot by Friday for the next cycle",
+      "evidence": [
+        "E04"
+      ],
+      "boundary": "Experiment only, not permanent rollout",
+      "parent": null
+    },
+    {
+      "id": "value",
+      "statement": "42% of eligible work orders close correctly within 24 hours",
+      "evidence": [
+        "E01"
+      ],
+      "boundary": "Case figure, not live; no causal attribution",
+      "parent": "ask"
+    },
+    {
+      "id": "cost",
+      "statement": "Planning estimate: four engineering days; confirm before scheduling",
+      "evidence": [
+        "E05"
+      ],
+      "boundary": "Reconfirm scope and schedule",
+      "parent": "ask"
+    },
+    {
+      "id": "validation",
+      "statement": "Random assignment 50/50; 21-day enrollment, 24-hour follow-up, day-22 readout",
+      "evidence": [
+        "E10"
+      ],
+      "boundary": "Proposed, eligible traffic/measurement to verify",
+      "parent": "ask"
+    },
+    {
+      "id": "safety",
+      "statement": "Expand only if credible lift and quality guardrails pass",
+      "evidence": [
+        "E12"
+      ],
+      "boundary": "Pre-agree policy and stop if unsafe",
+      "parent": "ask"
+    },
+    {
+      "id": "funnel",
+      "statement": "Fictional 76% to 54% transition identifies candidate bottleneck",
+      "evidence": [
+        "E02",
+        "E03"
+      ],
+      "boundary": "Candidate, not proven cause",
+      "parent": "value"
+    },
+    {
+      "id": "upside",
+      "statement": "8 pp full-rollout scenario implies 768 more correct on-time closeouts per four weeks",
+      "evidence": [
+        "E06",
+        "E08",
+        "E09"
+      ],
+      "boundary": "Conditional four-week full-rollout scenario; not forecast",
+      "parent": "value"
+    },
+    {
+      "id": "scope",
+      "statement": "Replace typing with tag lookup; confirm asset and retain manual fallback",
+      "evidence": [
+        "E04",
+        "E05"
+      ],
+      "boundary": "Mock-up, planning assumption; scope confirmation required",
+      "parent": "cost"
+    },
+    {
+      "id": "diagnostics",
+      "statement": "Primary, diagnostic and quality guardrail metrics separate outcome from friction and harm",
+      "evidence": [
+        "E11"
+      ],
+      "boundary": "Agree denominator and thresholds before launch",
+      "parent": "validation"
+    },
+    {
+      "id": "policy",
+      "statement": "Expand, revise/extend or stop/rollback under pre-agreed rules",
+      "evidence": [
+        "E08",
+        "E12"
+      ],
+      "boundary": "Proposed policy, not results",
+      "parent": "safety"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E01",
+      "kind": "illustration",
+      "source": "Original synthetic Fieldwork case; no external data",
+      "scope": "Eligible maintenance work orders; correct closeout within 24 hours",
+      "boundary": "Assumed historical cohort, no actual observations",
+      "statement": "Synthetic baseline: 42% correct within 24 hours"
+    },
+    {
+      "id": "E02",
+      "kind": "illustration",
+      "source": "Original synthetic Fieldwork case; no external data",
+      "scope": "Eligible maintenance work orders; correct closeout within 24 hours",
+      "boundary": "Same pool of eligible orders",
+      "statement": "Synthetic funnel: 91%, 76%, 54% reach open, asset entry and review"
+    },
+    {
+      "id": "E03",
+      "kind": "estimate",
+      "source": "Original synthetic Fieldwork case; no external data",
+      "scope": "Eligible maintenance work orders; correct closeout within 24 hours",
+      "boundary": "76 − 54; association only",
+      "statement": "22 pp drop between entry and review"
+    },
+    {
+      "id": "E04",
+      "kind": "design",
+      "source": "Original synthetic Fieldwork case; no external data",
+      "scope": "Eligible maintenance work orders; correct closeout within 24 hours",
+      "boundary": "Design proposal; technician confirms and can enter manually",
+      "statement": "Tag scan retrieves asset ID and location"
+    },
+    {
+      "id": "E05",
+      "kind": "estimate",
+      "source": "Original synthetic Fieldwork case; no external data",
+      "scope": "Eligible maintenance work orders; correct closeout within 24 hours",
+      "boundary": "Planning assumption; confirm capacity",
+      "statement": "Four engineering days"
+    },
+    {
+      "id": "E06",
+      "kind": "illustration",
+      "source": "Original synthetic Fieldwork case; no external data",
+      "scope": "Eligible maintenance work orders; correct closeout within 24 hours",
+      "boundary": "Synthetic volume assumption",
+      "statement": "2,400 eligible work orders per week"
+    },
+    {
+      "id": "E07",
+      "kind": "estimate",
+      "source": "Original synthetic Fieldwork case; no external data",
+      "scope": "Eligible maintenance work orders; correct closeout within 24 hours",
+      "boundary": "2,400 × 3; verify eligibility and cluster dependence",
+      "statement": "7,200 eligible orders over 21 days"
+    },
+    {
+      "id": "E08",
+      "kind": "design",
+      "source": "Original synthetic Fieldwork case; no external data",
+      "scope": "Eligible maintenance work orders; correct closeout within 24 hours",
+      "boundary": "Proposed minimum target, not outcome",
+      "statement": "8 pp minimum lift"
+    },
+    {
+      "id": "E09",
+      "kind": "estimate",
+      "source": "Original synthetic Fieldwork case; no external data",
+      "scope": "Eligible maintenance work orders; correct closeout within 24 hours",
+      "boundary": "2,400 × 4 × 0.08; conditional at full rollout",
+      "statement": "768 incremental correct on-time closeouts over four weeks"
+    },
+    {
+      "id": "E10",
+      "kind": "design",
+      "source": "Original synthetic Fieldwork case; no external data",
+      "scope": "Eligible maintenance work orders; correct closeout within 24 hours",
+      "boundary": "21-day enrollment + 24-hour follow-up",
+      "statement": "Day 22 mature readout"
+    },
+    {
+      "id": "E11",
+      "kind": "design",
+      "source": "Original synthetic Fieldwork case; no external data",
+      "scope": "Eligible maintenance work orders; correct closeout within 24 hours",
+      "boundary": "Define before launch",
+      "statement": "Primary, diagnostic and quality guardrail metrics"
+    },
+    {
+      "id": "E12",
+      "kind": "design",
+      "source": "Original synthetic Fieldwork case; no external data",
+      "scope": "Eligible maintenance work orders; correct closeout within 24 hours",
+      "boundary": "Require credible lift and guardrails",
+      "statement": "Expand, revise or stop"
+    }
+  ],
+  "threads": [
+    "decision"
+  ],
+  "mechanism": {
+    "nodes": [
+      {
+        "id": "work_orders",
+        "type": "data",
+        "definition": "Eligible work orders",
+        "evidence": "E06"
+      },
+      {
+        "id": "existing",
+        "type": "process",
+        "definition": "Manual asset entry",
+        "evidence": "E04"
+      },
+      {
+        "id": "proposed",
+        "type": "process",
+        "definition": "Asset tag scan; confirm match or manual fallback",
+        "evidence": "E04"
+      },
+      {
+        "id": "assign",
+        "type": "process",
+        "definition": "Random 50/50 allocation",
+        "evidence": "E10"
+      },
+      {
+        "id": "closeout",
+        "type": "metric",
+        "definition": "Correct closeout within 24 hours",
+        "evidence": "E11"
+      },
+      {
+        "id": "guardrails",
+        "type": "constraint",
+        "definition": "Wrong-asset association, reopen rate and permissions",
+        "evidence": "E11"
+      },
+      {
+        "id": "decision",
+        "type": "decision",
+        "definition": "Expand, revise, stop",
+        "evidence": "E12"
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge0",
+        "from": "work_orders",
+        "to": "assign",
+        "meaning": "Randomize eligible work orders",
+        "condition": "Proposed design; not measured outcome",
+        "type": "data flow",
+        "evidence": "E10"
+      },
+      {
+        "id": "edge1",
+        "from": "assign",
+        "to": "existing",
+        "meaning": "Control arm",
+        "condition": "Proposed design; not measured outcome",
+        "type": "control",
+        "evidence": "E10"
+      },
+      {
+        "id": "edge2",
+        "from": "assign",
+        "to": "proposed",
+        "meaning": "Variant arm",
+        "condition": "Proposed design; not measured outcome",
+        "type": "control",
+        "evidence": "E10"
+      },
+      {
+        "id": "edge3",
+        "from": "existing",
+        "to": "closeout",
+        "meaning": "Measure same outcome",
+        "condition": "Proposed design; not measured outcome",
+        "type": "comparison",
+        "evidence": "E11"
+      },
+      {
+        "id": "edge4",
+        "from": "proposed",
+        "to": "closeout",
+        "meaning": "Measure same outcome",
+        "condition": "Proposed design; not measured outcome",
+        "type": "comparison",
+        "evidence": "E11"
+      },
+      {
+        "id": "edge5",
+        "from": "closeout",
+        "to": "decision",
+        "meaning": "Judge improvement against control",
+        "condition": "Proposed design; not measured outcome",
+        "type": "comparison",
+        "evidence": "E12"
+      },
+      {
+        "id": "edge6",
+        "from": "guardrails",
+        "to": "decision",
+        "meaning": "Constrain rollout",
+        "condition": "Proposed design; not measured outcome",
+        "type": "control",
+        "evidence": "E12"
+      }
+    ]
+  },
+  "visual_vocabulary": [
+    {
+      "id": "closeout",
+      "node": "closeout",
+      "meaning": "Correct on-time closeout",
+      "visual": "percent / metric label",
+      "role": "metric"
+    },
+    {
+      "id": "existing",
+      "node": "existing",
+      "meaning": "Manual entry control",
+      "visual": "old flow label",
+      "role": "process"
+    },
+    {
+      "id": "proposed",
+      "node": "proposed",
+      "meaning": "Tag scan variant",
+      "visual": "new flow label",
+      "role": "process"
+    },
+    {
+      "id": "decision",
+      "node": "decision",
+      "meaning": "Pilot approval",
+      "visual": "action headline",
+      "role": "decision"
+    },
+    {
+      "id": "guardrails",
+      "node": "guardrails",
+      "meaning": "Quality safeguards",
+      "visual": "guardrail label",
+      "role": "constraint"
+    }
+  ],
+  "instances": [
+    {
+      "id": "S02:closeout",
+      "semantic": "closeout",
+      "page": "S02",
+      "shape": "TextBox 10"
+    },
+    {
+      "id": "S02:decision",
+      "semantic": "decision",
+      "page": "S02",
+      "shape": "TextBox 3"
+    },
+    {
+      "id": "S03:closeout",
+      "semantic": "closeout",
+      "page": "S03",
+      "shape": "TextBox 10"
+    },
+    {
+      "id": "S03:decision",
+      "semantic": "decision",
+      "page": "S03",
+      "shape": "TextBox 3"
+    },
+    {
+      "id": "S05:closeout",
+      "semantic": "closeout",
+      "page": "S05",
+      "shape": "TextBox 8"
+    },
+    {
+      "id": "S08:existing",
+      "semantic": "existing",
+      "page": "S08",
+      "shape": "TextBox 13"
+    },
+    {
+      "id": "S08:proposed",
+      "semantic": "proposed",
+      "page": "S08",
+      "shape": "TextBox 28"
+    },
+    {
+      "id": "S11:existing",
+      "semantic": "existing",
+      "page": "S11",
+      "shape": "TextBox 16"
+    },
+    {
+      "id": "S11:proposed",
+      "semantic": "proposed",
+      "page": "S11",
+      "shape": "TextBox 19"
+    },
+    {
+      "id": "S11:guardrails",
+      "semantic": "guardrails",
+      "page": "S11",
+      "shape": "TextBox 31"
+    },
+    {
+      "id": "S12:guardrails",
+      "semantic": "guardrails",
+      "page": "S12",
+      "shape": "TextBox 16"
+    },
+    {
+      "id": "S14:decision",
+      "semantic": "decision",
+      "page": "S14",
+      "shape": "TextBox 3"
+    }
+  ],
+  "segments": [
+    {
+      "id": "seg-overview",
+      "thread": "decision",
+      "question": "What decision is needed?",
+      "answer": "Approve the bounded test.",
+      "test": "Restate the claim and its qualification."
+    },
+    {
+      "id": "seg-value",
+      "thread": "decision",
+      "question": "Where is the opportunity?",
+      "answer": "Test the candidate transition.",
+      "test": "Restate the claim and its qualification."
+    },
+    {
+      "id": "seg-cost",
+      "thread": "decision",
+      "question": "Can we implement the change safely?",
+      "answer": "Scan the asset tag, confirm match and retain manual entry.",
+      "test": "Restate the claim and its qualification."
+    },
+    {
+      "id": "seg-validation",
+      "thread": "decision",
+      "question": "How do we verify and act?",
+      "answer": "Compare mature concurrent outcomes safely.",
+      "test": "Restate the claim and its qualification."
+    },
+    {
+      "id": "seg-close",
+      "thread": "decision",
+      "question": "What should be approved?",
+      "answer": "Authorize experiment only.",
+      "test": "Restate the claim and its qualification."
+    }
+  ],
+  "chapters": [
+    {
+      "id": "overview",
+      "pages": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "entry": "S01",
+      "entry_claims": [],
+      "question": "What decision is needed?"
+    },
+    {
+      "id": "value",
+      "pages": [
+        "S04",
+        "S05",
+        "S06"
+      ],
+      "entry": "S04",
+      "entry_claims": [],
+      "question": "Where is the opportunity?"
+    },
+    {
+      "id": "cost",
+      "pages": [
+        "S07",
+        "S08",
+        "S09"
+      ],
+      "entry": "S07",
+      "entry_claims": [],
+      "question": "Can we implement the change safely?"
+    },
+    {
+      "id": "validation",
+      "pages": [
+        "S10",
+        "S11",
+        "S12",
+        "S13"
+      ],
+      "entry": "S10",
+      "entry_claims": [],
+      "question": "How do we verify and act?"
+    },
+    {
+      "id": "close",
+      "pages": [
+        "S14"
+      ],
+      "entry": "S14",
+      "entry_claims": [
+        "ask"
+      ],
+      "question": "What should be approved?"
+    }
+  ],
+  "pages": [
+    {
+      "id": "S01",
+      "chapter": "overview",
+      "role": "reference",
+      "title": "The asset scan pilot",
+      "slide_id": 266,
+      "clicks": 0,
+      "visible_tokens": [
+        "The asset scan pilot",
+        "Can crews close more work orders correctly in 24 hours?"
+      ],
+      "note_tokens": [
+        "The asset scan pilot"
+      ]
+    },
+    {
+      "id": "S02",
+      "chapter": "overview",
+      "role": "hub",
+      "title": "Approve an asset-scan pilot by Friday",
+      "slide_id": 256,
+      "clicks": 0,
+      "visible_tokens": [
+        "Approve an asset-scan pilot by Friday",
+        "ORIGINAL SYNTHETIC CASE",
+        "QUICK VIEW",
+        "Asset scan",
+        "estimate; reconfirm",
+        "readout; quality gate"
+      ],
+      "note_tokens": [
+        "Approve an asset-scan pilot for the next cycle by Friday. In this fictional case, 42% of work orders close on time. Build estimate: four engineering days. Randomize half of eligible orders for three weeks, read on day 22, and expand only if the lift is credible and quality checks pass."
+      ]
+    },
+    {
+      "id": "S03",
+      "chapter": "overview",
+      "role": "hub",
+      "title": "Approve an asset-scan pilot by Friday",
+      "slide_id": 257,
+      "clicks": 0,
+      "visible_tokens": [
+        "Approve an asset-scan pilot by Friday",
+        "ORIGINAL SYNTHETIC CASE",
+        "DEEP VIEW",
+        "S04–06 · 3 slides",
+        "S07–09 · 3 slides",
+        "S10–13 · 4 slides",
+        "Closeouts · funnel · upside",
+        "UI · scope · owners",
+        "Test · metrics · decision rules"
+      ],
+      "note_tokens": [
+        "Approve an asset-scan pilot for the next cycle by Friday. In this fictional case, 42% of work orders close on time. Build estimate: four engineering days. Randomize half of eligible orders for three weeks, read on day 22, and expand only if the lift is credible and quality checks pass."
+      ]
+    },
+    {
+      "id": "S04",
+      "chapter": "value",
+      "role": "required",
+      "title": "Where do work orders stall?",
+      "slide_id": 267,
+      "clicks": 0,
+      "visible_tokens": [
+        "Where do work orders stall?",
+        "Only 42% close correctly in 24 hours. Check the review step."
+      ],
+      "note_tokens": [
+        "Where do work orders stall?"
+      ]
+    },
+    {
+      "id": "S05",
+      "chapter": "value",
+      "role": "required",
+      "title": "42% close correctly; asset entry may be the bottleneck",
+      "slide_id": 258,
+      "clicks": 0,
+      "visible_tokens": [
+        "42% close correctly; asset entry may be the bottleneck",
+        "ORIGINAL SYNTHETIC CASE",
+        "76%",
+        "54%",
+        "may be the bottleneck"
+      ],
+      "note_tokens": [
+        "Only 42% of eligible work orders close correctly within 24 hours. In the fictional funnel, 91% open the order, 76% reach asset entry and 54% reach review. The 22-point drop identifies where to test, but does not prove that manual entry caused the loss."
+      ]
+    },
+    {
+      "id": "S06",
+      "chapter": "value",
+      "role": "optional",
+      "title": "An 8-point lift means 768 more on-time closeouts",
+      "slide_id": 259,
+      "clicks": 0,
+      "visible_tokens": [
+        "An 8-point lift means 768 more on-time closeouts",
+        "ORIGINAL SYNTHETIC CASE",
+        "not a forecast",
+        "768"
+      ],
+      "note_tokens": [
+        "At 2,400 eligible orders per week, four weeks give 9,600 orders. An eight-point lift would mean 768 additional correct on-time closeouts at full rollout. This is a conditional capacity scenario, not a measured saving or a forecast."
+      ]
+    },
+    {
+      "id": "S07",
+      "chapter": "cost",
+      "role": "required",
+      "title": "What would the pilot take?",
+      "slide_id": 268,
+      "clicks": 0,
+      "visible_tokens": [
+        "What would the pilot take?",
+        "Allow four engineering days. Confirm the scope before launch."
+      ],
+      "note_tokens": [
+        "What would the pilot take?"
+      ]
+    },
+    {
+      "id": "S08",
+      "chapter": "cost",
+      "role": "required",
+      "title": "Scan the asset tag instead of typing its details",
+      "slide_id": 260,
+      "clicks": 0,
+      "visible_tokens": [
+        "Scan the asset tag instead of typing its details",
+        "ORIGINAL SYNTHETIC CASE",
+        "MANUAL ENTRY",
+        "SCAN + VERIFY",
+        "Asset confirmation, permissions and manual fallback"
+      ],
+      "note_tokens": [
+        "Replace manual asset ID and location entry with a tag scan that retrieves both fields. Technicians confirm the match before submitting, and can use manual entry if a tag is unreadable. The prototype is original. Four engineering days is a scenario estimate to reconfirm."
+      ]
+    },
+    {
+      "id": "S09",
+      "chapter": "cost",
+      "role": "optional",
+      "title": "Keep the pilot inside the closeout workflow",
+      "slide_id": 261,
+      "clicks": 0,
+      "visible_tokens": [
+        "Keep the pilot inside the closeout workflow",
+        "ORIGINAL SYNTHETIC CASE",
+        "Out of scope",
+        "Pre-launch gate"
+      ],
+      "note_tokens": [
+        "Keep the scope to tag lookup, field autofill, confirmation and manual fallback. Product defines the screen, engineering and QA verify permissions, matching and rollback, and analytics checks event quality. No inventory-system rebuild or automatic approval. Confirm the capacity estimate before scheduling."
+      ]
+    },
+    {
+      "id": "S10",
+      "chapter": "validation",
+      "role": "required",
+      "title": "When should we expand?",
+      "slide_id": 269,
+      "clicks": 0,
+      "visible_tokens": [
+        "When should we expand?",
+        "On day 22, check both the closeout rate and quality."
+      ],
+      "note_tokens": [
+        "When should we expand?"
+      ]
+    },
+    {
+      "id": "S11",
+      "chapter": "validation",
+      "role": "required",
+      "title": "Test 50/50, then expand only if credible and safe",
+      "slide_id": 262,
+      "clicks": 0,
+      "visible_tokens": [
+        "Test 50/50, then expand only if credible and safe",
+        "ORIGINAL SYNTHETIC CASE",
+        "Day 21",
+        "Day 22",
+        "Guardrails must pass"
+      ],
+      "note_tokens": [
+        "Randomize eligible orders equally to manual entry or tag scan. Enroll for 21 days and follow the last order for 24 hours. Compare correct closeouts within 24 hours against control, targeting eight points. Verify sufficient independent evidence and quality safeguards before recommending expansion."
+      ]
+    },
+    {
+      "id": "S12",
+      "chapter": "validation",
+      "role": "optional",
+      "title": "Measure closeout quality, speed and wrong-asset risk",
+      "slide_id": 263,
+      "clicks": 0,
+      "visible_tokens": [
+        "Measure closeout quality, speed and wrong-asset risk",
+        "ORIGINAL SYNTHETIC CASE",
+        "DIAGNOSTIC",
+        "GUARDRAILS",
+        "← Deep view"
+      ],
+      "note_tokens": [
+        "The primary denominator is all assigned eligible work orders. Count correct closeouts within 24 hours. Diagnose time spent on asset entry, scan failures and completion. Monitor wrong-asset associations and reopen rates. Check repeated technicians, assignment, event definitions and guardrail limits before launch."
+      ]
+    },
+    {
+      "id": "S13",
+      "chapter": "validation",
+      "role": "optional",
+      "title": "Agree when to expand, revise or stop",
+      "slide_id": 264,
+      "clicks": 0,
+      "visible_tokens": [
+        "Agree when to expand, revise or stop",
+        "ORIGINAL SYNTHETIC CASE",
+        "INCONCLUSIVE",
+        "Stop / roll back"
+      ],
+      "note_tokens": [
+        "Pre-agree the eight-point target and uncertainty rule, with power accounting for repeated technicians. Recommend expansion only when credible lift clears the target and quality safeguards pass. An inconclusive result requires an agreed extension or revision. If a quality safeguard fails, halt or roll back."
+      ]
+    },
+    {
+      "id": "S14",
+      "chapter": "close",
+      "role": "close",
+      "title": "Approve the bounded pilot by Friday",
+      "slide_id": 265,
+      "clicks": 0,
+      "visible_tokens": [
+        "Approve the bounded pilot by Friday",
+        "ORIGINAL SYNTHETIC CASE",
+        "NEXT CYCLE"
+      ],
+      "note_tokens": [
+        "Please approve the four-day scoped pilot for the next cycle by Friday. Product and engineering will confirm scope and launch gates. Return with mature results on day 22. Today we authorize the experiment only."
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "id": "FS01",
+      "page": "S01",
+      "segment": "seg-overview",
+      "click": 0,
+      "phase": "show",
+      "claims": [],
+      "evidence": [],
+      "say": "The asset scan pilot",
+      "focus": "The asset scan pilot",
+      "delta": "Can crews close more work orders correctly in 24 hours?",
+      "events": [],
+      "visible_instances": [],
+      "required_clues": [],
+      "withheld_instances": [],
+      "bindings": []
+    },
+    {
+      "id": "FS02",
+      "page": "S02",
+      "segment": "seg-overview",
+      "click": 0,
+      "phase": "show",
+      "claims": [
+        "ask",
+        "value",
+        "cost",
+        "validation",
+        "safety"
+      ],
+      "evidence": [
+        "E01",
+        "E04",
+        "E05",
+        "E10",
+        "E12"
+      ],
+      "say": "Approve an asset-scan pilot for the next cycle by Friday. In this fictional case, 42% of work orders close on time. Build estimate: four engineering days. Randomize half of eligible orders for three weeks, read on day 22, and expand only if the lift is credible and quality checks pass.",
+      "focus": "Approve an asset-scan pilot by Friday",
+      "delta": "Establish ask, value, cost, validation, safety",
+      "events": [
+        {
+          "action": "use",
+          "concept": "work order"
+        },
+        {
+          "action": "define",
+          "concept": "on-time closeout"
+        },
+        {
+          "action": "define",
+          "concept": "test"
+        },
+        {
+          "action": "define",
+          "concept": "guardrails"
+        }
+      ],
+      "visible_instances": [
+        "S02:closeout",
+        "S02:decision"
+      ],
+      "required_clues": [],
+      "withheld_instances": [],
+      "bindings": [
+        {
+          "instance": "S02:closeout",
+          "semantic": "closeout"
+        },
+        {
+          "instance": "S02:decision",
+          "semantic": "decision"
+        }
+      ],
+      "example_label": "ORIGINAL SYNTHETIC CASE"
+    },
+    {
+      "id": "FS03",
+      "page": "S03",
+      "segment": "seg-overview",
+      "click": 0,
+      "phase": "show",
+      "claims": [
+        "ask",
+        "value",
+        "cost",
+        "validation",
+        "safety"
+      ],
+      "evidence": [
+        "E01",
+        "E04",
+        "E05",
+        "E10",
+        "E12"
+      ],
+      "say": "Approve an asset-scan pilot for the next cycle by Friday. In this fictional case, 42% of work orders close on time. Build estimate: four engineering days. Randomize half of eligible orders for three weeks, read on day 22, and expand only if the lift is credible and quality checks pass.",
+      "focus": "Approve an asset-scan pilot by Friday",
+      "delta": "Establish ask, value, cost, validation, safety",
+      "events": [
+        {
+          "action": "use",
+          "concept": "work order"
+        },
+        {
+          "action": "define",
+          "concept": "on-time closeout"
+        },
+        {
+          "action": "define",
+          "concept": "test"
+        },
+        {
+          "action": "define",
+          "concept": "guardrails"
+        }
+      ],
+      "visible_instances": [
+        "S03:closeout",
+        "S03:decision"
+      ],
+      "required_clues": [],
+      "withheld_instances": [],
+      "bindings": [
+        {
+          "instance": "S03:closeout",
+          "semantic": "closeout"
+        },
+        {
+          "instance": "S03:decision",
+          "semantic": "decision"
+        }
+      ],
+      "example_label": "ORIGINAL SYNTHETIC CASE"
+    },
+    {
+      "id": "FS04",
+      "page": "S04",
+      "segment": "seg-value",
+      "click": 0,
+      "phase": "show",
+      "claims": [],
+      "evidence": [],
+      "say": "Where do work orders stall?",
+      "focus": "Where do work orders stall?",
+      "delta": "Only 42% close correctly in 24 hours. Check the review step.",
+      "events": [],
+      "visible_instances": [],
+      "required_clues": [],
+      "withheld_instances": [],
+      "bindings": []
+    },
+    {
+      "id": "FS05",
+      "page": "S05",
+      "segment": "seg-value",
+      "click": 0,
+      "phase": "show",
+      "claims": [
+        "value",
+        "funnel"
+      ],
+      "evidence": [
+        "E01",
+        "E02",
+        "E03"
+      ],
+      "say": "Only 42% of eligible work orders close correctly within 24 hours. In the fictional funnel, 91% open the order, 76% reach asset entry and 54% reach review. The 22-point drop identifies where to test, but does not prove that manual entry caused the loss.",
+      "focus": "42% close correctly; asset entry may be the bottleneck",
+      "delta": "Establish value, funnel",
+      "events": [
+        {
+          "action": "use",
+          "concept": "on-time closeout"
+        }
+      ],
+      "visible_instances": [
+        "S05:closeout"
+      ],
+      "required_clues": [],
+      "withheld_instances": [],
+      "bindings": [
+        {
+          "instance": "S05:closeout",
+          "semantic": "closeout"
+        }
+      ],
+      "example_label": "ORIGINAL SYNTHETIC CASE"
+    },
+    {
+      "id": "FS06",
+      "page": "S06",
+      "segment": "seg-value",
+      "click": 0,
+      "phase": "show",
+      "claims": [
+        "upside"
+      ],
+      "evidence": [
+        "E06",
+        "E08",
+        "E09"
+      ],
+      "say": "At 2,400 eligible orders per week, four weeks give 9,600 orders. An eight-point lift would mean 768 additional correct on-time closeouts at full rollout. This is a conditional capacity scenario, not a measured saving or a forecast.",
+      "focus": "An 8-point lift means 768 more on-time closeouts",
+      "delta": "Establish upside",
+      "events": [
+        {
+          "action": "use",
+          "concept": "on-time closeout"
+        }
+      ],
+      "visible_instances": [],
+      "required_clues": [],
+      "withheld_instances": [],
+      "bindings": [],
+      "example_label": "ORIGINAL SYNTHETIC CASE"
+    },
+    {
+      "id": "FS07",
+      "page": "S07",
+      "segment": "seg-cost",
+      "click": 0,
+      "phase": "show",
+      "claims": [],
+      "evidence": [],
+      "say": "What would the pilot take?",
+      "focus": "What would the pilot take?",
+      "delta": "Allow four engineering days. Confirm the scope before launch.",
+      "events": [],
+      "visible_instances": [],
+      "required_clues": [],
+      "withheld_instances": [],
+      "bindings": []
+    },
+    {
+      "id": "FS08",
+      "page": "S08",
+      "segment": "seg-cost",
+      "click": 0,
+      "phase": "show",
+      "claims": [
+        "cost",
+        "scope"
+      ],
+      "evidence": [
+        "E04",
+        "E05"
+      ],
+      "say": "Replace manual asset ID and location entry with a tag scan that retrieves both fields. Technicians confirm the match before submitting, and can use manual entry if a tag is unreadable. The prototype is original. Four engineering days is a scenario estimate to reconfirm.",
+      "focus": "Scan the asset tag instead of typing its details",
+      "delta": "Establish cost, scope",
+      "events": [
+        {
+          "action": "use",
+          "concept": "test"
+        }
+      ],
+      "visible_instances": [
+        "S08:existing",
+        "S08:proposed"
+      ],
+      "required_clues": [],
+      "withheld_instances": [],
+      "bindings": [
+        {
+          "instance": "S08:existing",
+          "semantic": "existing"
+        },
+        {
+          "instance": "S08:proposed",
+          "semantic": "proposed"
+        }
+      ]
+    },
+    {
+      "id": "FS09",
+      "page": "S09",
+      "segment": "seg-cost",
+      "click": 0,
+      "phase": "show",
+      "claims": [
+        "cost",
+        "scope"
+      ],
+      "evidence": [
+        "E04",
+        "E05"
+      ],
+      "say": "Keep the scope to tag lookup, field autofill, confirmation and manual fallback. Product defines the screen, engineering and QA verify permissions, matching and rollback, and analytics checks event quality. No inventory-system rebuild or automatic approval. Confirm the capacity estimate before scheduling.",
+      "focus": "Keep the pilot inside the closeout workflow",
+      "delta": "Establish cost, scope",
+      "events": [
+        {
+          "action": "use",
+          "concept": "test"
+        }
+      ],
+      "visible_instances": [],
+      "required_clues": [],
+      "withheld_instances": [],
+      "bindings": []
+    },
+    {
+      "id": "FS10",
+      "page": "S10",
+      "segment": "seg-validation",
+      "click": 0,
+      "phase": "show",
+      "claims": [],
+      "evidence": [],
+      "say": "When should we expand?",
+      "focus": "When should we expand?",
+      "delta": "On day 22, check both the closeout rate and quality.",
+      "events": [],
+      "visible_instances": [],
+      "required_clues": [],
+      "withheld_instances": [],
+      "bindings": []
+    },
+    {
+      "id": "FS11",
+      "page": "S11",
+      "segment": "seg-validation",
+      "click": 0,
+      "phase": "show",
+      "claims": [
+        "validation",
+        "safety"
+      ],
+      "evidence": [
+        "E06",
+        "E07",
+        "E08",
+        "E10",
+        "E11",
+        "E12"
+      ],
+      "say": "Randomize eligible orders equally to manual entry or tag scan. Enroll for 21 days and follow the last order for 24 hours. Compare correct closeouts within 24 hours against control, targeting eight points. Verify sufficient independent evidence and quality safeguards before recommending expansion.",
+      "focus": "Test 50/50, then expand only if credible and safe",
+      "delta": "Establish validation, safety",
+      "events": [
+        {
+          "action": "use",
+          "concept": "test"
+        }
+      ],
+      "visible_instances": [
+        "S11:existing",
+        "S11:proposed",
+        "S11:guardrails"
+      ],
+      "required_clues": [],
+      "withheld_instances": [],
+      "bindings": [
+        {
+          "instance": "S11:existing",
+          "semantic": "existing"
+        },
+        {
+          "instance": "S11:proposed",
+          "semantic": "proposed"
+        },
+        {
+          "instance": "S11:guardrails",
+          "semantic": "guardrails"
+        }
+      ],
+      "example_label": "ORIGINAL SYNTHETIC CASE"
+    },
+    {
+      "id": "FS12",
+      "page": "S12",
+      "segment": "seg-validation",
+      "click": 0,
+      "phase": "show",
+      "claims": [
+        "diagnostics"
+      ],
+      "evidence": [
+        "E11"
+      ],
+      "say": "The primary denominator is all assigned eligible work orders. Count correct closeouts within 24 hours. Diagnose time spent on asset entry, scan failures and completion. Monitor wrong-asset associations and reopen rates. Check repeated technicians, assignment, event definitions and guardrail limits before launch.",
+      "focus": "Measure closeout quality, speed and wrong-asset risk",
+      "delta": "Establish diagnostics",
+      "events": [
+        {
+          "action": "use",
+          "concept": "on-time closeout"
+        }
+      ],
+      "visible_instances": [
+        "S12:guardrails"
+      ],
+      "required_clues": [],
+      "withheld_instances": [],
+      "bindings": [
+        {
+          "instance": "S12:guardrails",
+          "semantic": "guardrails"
+        }
+      ]
+    },
+    {
+      "id": "FS13",
+      "page": "S13",
+      "segment": "seg-validation",
+      "click": 0,
+      "phase": "show",
+      "claims": [
+        "policy"
+      ],
+      "evidence": [
+        "E08",
+        "E12"
+      ],
+      "say": "Pre-agree the eight-point target and uncertainty rule, with power accounting for repeated technicians. Recommend expansion only when credible lift clears the target and quality safeguards pass. An inconclusive result requires an agreed extension or revision. If a quality safeguard fails, halt or roll back.",
+      "focus": "Agree when to expand, revise or stop",
+      "delta": "Establish policy",
+      "events": [
+        {
+          "action": "use",
+          "concept": "test"
+        }
+      ],
+      "visible_instances": [],
+      "required_clues": [],
+      "withheld_instances": [],
+      "bindings": []
+    },
+    {
+      "id": "FS14",
+      "page": "S14",
+      "segment": "seg-close",
+      "click": 0,
+      "phase": "recap",
+      "claims": [
+        "ask"
+      ],
+      "evidence": [
+        "E04",
+        "E10",
+        "E12"
+      ],
+      "say": "Please approve the four-day scoped pilot for the next cycle by Friday. Product and engineering will confirm scope and launch gates. Return with mature results on day 22. Today we authorize the experiment only.",
+      "focus": "Approve the bounded pilot by Friday",
+      "delta": "Establish ask",
+      "events": [
+        {
+          "action": "use",
+          "concept": "test"
+        }
+      ],
+      "visible_instances": [
+        "S14:decision"
+      ],
+      "required_clues": [],
+      "withheld_instances": [],
+      "bindings": [
+        {
+          "instance": "S14:decision",
+          "semantic": "decision"
+        }
+      ],
+      "closes_threads": [
+        "decision"
+      ]
+    }
+  ],
+  "hubs": [
+    {
+      "id": "quick",
+      "family": "decision-depth",
+      "page": "S02",
+      "mode_label": "QUICK VIEW",
+      "zoom": "slide",
+      "anchors": [
+        {
+          "chapter": "value",
+          "coverage_label": "value: one evidence slide",
+          "slide_target": "S05"
+        },
+        {
+          "chapter": "cost",
+          "coverage_label": "cost: one evidence slide",
+          "slide_target": "S08"
+        },
+        {
+          "chapter": "validation",
+          "coverage_label": "validation: one evidence slide",
+          "slide_target": "S11"
+        }
+      ],
+      "visible_cues": [
+        "QUICK VIEW",
+        "30s: summarize, then Decide"
+      ]
+    },
+    {
+      "id": "deep",
+      "family": "decision-depth",
+      "page": "S03",
+      "mode_label": "DEEP VIEW",
+      "zoom": "section",
+      "anchors": [
+        {
+          "chapter": "value",
+          "coverage_label": "S04–06: Closeouts · funnel · upside"
+        },
+        {
+          "chapter": "cost",
+          "coverage_label": "S07–09: UI · scope · owners"
+        },
+        {
+          "chapter": "validation",
+          "coverage_label": "S10–13: Test · metrics · decision rules"
+        }
+      ],
+      "visible_cues": [
+        "DEEP VIEW",
+        "Closeouts · funnel · upside",
+        "UI · scope · owners",
+        "Test · metrics · decision rules"
+      ]
+    }
+  ],
+  "navigation": [
+    {
+      "id": "S02-zoom-S05",
+      "from": "S02",
+      "to": "S05",
+      "kind": "slide_zoom",
+      "label": "value: one evidence slide",
+      "coverage": [
+        "S05"
+      ],
+      "return_to": "S02"
+    },
+    {
+      "id": "S02-zoom-S08",
+      "from": "S02",
+      "to": "S08",
+      "kind": "slide_zoom",
+      "label": "cost: one evidence slide",
+      "coverage": [
+        "S08"
+      ],
+      "return_to": "S02"
+    },
+    {
+      "id": "S02-zoom-S11",
+      "from": "S02",
+      "to": "S11",
+      "kind": "slide_zoom",
+      "label": "validation: one evidence slide",
+      "coverage": [
+        "S11"
+      ],
+      "return_to": "S02"
+    },
+    {
+      "id": "S03-zoom-S05",
+      "from": "S03",
+      "to": "S04",
+      "kind": "section_zoom",
+      "label": "S04–06: Closeouts · funnel · upside",
+      "coverage": [
+        "S04",
+        "S05",
+        "S06"
+      ],
+      "return_to": "S03"
+    },
+    {
+      "id": "S03-zoom-S08",
+      "from": "S03",
+      "to": "S07",
+      "kind": "section_zoom",
+      "label": "S07–09: UI · scope · owners",
+      "coverage": [
+        "S07",
+        "S08",
+        "S09"
+      ],
+      "return_to": "S03"
+    },
+    {
+      "id": "S03-zoom-S11",
+      "from": "S03",
+      "to": "S10",
+      "kind": "section_zoom",
+      "label": "S10–13: Test · metrics · decision rules",
+      "coverage": [
+        "S10",
+        "S11",
+        "S12",
+        "S13"
+      ],
+      "return_to": "S03"
+    },
+    {
+      "id": "S02-link-S03",
+      "from": "S02",
+      "to": "S03",
+      "kind": "link",
+      "label": "Explicit link"
+    },
+    {
+      "id": "S02-link-S14",
+      "from": "S02",
+      "to": "S14",
+      "kind": "link",
+      "label": "Explicit link"
+    },
+    {
+      "id": "S03-link-S02",
+      "from": "S03",
+      "to": "S02",
+      "kind": "link",
+      "label": "Explicit link"
+    },
+    {
+      "id": "S03-link-S14",
+      "from": "S03",
+      "to": "S14",
+      "kind": "link",
+      "label": "Explicit link"
+    },
+    {
+      "id": "S05-link-S02",
+      "from": "S05",
+      "to": "S02",
+      "kind": "link",
+      "label": "Explicit link"
+    },
+    {
+      "id": "S05-link-S03",
+      "from": "S05",
+      "to": "S03",
+      "kind": "link",
+      "label": "Explicit link"
+    },
+    {
+      "id": "S06-link-S03",
+      "from": "S06",
+      "to": "S03",
+      "kind": "link",
+      "label": "Explicit link"
+    },
+    {
+      "id": "S08-link-S02",
+      "from": "S08",
+      "to": "S02",
+      "kind": "link",
+      "label": "Explicit link"
+    },
+    {
+      "id": "S08-link-S03",
+      "from": "S08",
+      "to": "S03",
+      "kind": "link",
+      "label": "Explicit link"
+    },
+    {
+      "id": "S09-link-S03",
+      "from": "S09",
+      "to": "S03",
+      "kind": "link",
+      "label": "Explicit link"
+    },
+    {
+      "id": "S11-link-S02",
+      "from": "S11",
+      "to": "S02",
+      "kind": "link",
+      "label": "Explicit link"
+    },
+    {
+      "id": "S11-link-S03",
+      "from": "S11",
+      "to": "S03",
+      "kind": "link",
+      "label": "Explicit link"
+    },
+    {
+      "id": "S12-link-S03",
+      "from": "S12",
+      "to": "S03",
+      "kind": "link",
+      "label": "Explicit link"
+    },
+    {
+      "id": "S13-link-S03",
+      "from": "S13",
+      "to": "S03",
+      "kind": "link",
+      "label": "Explicit link"
+    },
+    {
+      "id": "S14-link-S02",
+      "from": "S14",
+      "to": "S02",
+      "kind": "link",
+      "label": "Explicit link"
+    },
+    {
+      "id": "S01-link-S03",
+      "kind": "link",
+      "label": "S03",
+      "from": "S01",
+      "to": "S03"
+    },
+    {
+      "id": "S01-link-S02",
+      "kind": "link",
+      "label": "S02",
+      "from": "S01",
+      "to": "S02"
+    },
+    {
+      "id": "S04-link-S03",
+      "kind": "link",
+      "label": "S03",
+      "from": "S04",
+      "to": "S03"
+    },
+    {
+      "id": "S04-link-S07",
+      "kind": "link",
+      "label": "S07",
+      "from": "S04",
+      "to": "S07"
+    },
+    {
+      "id": "S04-link-S10",
+      "kind": "link",
+      "label": "S10",
+      "from": "S04",
+      "to": "S10"
+    },
+    {
+      "id": "S04-link-S05",
+      "kind": "link",
+      "label": "S05",
+      "from": "S04",
+      "to": "S05"
+    },
+    {
+      "id": "S07-link-S03",
+      "kind": "link",
+      "label": "S03",
+      "from": "S07",
+      "to": "S03"
+    },
+    {
+      "id": "S07-link-S04",
+      "kind": "link",
+      "label": "S04",
+      "from": "S07",
+      "to": "S04"
+    },
+    {
+      "id": "S07-link-S10",
+      "kind": "link",
+      "label": "S10",
+      "from": "S07",
+      "to": "S10"
+    },
+    {
+      "id": "S07-link-S08",
+      "kind": "link",
+      "label": "S08",
+      "from": "S07",
+      "to": "S08"
+    },
+    {
+      "id": "S10-link-S03",
+      "kind": "link",
+      "label": "S03",
+      "from": "S10",
+      "to": "S03"
+    },
+    {
+      "id": "S10-link-S04",
+      "kind": "link",
+      "label": "S04",
+      "from": "S10",
+      "to": "S04"
+    },
+    {
+      "id": "S10-link-S07",
+      "kind": "link",
+      "label": "S07",
+      "from": "S10",
+      "to": "S07"
+    },
+    {
+      "id": "S10-link-S11",
+      "kind": "link",
+      "label": "S11",
+      "from": "S10",
+      "to": "S11"
+    }
+  ],
+  "routes": [
+    {
+      "id": "30s",
+      "kind": "complete",
+      "limit_seconds": 30,
+      "reserve_seconds": 3,
+      "required_claims": [],
+      "required_evidence": [],
+      "visits": [
+        {
+          "id": "30s-1",
+          "page": "S02",
+          "frames": [
+            "FS02"
+          ],
+          "seconds": 23,
+          "speech_seconds": 21,
+          "say": "Approve asset scanning by Friday. Just 42% of orders close correctly in 24 hours. Four-day build estimate; test half of orders for three weeks. Read day 22 and expand only if credible and safe.",
+          "cue": "Click mode or decision link",
+          "action": "link",
+          "target": "S14",
+          "edge": "S02-link-S14"
+        },
+        {
+          "id": "30s-2",
+          "page": "S14",
+          "frames": [
+            "FS14"
+          ],
+          "seconds": 4,
+          "speech_seconds": 4,
+          "say": "Can we authorize the pilot only?",
+          "cue": "Hold decision close",
+          "action": "stop",
+          "target": null
+        }
+      ]
+    },
+    {
+      "id": "2min",
+      "kind": "complete",
+      "limit_seconds": 120,
+      "reserve_seconds": 9,
+      "required_claims": [
+        "funnel",
+        "scope"
+      ],
+      "required_evidence": [],
+      "visits": [
+        {
+          "id": "2min-1",
+          "page": "S02",
+          "frames": [
+            "FS02"
+          ],
+          "seconds": 20,
+          "speech_seconds": 17,
+          "say": "Approve a tag-scan pilot by Friday, for half of eligible orders over three weeks. Here is the opportunity, feasibility and evidence.",
+          "cue": "Click native Zoom thumbnail",
+          "action": "zoom",
+          "target": "S05",
+          "edge": "S02-zoom-S05"
+        },
+        {
+          "id": "2min-2",
+          "page": "S05",
+          "frames": [
+            "FS05"
+          ],
+          "seconds": 22,
+          "speech_seconds": 19,
+          "say": "Only 42% close correctly within 24 hours. In the synthetic funnel, asset entry to review drops 22 points. Manual entry is a candidate bottleneck, not a proven cause.",
+          "cue": "Advance after final covered slide to return",
+          "action": "return",
+          "target": "S02"
+        },
+        {
+          "id": "2min-3",
+          "page": "S02",
+          "frames": [
+            "FS02"
+          ],
+          "seconds": 5,
+          "speech_seconds": 2,
+          "say": "Now the change.",
+          "cue": "Click native Zoom thumbnail",
+          "action": "zoom",
+          "target": "S08",
+          "return_reason": "Reconnect the last chapter finding and introduce the next decision question.",
+          "edge": "S02-zoom-S08"
+        },
+        {
+          "id": "2min-4",
+          "page": "S08",
+          "frames": [
+            "FS08"
+          ],
+          "seconds": 24,
+          "speech_seconds": 21,
+          "say": "The scan retrieves asset details; the technician verifies them. Keep permission checks and manual fallback. Four engineering days is the planning estimate, to reconfirm.",
+          "cue": "Advance after final covered slide to return",
+          "action": "return",
+          "target": "S02"
+        },
+        {
+          "id": "2min-5",
+          "page": "S02",
+          "frames": [
+            "FS02"
+          ],
+          "seconds": 5,
+          "speech_seconds": 2,
+          "say": "How will we know?",
+          "cue": "Click native Zoom thumbnail",
+          "action": "zoom",
+          "target": "S11",
+          "return_reason": "Reconnect the last chapter finding and introduce the next decision question.",
+          "edge": "S02-zoom-S11"
+        },
+        {
+          "id": "2min-6",
+          "page": "S11",
+          "frames": [
+            "FS11"
+          ],
+          "seconds": 26,
+          "speech_seconds": 24,
+          "say": "Randomize orders equally. Target eight points on correct closeouts within 24 hours. Enroll for 21 days; read day 22. Expand only with credible lift and quality guardrails.",
+          "cue": "Advance after final covered slide to return",
+          "action": "return",
+          "target": "S02"
+        },
+        {
+          "id": "2min-7",
+          "page": "S02",
+          "frames": [
+            "FS02"
+          ],
+          "seconds": 4,
+          "speech_seconds": 2,
+          "say": "That bounds the risk.",
+          "cue": "Click mode or decision link",
+          "action": "link",
+          "target": "S14",
+          "return_reason": "Reconnect the last chapter finding and introduce the next decision question.",
+          "edge": "S02-link-S14"
+        },
+        {
+          "id": "2min-8",
+          "page": "S14",
+          "frames": [
+            "FS14"
+          ],
+          "seconds": 5,
+          "speech_seconds": 5,
+          "say": "Please approve the scoped test by Friday.",
+          "cue": "Hold decision close",
+          "action": "stop",
+          "target": null
+        }
+      ]
+    },
+    {
+      "id": "5min",
+      "kind": "complete",
+      "limit_seconds": 300,
+      "reserve_seconds": 30,
+      "required_claims": [
+        "funnel",
+        "scope",
+        "upside",
+        "diagnostics",
+        "policy"
+      ],
+      "required_evidence": [],
+      "visits": [
+        {
+          "id": "5min-2",
+          "page": "S03",
+          "frames": [
+            "FS03"
+          ],
+          "seconds": 26,
+          "speech_seconds": 24,
+          "say": "Approve an asset-scan pilot for the next cycle by Friday. In this fictional case, 42% of work orders close on time. Build estimate: four engineering days. Randomize half of eligible orders for three weeks, read on day 22, and expand only if the lift is credible and quality checks pass.",
+          "cue": "Click native Zoom thumbnail",
+          "action": "zoom",
+          "target": "S04",
+          "edge": "S03-zoom-S05"
+        },
+        {
+          "id": "deep-S04",
+          "page": "S04",
+          "frames": [
+            "FS04"
+          ],
+          "seconds": 6,
+          "speech_seconds": 4,
+          "say": "Where do work orders stall?",
+          "cue": "Advance to evidence",
+          "action": "next",
+          "target": "S05"
+        },
+        {
+          "id": "5min-3",
+          "page": "S05",
+          "frames": [
+            "FS05"
+          ],
+          "seconds": 24,
+          "speech_seconds": 22,
+          "say": "Only 42% of eligible work orders close correctly within 24 hours. In the fictional funnel, 91% open the order, 76% reach asset entry and 54% reach review. The 22-point drop identifies where to test, but does not prove that manual entry caused the loss.",
+          "cue": "Advance",
+          "action": "next",
+          "target": "S06"
+        },
+        {
+          "id": "5min-4",
+          "page": "S06",
+          "frames": [
+            "FS06"
+          ],
+          "seconds": 28,
+          "speech_seconds": 26,
+          "say": "At 2,400 eligible orders per week, four weeks give 9,600 orders. An eight-point lift would mean 768 additional correct on-time closeouts at full rollout. This is a conditional capacity scenario, not a measured saving or a forecast.",
+          "cue": "Advance after final covered slide to return",
+          "action": "return",
+          "target": "S03"
+        },
+        {
+          "id": "5min-5",
+          "page": "S03",
+          "frames": [
+            "FS03"
+          ],
+          "seconds": 5,
+          "speech_seconds": 3,
+          "say": "The potential benefit is conditional. Now the scope.",
+          "cue": "Click native Zoom thumbnail",
+          "action": "zoom",
+          "target": "S07",
+          "return_reason": "Reconnect the last chapter finding and introduce the next decision question.",
+          "edge": "S03-zoom-S08"
+        },
+        {
+          "id": "deep-S07",
+          "page": "S07",
+          "frames": [
+            "FS07"
+          ],
+          "seconds": 6,
+          "speech_seconds": 4,
+          "say": "What would the pilot take?",
+          "cue": "Advance to evidence",
+          "action": "next",
+          "target": "S08"
+        },
+        {
+          "id": "5min-6",
+          "page": "S08",
+          "frames": [
+            "FS08"
+          ],
+          "seconds": 26,
+          "speech_seconds": 24,
+          "say": "Replace manual asset ID and location entry with a tag scan that retrieves both fields. Technicians confirm the match before submitting, and can use manual entry if a tag is unreadable. The prototype is original. Four engineering days is a scenario estimate to reconfirm.",
+          "cue": "Advance",
+          "action": "next",
+          "target": "S09"
+        },
+        {
+          "id": "5min-7",
+          "page": "S09",
+          "frames": [
+            "FS09"
+          ],
+          "seconds": 27,
+          "speech_seconds": 26,
+          "say": "Keep the scope to tag lookup, field autofill, confirmation and manual fallback. Product defines the screen, engineering and QA verify permissions, matching and rollback, and analytics checks event quality. No inventory-system rebuild or automatic approval. Confirm the capacity estimate before scheduling.",
+          "cue": "Advance after final covered slide to return",
+          "action": "return",
+          "target": "S03"
+        },
+        {
+          "id": "5min-8",
+          "page": "S03",
+          "frames": [
+            "FS03"
+          ],
+          "seconds": 4,
+          "speech_seconds": 3,
+          "say": "The scope is bounded. Now how we will decide.",
+          "cue": "Click native Zoom thumbnail",
+          "action": "zoom",
+          "target": "S10",
+          "return_reason": "Reconnect the last chapter finding and introduce the next decision question.",
+          "edge": "S03-zoom-S11"
+        },
+        {
+          "id": "deep-S10",
+          "page": "S10",
+          "frames": [
+            "FS10"
+          ],
+          "seconds": 6,
+          "speech_seconds": 4,
+          "say": "When should we expand?",
+          "cue": "Advance to evidence",
+          "action": "next",
+          "target": "S11"
+        },
+        {
+          "id": "5min-9",
+          "page": "S11",
+          "frames": [
+            "FS11"
+          ],
+          "seconds": 30,
+          "speech_seconds": 29,
+          "say": "Randomize eligible orders equally to manual entry or tag scan. Enroll for 21 days and follow the last order for 24 hours. Compare correct closeouts within 24 hours against control, targeting eight points. Verify sufficient independent evidence and quality safeguards before recommending expansion.",
+          "cue": "Advance",
+          "action": "next",
+          "target": "S12"
+        },
+        {
+          "id": "5min-10",
+          "page": "S12",
+          "frames": [
+            "FS12"
+          ],
+          "seconds": 29,
+          "speech_seconds": 28,
+          "say": "The primary denominator is all assigned eligible work orders. Count correct closeouts within 24 hours. Diagnose time spent on asset entry, scan failures and completion. Monitor wrong-asset associations and reopen rates. Check repeated technicians, assignment, event definitions and guardrail limits before launch.",
+          "cue": "Advance",
+          "action": "next",
+          "target": "S13"
+        },
+        {
+          "id": "5min-11",
+          "page": "S13",
+          "frames": [
+            "FS13"
+          ],
+          "seconds": 28,
+          "speech_seconds": 27,
+          "say": "Pre-agree the eight-point target and uncertainty rule, with power accounting for repeated technicians. Recommend expansion only when credible lift clears the target and quality safeguards pass. An inconclusive result requires an agreed extension or revision. If a quality safeguard fails, halt or roll back.",
+          "cue": "Advance after final covered slide to return",
+          "action": "return",
+          "target": "S03"
+        },
+        {
+          "id": "5min-12",
+          "page": "S03",
+          "frames": [
+            "FS03"
+          ],
+          "seconds": 4,
+          "speech_seconds": 3,
+          "say": "We have a decision rule. Return to the request.",
+          "cue": "Click mode or decision link",
+          "action": "link",
+          "target": "S14",
+          "return_reason": "Reconnect the last chapter finding and introduce the next decision question.",
+          "edge": "S03-link-S14"
+        },
+        {
+          "id": "5min-13",
+          "page": "S14",
+          "frames": [
+            "FS14"
+          ],
+          "seconds": 12,
+          "speech_seconds": 12,
+          "say": "Please approve the four-day scoped pilot for the next cycle by Friday. Product and engineering will confirm scope and launch gates. Return with mature results on day 22. Today we authorize the experiment only.",
+          "cue": "Hold decision close",
+          "action": "stop",
+          "target": null
+        }
+      ]
+    }
+  ]
+}

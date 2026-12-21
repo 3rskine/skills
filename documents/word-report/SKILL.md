@@ -2,13 +2,17 @@
 name: word-report
 description: Create, edit, redesign and verify editable Word reports, DOCX and matching PDF. Includes MECE, templates, page layout, diagrams and before/after review. 用於整理、美化、撰寫及驗收 Word 報告與正式文件，包含範本填寫、合併修訂、證據盤點、舊圖重畫、逐頁圖表及排版驗收。
 metadata:
-  version: '1.3.0'
+  version: '1.4.0'
 ---
 # Word Report · 報告設計與驗收
 
 **Read one guide before editing. 修改前先讀一份完整指南。**
 
 [English guide](guide.md) · [繁體中文指南](guide.zh-TW.md)
+
+讓讀者能找到並核對證據。情境照可以帶出章節，內頁應讓主張、資料、單位和限制就近出現。
+
+Help readers locate and check evidence. A contextual photo can open a section. Keep the claim, data, units and caveat together on evidence pages.
 
 Use the requested language, otherwise follow the user. For two editions keep facts, names, units, limits and evidence aligned. Verify each document in its actual language. Retain user edits, URLs, forms and signatures. Stay within scope on local edits and audits.
 

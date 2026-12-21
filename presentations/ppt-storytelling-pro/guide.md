@@ -2,6 +2,16 @@
 
 # PPT Storytelling Pro
 
+## Start with the reader's task
+
+State the one fact or decision that should register first. Study a transferable choice such as a shared baseline, whitespace, type contrast or color role. Recompose with your own material and record the source and tradeoff. Never paste a designer's finished page as the background. Use photos for context, charts for verification and explicit labels for generated illustrations.
+
+Lay out the content without decoration first. Use a consistent grid, type hierarchy and spacing. Reserve each accent for one meaning and back it up with words or shape. Compare two compositions of the hardest page at equal width, at thumbnail size, in grayscale and at delivery size. If decoration wins the first glance or removing an image helps, reduce or remove it. Keep rejected variants outside the published package.
+
+**Match the treatment to the page.** A cover may use a real, redistributable photograph. Compare a plain version and two blur strengths. Apply blur and tint to the backdrop only. Keep titles, controls and evidence sharp. Chapter openers locate the audience and pose the next question. Keep tabs in stable positions and identify the current chapter with text and a rule. Hubs offer choices. Use separate hubs when return scopes differ. A quick route can jump to one evidence slide inside a chapter, while a deep route starts at the divider and covers the section. Refresh real thumbnails and verify return and re-entry. A short linear talk may need no menu.
+
+On data slides, tie an accent to the evidence. For a six-request shortfall, match the numeral to the interval from 58 to 64 on two aligned scales of 80. Cover the title and recompute. Remove a large tool photo if it steals comparison space. See the [complete two-hub example](examples/photo-hubs/README.md).
+
 **For an actual deck, save one v5 plan before building.** For a simple linear talk, open [a one-minute revision](examples/seats/revision.en.png), adapt [the short Python authoring example](examples/seats/author.en.py) and use [Briefing](scripts/briefing.py) to emit that same plan. Copy the reasoning structure, never the data. For complex decks use the full contract below. Keep the editable presentation, plan, notes and real exported proof together in the working directory. Name a real evidence object or group on every applicable slide. Never bind a title to stand in for its proof. If a check fails, repair the actual visual or text and keep the intended claim. Do not relax a check to match a deficient render. Run the exported-file checks below before reporting completion. Deliver only what was requested.
 
 **For rate targets.** Read [population and action checks](references/checks.md) first. Bind a fixed cohort to v5. Separate actual versus goal from category composition. Show the conditional upper bound and what could still change. Tie action to the original window. With a running deadline, propose immediate triage and recount the same cohort after verification. Avoid adding an unspecified pilot or reporting interval. Compare dates, responsibility and populations in the actual speaker notes across editions.
