@@ -44,6 +44,36 @@ Inventory entities, directions, parameters, states, warnings and sources before 
 ## Word layout
 
 - Build native heading levels, numbering, indents, searchability and editable prose. A starting point for body spacing is 4–6 pt after a paragraph. Add more separation between groups than within them, then inspect the export.
+
+### Traditional Chinese formal reports: levels and indents
+
+Follow the template or organizer rules first. Without them, use these defaults for zh-TW formal reports (competition reports, proposals, official-style documents):
+
+Positions are measured in cm from the inner edge of the left margin, so they equal Word's left indent. "Number" is where the number or first line starts; "text" is where wrapped lines align (Word's left indent). The difference is the hanging indent. At 12 pt one Chinese character is about 0.42 cm.
+
+| Level | Number | Number at | Text at | Right indent | Size | Bold | Space before |
+|---|---|---|---|---|---|---|---|
+| Cover title | — | centered | — | — | 20 pt | yes | — |
+| 1 | 壹、 | 0 | 1.13 | 0 | 16 pt | yes | 12 pt |
+| 2 | 一、 | 0 | 0.85 | 0 | 12 pt | yes | 8 pt |
+| 3 | （一） | 0.85 | 2.12 | 0 | 12 pt | yes | 4 pt |
+| 4 | 1. | 2.12 | 2.97 | 0 | 12 pt | yes | 4 pt |
+| Lead (right after 壹、) | — | 0.85 (first line, 2 characters) | 0 | 0 | 12 pt | no | 2 pt |
+| Body | — | text position of the latest heading | same | 0.4 | 12 pt | no | 2 pt |
+| Bullet | • | text position of the latest heading | +0.5 | 0.4 | 12 pt | no | 2 pt |
+| Sub-bullet | ◦ | parent bullet symbol +0.5 | own symbol +0.5 | 0.8 | 12 pt | no | 2 pt |
+
+Type the numbers as text rather than Word auto-numbering so the indents are exact, with no tab between number and heading. Use 0 pt after, single line spacing, and justify body text and bullets.
+
+See [examples/zh-tw-levels](../examples/zh-tw-levels/README.md) for the good and bad samples. Check the result with `python scripts/check_zh_levels.py report.docx` and fix the paragraphs it lists on FAIL.
+
+- **Hanging indents.** Wrapped lines align with the first character after the number, never with the number. Never align with spaces or full-width spaces.
+- **Lead paragraphs.** Indent the first line of each section's lead paragraph by 2 characters, justified.
+- **Split long paragraphs.** A paragraph of more than about four lines with several claims becomes a bold sub-heading plus bullets, one sentence each. Leave single sentences as indented body text. Never format a whole sentence as a bold heading.
+- **Fonts.** Chinese in DFKai-SB (標楷體) or the template font; Latin text and digits in Times New Roman, set separately in the East Asian and ASCII font slots. Use only three sizes: 20/16/12 pt.
+- **Mixed text.** Keep digits, units, file and program names half-width; use full-width punctuation in Chinese sentences. Keep expressions such as `e^-1` from breaking at line ends; rewrite as exp(−1) if needed.
+- **Trap: indents not taking effect.** Template paragraphs often carry character-unit indents (leftChars, firstLineChars, hangingChars on w:ind) that override centimetre values. Clear them before setting centimetres, then export to PDF and confirm each level steps in.
+- **Check.** In the PDF, confirm on every page that each level has the same indent, wrapped lines align with text, no heading is stranded at a page foot and every section uses the same format.
 - For a large bottom gap check manual breaks, sections, page break before, chains of keep-with-next, keep-lines-together, unsplittable rows, fixed heights and image wrapping. Protect intentional standalone forms. Preserve readable space.
 - Squares and line-break arrows in the margin can be nonprinting marks. Inspect the PDF and list definition before changing pagination.
 - For multiple examples use a short centered label, consistently sized image, numbered caption and source, then left-aligned interpretation. When explaining a method, connect an original, the same specimen enlarged, and an explicit schematic.
