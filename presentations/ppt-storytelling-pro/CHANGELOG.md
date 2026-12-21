@@ -2,23 +2,27 @@
 
 # Changelog
 
-## 1.4.0 — Photographic cover and chapter navigation
+## 1.0.0 — Unified official baseline
+
+- Added an anonymized archive inventory, 12 evidence-to-rule cases, nine original visual comparisons, bilingual summaries, canonical six-layer rules and regression checks. The official metadata is normalized to 1.0.0 at the maintainer’s request, without removing the previously developed features or rewriting Git history. Historical labels below identify development milestones, not additional active releases.
+
+### Historical milestone (formerly 1.4.0) — Photographic cover and chapter navigation
 
 - Added a 14-slide [pilot proposal](examples/photo-hubs/README.md) with single-slide and section returns.
 - Quick anchors may name an evidence slide inside their chapter. Tests reject cross-chapter targets. The guides cover accent roles, reading order and backdrop selection.
 
-## 1.3.0 — Targets and categories
+### Historical milestone (formerly 1.3.0) — Targets and categories
 
 - Record a fixed cohort in v5, check its upper bound and compare editions. Native slide inspection now flags goal ticks entering category bars.
 
-## 1.2.0 — English and Traditional Chinese
+### Historical milestone (formerly 1.2.0) — English and Traditional Chinese
 
 - One entry point for both languages, with matched workflows, worksheets, case studies and checks.
 - Editable English editions of both short decks include native notes, v5 plans, re-exported comparisons and rebuild commands. Speaker cues accept a real deck for slide IDs and localized headings.
 - The lesson, mechanism workshop, single-frame workshop and Fieldwork deck also include Traditional Chinese native files, exported previews and a reproducible localization tool.
 - Strict folio checks recognize a consistent footer prefix and still reject wrong counters, misleading evidence titles and hidden targets.
 
-## 1.1.0 — Rendered comparisons and a short decision briefing
+### Historical milestone (formerly 1.1.0) — Rendered comparisons and a short decision briefing
 
 - Added a one-minute decision case, compact authoring helper for linear v5 plans and a combined static export check.
 - Added a four-slide Traditional Chinese briefing with fully editable marks, v5 plan, presentation notes, reproducible builder and design studies.
@@ -27,7 +31,7 @@
 - Made a visual reference, a first proof and an equal-size retest explicit before carrying a design across the deck. Plan schema remains v5.
 - Desktop exports were inspected. This does not certify delivery time, audience comprehension or accessibility in a live presentation.
 
-## 1.0.0 — Initial official release
+### Original baseline contents
 
 - Unified six-layer understanding-first presentation workflow, from audience intent and MECE reasoning to visual language, native PowerPoint engineering and refinement.
 - One Presentation Plan v5 for evidence, mechanisms, concepts, visual objects, states, chapters and playback visits, including multi-depth routes.

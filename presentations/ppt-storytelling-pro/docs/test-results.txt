@@ -1,3 +1,5 @@
+Existing report preserved from the previous repository head (historical, not a fresh full-suite run):
+
 PASS lesson
 PASS product
 PASS starter
@@ -112,3 +114,15 @@ PASS examples/product-proposal/plan.json
 PASS examples/seats/plan.json
 14 package checks passed
 All v5 suites completed. No desktop playback or human validation implied.
+
+Evolution Showcase 1.0.0: fresh local trace and asset-hash checks on merged playbooks:
+PASS 12 case records link to evidence, canonical rules and reviewed original visuals
+PASS 41 anonymous deck records and 595 physical slides
+PASS 41 deck and 8 audit family locators
+PASS nine original schematic assets
+PASS no source decks, archives or private documents in Evolution Showcase
+PASS unknown source locator rejected
+PASS missing before/after evidence rejected
+PASS nonexistent canonical heading rejected
+PASS unreviewed image rejected
+9 evolution regression checks passed

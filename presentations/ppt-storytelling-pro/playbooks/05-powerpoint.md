@@ -6,6 +6,8 @@
 
 ## Choose operations after meaning
 
+Do not reveal a directed comparison or improvement arrow before both endpoints are visible; reveal the measured result and the material comparability or causal qualifier together. Verify the spoken claim against the current state, not the next click or a future slide.
+
 Distinguish reading, speaking and appearance order. Start with the required state, then choose an editable shape/chart/table/diagram or sharp authorized image; use appropriate icons/independent background. Keep a visible semantic object stable across states. Use explicit object names and stable IDs; model objects have one semantic role, individual instances belong to one physical slide. `introduce`, `keep`, `move`, `transform`, `exit`, `reappear` describe a lifecycle; replacement of identity is exit + introduce. Use animation for the intended event (input appears, processing, output, comparison, prediction, correction, recombination); not automatic effects after finishing layout. Use sequential static slides or Morph for continuity when that preserves readability and exports; choose entrance/exit/masks only when valid. A masked shape may be in XML but not visible. Check object endpoints, source text, layers and click timing at each actual state. Preserve R/S/A (reading/speaking/appearance) distinction.
 
 ## Navigation and scope

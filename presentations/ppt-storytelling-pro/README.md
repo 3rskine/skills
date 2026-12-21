@@ -10,7 +10,15 @@ A logic-first Agent Skill for transforming complex ideas into clear, persuasive,
 
 [English guide](guide.md) · [Skill entry](SKILL.md) · [Flagship showcase](examples/product-proposal/README.md) · [Evaluation](evals/benchmark.md)
 
-## Version 1.2.0 · Bilingual workflows and editable examples
+## Evolution Showcase — from real review to skill rules
+
+[Explore the evolution](examples/evolution/README.md) · [12-case before/after casebook](examples/evolution/casebook.md) · [Anonymous inventory](examples/evolution/archive-index.md) · [Rule trace](examples/evolution/rule-trace.json)
+
+![Observable behavior before technical specifications](examples/evolution/visuals/01-function.png)
+
+A retrospective of 41 distinct PowerPoint snapshots, 595 physical slides, 12 evidence-to-rule cases and nine original schematics. Human-supervised comparisons, prior QA and inferred transfer rules are deliberately separated. No private source slides or competition results are published.
+
+## Bilingual workflows and editable examples
 
 [One-minute redesign](examples/seats/README.md) · [55-second deck](examples/seats/seats.en.pptx) · [short v5 authoring example](examples/seats/author.en.py). Compare all three draft and revised slides. The plan, notes and renders are checked together with the optional proof utility.
 
@@ -33,7 +41,7 @@ Each edition covers 34 slides. Use one language-specific plan per deck. The visu
 
 ## Language and release
 
-Version 1.0.0 is the first official release, with all six playbooks organized around one Presentation Plan v5 (the internal data format, independent of the release number). Teaching, research and multi-depth decisions now share claims, evidence, concept states, object identities and real playback routes. There is no second depth contract or legacy schema in the active skill. Both English and Traditional Chinese have full workflows, templates, examples and review protocols. Choose the requested delivery language. All six worked presentations include editable decks and actual exports in both languages.
+The unified official version is 1.0.0; it retains all prior development work, with all six playbooks organized around one Presentation Plan v5 (the internal data format, independent of the release number). Teaching, research and multi-depth decisions now share claims, evidence, concept states, object identities and real playback routes. There is no second depth contract or legacy schema in the active skill. Both English and Traditional Chinese have full workflows, templates, examples and review protocols. Choose the requested delivery language. The original six worked presentations include editable decks and actual exports in both languages.
 
 ## What makes it different?
 

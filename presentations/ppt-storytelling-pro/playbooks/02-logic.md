@@ -6,11 +6,15 @@
 
 ## Three structures, three jobs
 
+Audit every directed edge as a sentence: which source enters which operation, in what stage, with which permission, and producing what output? In identity matching, distinguish reference-only permitted adaptation from reference/query comparison at inference; an unknown query may enter inference but its hidden target label cannot enter supervision. Check the diagram and script against the same edge list.
+
 Argument tree: what must be believed or decided, supported by why-so reasons. Evidence tree/ledger: why those claims are warranted. Mechanism graph: how the method, process or institution actually operates. Read downward (Why so?) and upward (So what?). A speaking route may cross the trees; classification is not narration. Choose one partition dimension per parent (stakeholder, benefit/cost/risk, time, process, intervals, formula or binary split); swap siblings, merge overlaps, test edges and search residual categories. Exhaust decision-relevant scope, not the whole domain; never force three reasons. Callbacks and purposeful recaps are not duplicate arguments.
 
 For every consequential mechanism identify inputs, sources, actors/tools, operations, states, labels, output cardinality and units, controls, owners, prerequisites and feedback. Type relations (data flow, operation, control, comparison, supervision, causation, feedback, containment). Distinguish training/building, calibration, use and evaluation. A ground-truth label is not a learned embedding; unknown query labels do not supervise ordinary inference. When a shared model processes reference and query, preserve shared identity/parameters. Draw feedback only where something changes. Separate a proposed mechanism from measured performance. Check all endpoints and relationships against the source. For a simple decision, a role/action flow may suffice; for a result without a mechanism mark not applicable with reason.
 
 ## Claim and evidence discipline
+
+An illustrative parameter-selection question, a selection-set observation and its independent holdout result are separate evidence contexts. Never infer the winning parameter from a later bundled result; retain the fair selection procedure, evaluation split and uncertainty in the relevant reveal state.
 
 Each claim has its own ID, sentence, condition and evidence IDs. Record source locator/version, kind, comparable scope (task, split, metric, population, denominator, units, period and variables), and boundary in the ledger. Do not promote a case figure to live data, an estimate to a commitment, a target to a result, a correlation to cause, or a postmortem to proven explanation. Preserve relevant case-given numbers. Make agent-added assumptions separately visible. Place material qualifications near the number and in the title if the title alone could mislead. Do not erase given evidence simply because a case is fictional.
 

@@ -1524,6 +1524,51 @@
       "sha256": "39016260317c973ef7ef6d084548eed77e5505b0d8e76712f040833ec29c62ef",
       "source": "Fieldwork fictional training case. Embedded photo by ProjectManhattan, https://commons.wikimedia.org/wiki/File:Warehouse_goods.jpg. Native blur and overlay. Preview from desktop PowerPoint output.",
       "rights_status": "Original presentation and layout under repository MIT. Photograph CC0 1.0."
+    },
+    "examples/evolution/visuals/01-function.png": {
+      "sha256": "a670b69078d5e0637865d6a06830f0ae497bdd5b90fc54318fab341b9f3a4d49",
+      "source": "Original educational schematic drawn for the anonymized Evolution Showcase; not source-slide imagery.",
+      "rights_status": "Original project material; public distribution authorized by maintainer for this showcase."
+    },
+    "examples/evolution/visuals/02-mechanism.png": {
+      "sha256": "1770b86d23d605324e2f70e27e66d1467892276e4def81f4b4d1a83c8fefb019",
+      "source": "Original educational schematic drawn for the anonymized Evolution Showcase; not source-slide imagery.",
+      "rights_status": "Original project material; public distribution authorized by maintainer for this showcase."
+    },
+    "examples/evolution/visuals/03-invariant.png": {
+      "sha256": "a47e0ef3e4d89d0df7bb96fc2118b521d7d7e095a621cd82565ac61bb53b4af2",
+      "source": "Original educational schematic drawn for the anonymized Evolution Showcase; not source-slide imagery.",
+      "rights_status": "Original project material; public distribution authorized by maintainer for this showcase."
+    },
+    "examples/evolution/visuals/04-sequence.png": {
+      "sha256": "114dbcd3e024b400493a2780e7230401b6e948e80c93aad570d34a009128e44e",
+      "source": "Original educational schematic drawn for the anonymized Evolution Showcase; not source-slide imagery.",
+      "rights_status": "Original project material; public distribution authorized by maintainer for this showcase."
+    },
+    "examples/evolution/visuals/05-reveal.png": {
+      "sha256": "b7389750319d7e35425f6af0ed88fa4f5aac91c10659f2b1b849ded1813d2b0e",
+      "source": "Original educational schematic drawn for the anonymized Evolution Showcase; not source-slide imagery.",
+      "rights_status": "Original project material; public distribution authorized by maintainer for this showcase."
+    },
+    "examples/evolution/visuals/06-boundary.png": {
+      "sha256": "eb1536a4018c29a5db88f55bd0ee46322a19d21009cb62ad11aecc33039dce72",
+      "source": "Original educational schematic drawn for the anonymized Evolution Showcase; not source-slide imagery.",
+      "rights_status": "Original project material; public distribution authorized by maintainer for this showcase."
+    },
+    "examples/evolution/visuals/07-evidence.png": {
+      "sha256": "ec159acd2d2dc371c091f023b203c1b9db4ca2f7da0390486117f7a7c25f48ae",
+      "source": "Original educational schematic drawn for the anonymized Evolution Showcase; not source-slide imagery.",
+      "rights_status": "Original project material; public distribution authorized by maintainer for this showcase."
+    },
+    "examples/evolution/visuals/08-route.png": {
+      "sha256": "86d1ab523e2edc2cc1e7a51937f73c72061309ad9a3d6e20825d4767e1195a22",
+      "source": "Original educational schematic drawn for the anonymized Evolution Showcase; not source-slide imagery.",
+      "rights_status": "Original project material; public distribution authorized by maintainer for this showcase."
+    },
+    "examples/evolution/visuals/09-local.png": {
+      "sha256": "95e51c0560151b4e99c8d7d3734c9e60736ef6a6c58ab1531a669902cb5bccb8",
+      "source": "Original educational schematic drawn for the anonymized Evolution Showcase; not source-slide imagery.",
+      "rights_status": "Original project material; public distribution authorized by maintainer for this showcase."
     }
   }
 }

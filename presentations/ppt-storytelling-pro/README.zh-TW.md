@@ -1,6 +1,6 @@
 [English](README.md) · [繁體中文](README.zh-TW.md)
 
-# PPT Storytelling Pro 簡報敘事與製作
+# PPT Storytelling Pro 1.0.0 簡報敘事與製作
 
 [實景照片封面、章節頁籤和快速／深入樞紐](examples/photo-hubs/README.zh-TW.md)
 
@@ -8,7 +8,15 @@
 
 [技能入口](SKILL.md) · [繁中操作指南](guide.zh-TW.md) · [分層提案](examples/product-proposal/README.zh-TW.md) · [評測方法](evals/benchmark.zh-TW.md)
 
-## 1.2.0 雙語版
+## Evolution Showcase：從錯誤到規則
+
+[完整演進展示](examples/evolution/README.zh-TW.md) · [12 組錯誤／修正對照](examples/evolution/casebook.md) · [匿名盤點](examples/evolution/archive-index.md) · [規則追溯表](examples/evolution/rule-trace.json)
+
+重檢 41 份不同簡報、595 張實體投影片，整理 12 組失敗與修正案例，附 9 張原創重繪圖。辨別人工監修前後、既有 QA、事後歸納規則，不公開原始比賽檔或成果。
+
+![先理解功能與可觀察行為](examples/evolution/visuals/01-function.png)
+
+## 雙語流程與可編輯範例
 
 [一分鐘改稿](examples/seats/README.zh-TW.md)有[三頁簡報](examples/seats/seats.pptx)及[短版計畫程式](examples/seats/author.py)。三頁都能比較初稿及改稿。另有[四頁主管簡報](examples/coast/README.zh-TW.md)、[可編輯檔](examples/coast/coast.pptx)及[兩種開場](examples/coast/revision.png)。兩個案例均有繁中和英文簡報、計畫、講者提示、實際匯出對照與重建方式。
 

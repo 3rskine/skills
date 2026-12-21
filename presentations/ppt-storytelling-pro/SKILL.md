@@ -2,7 +2,7 @@
 name: ppt-storytelling-pro
 description: Plan, create, audit and improve editable PowerPoint presentations, evidence-based stories, short briefings, teaching decks, speaker notes and interactive Zoom routes. 規劃、製作、修改、重建及驗收 PPTX 簡報、提案、課程、研究說明、講稿及互動導覽。
 metadata:
-  version: '1.4.0'
+  version: '1.0.0'
   methodology: Logic-First Presentation (LFP)
 ---
 # PPT Storytelling Pro · 簡報敘事與製作
@@ -36,3 +36,5 @@ For fixed-count targets, [check the denominator](references/checks.md) with Brie
     python scripts/proof_deck.py plan.json deck.pptx deck.pdf fresh-proof
 
 [Scope of checks](references/checks.md) · [查核範圍](references/checks.zh-TW.md)
+
+[Evolution Showcase: documented failure → correction → rule](examples/evolution/README.md) · [演進案例：失敗、修正及規則](examples/evolution/README.zh-TW.md)。Use the cases to diagnose failures at the originating layer; never impose their exact slide structures.

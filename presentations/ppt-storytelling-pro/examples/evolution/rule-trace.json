@@ -1,0 +1,262 @@
+{
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "E01",
+      "title": "Meaning before technical dimensions",
+      "evidence": "G21 p8 → G22 p8; A01 pp2–3",
+      "provenance": "Human-supervised snapshot comparison",
+      "before": "The early frame names input groups and vector dimensions but provides little intuitive meaning.",
+      "after": "The final frame uses visible game-behavior examples and places the encoder at the right; numeric dimensions can remain in spoken detail.",
+      "root_cause": "The transition from input to output needs a functional bridge, not a list of specifications.",
+      "playbook": "03-story",
+      "heading": "Model understanding, not page numbers",
+      "rule": "At first use pair an abstraction with an observable example; cover the jargon and ask what is being observed. Preserve technical specifications where they affect a decision.",
+      "verification": "Newcomer describes each input and predicts the next operation; inspect actual screen and script.",
+      "verification_kind": "manual",
+      "visual": "01-function.png",
+      "source_ids": [
+        "A01",
+        "G21",
+        "G22"
+      ]
+    },
+    {
+      "id": "E02",
+      "title": "Separate model, output and label",
+      "evidence": "G10 p7 → G11 p7; G22 pp8–9; A02",
+      "provenance": "Documented agent QA repair, reinforced in final snapshot",
+      "before": "A dense architecture and repeated labels place input, representation and technical names together; definitions lag the diagram.",
+      "after": "A single record fans into observable inputs, enters the shared encoder and produces distinct representations.",
+      "root_cause": "An argument about quality cannot replace the mechanism graph: supervision is not output.",
+      "playbook": "02-logic",
+      "heading": "Three structures, three jobs",
+      "rule": "Require typed inputs, operation, result and supervision; define every endpoint before its first use.",
+      "verification": "Trace all edges from source; try replacing label with vector and reject the semantic error.",
+      "verification_kind": "manual + plan structure",
+      "visual": "02-mechanism.png",
+      "source_ids": [
+        "A02",
+        "G10",
+        "G11",
+        "G22"
+      ]
+    },
+    {
+      "id": "E03",
+      "title": "Change one condition, not the whole scene",
+      "evidence": "G21 p10 → G22 p10; A01 pp2–3",
+      "provenance": "Human-supervised snapshot comparison",
+      "before": "Earlier representation comparison uses several simultaneous items and exposes condition change through separate visual cues.",
+      "after": "Final treatment holds the identity example stable and changes the role/condition cue; animation order is reconstructed from native settings in the audit.",
+      "root_cause": "The audience needs to identify the invariant and the changing variable without hunting.",
+      "playbook": "04-visual",
+      "heading": "Whole deck, sequence, frame",
+      "rule": "Preserve exact semantic identity, position and comparison baseline; move or transform only meaningful variables. Do not imply learned vectors are numerically identical merely because the illustration holds identity constant.",
+      "verification": "Ask which object and condition changed; verify stable roles in actual states.",
+      "verification_kind": "manual + object lifecycle",
+      "visual": "03-invariant.png",
+      "source_ids": [
+        "A01",
+        "G21",
+        "G22"
+      ]
+    },
+    {
+      "id": "E04",
+      "title": "A sequence may share one title",
+      "evidence": "G22 pp11–14,22–24; A01 pp1,3–4",
+      "provenance": "Final snapshot observation; transfer rule inferred",
+      "before": "A rigid one-new-title-per-page rule would treat repeated titles as redundant. The early module draft G05 arranges by technical topics.",
+      "after": "The final sequence keeps a common question on its first stages and graphic grammar throughout: mixed points, desired groups, known references, then a query.",
+      "root_cause": "A new frame is a new judgment, not necessarily a new argument.",
+      "playbook": "03-story",
+      "heading": "Model understanding, not page numbers",
+      "rule": "Permit repeated titles inside one concept if every frame changes meaningful evidence or state and resolves the segment question. If removing a frame changes nothing, merge it.",
+      "verification": "Delete middle state; check prerequisites and whether audience can answer the segment question.",
+      "verification_kind": "manual + plan concepts",
+      "visual": "04-sequence.png",
+      "source_ids": [
+        "A01",
+        "G05",
+        "G22"
+      ]
+    },
+    {
+      "id": "E05",
+      "title": "Do not reveal a requested prediction",
+      "evidence": "G21 p19 → G22 p19; A01 pp2–3; A03",
+      "provenance": "Human-supervised snapshot comparison plus later review",
+      "before": "Earlier title states the validation procedure while asking about a parameter; prediction becomes a prompted answer.",
+      "after": "Final screen poses the choice first and reveals the fair selection procedure after a click. It does not establish an optimal parameter.",
+      "root_cause": "Opening questions are valid only if meaningful reasoning remains possible; answer can leak through text, notes, colors or preview.",
+      "playbook": "03-story",
+      "heading": "Model understanding, not page numbers",
+      "rule": "Separate question, clues, pause, explanation and transfer. If asking a decision rather than teaching a prediction, state the recommendation directly.",
+      "verification": "Read initial title, notes, color, thumbnail and previous state; inspect after reveal; swap clues.",
+      "verification_kind": "manual + literal leakage check",
+      "visual": "05-reveal.png",
+      "source_ids": [
+        "A01",
+        "A03",
+        "G21",
+        "G22"
+      ]
+    },
+    {
+      "id": "E06",
+      "title": "Keep known reference and unknown query separate",
+      "evidence": "G10 p9 → G11 p9; A02",
+      "provenance": "Documented agent QA repair",
+      "before": "The QA records a draft connector that could imply unknown input participates in adaptation.",
+      "after": "The later screen isolates reference-only adaptation and shows both reference and query entering comparison at use time.",
+      "root_cause": "Data use boundaries are part of correctness, not a footnote.",
+      "playbook": "02-logic",
+      "heading": "Three structures, three jobs",
+      "rule": "Separate learning, permitted adaptation and inference lanes. An unknown query cannot be used as ground-truth supervision. A shared encoder is the same actor across both paths.",
+      "verification": "Trace every input and endpoint; reject a wrong or ambiguous connector even if labels are present.",
+      "verification_kind": "manual + mechanism structure",
+      "visual": "06-boundary.png",
+      "source_ids": [
+        "A02",
+        "G10",
+        "G11"
+      ]
+    },
+    {
+      "id": "E07",
+      "title": "An evaluation counterexample is not a causal result",
+      "evidence": "G11 pp12–15; G13 pp12–16; G22 pp18–25; A02,A04",
+      "provenance": "Documented agent QA repair; retained final structure",
+      "before": "A setting that improves a selection set may regress on independent evaluation. A toy parameter choice, historical baseline and final combined score are separate evidence contexts.",
+      "after": "Show selection vs holdout, keep an earlier incomparable baseline off the trend, and label the combined result as a bundle.",
+      "root_cause": "A polished chart cannot fix incomparable denominators or causal overclaim.",
+      "playbook": "02-logic",
+      "heading": "Claim and evidence discipline",
+      "rule": "Never combine non-comparable scores or assign a bundle gain to its components. Distinguish teaching illustration, observed experiment and reflection.",
+      "verification": "Review private evidence definitions; synthetic mutation: changed split or isolated-claim/bundled-result mismatch must fail review.",
+      "verification_kind": "manual + evidence/comparison checks",
+      "visual": "07-evidence.png",
+      "source_ids": [
+        "A02",
+        "A04",
+        "G11",
+        "G13",
+        "G22"
+      ]
+    },
+    {
+      "id": "E08",
+      "title": "A hub returns understanding, not only position",
+      "evidence": "G06 → G07 p3 → G11 pp3,6,8,11 → G22 pp4–7; A02,A05",
+      "provenance": "Documented navigation iteration; final snapshot retains principle",
+      "before": "Earlier detail was hidden at the end; a later hub marked progress without sufficiently recapping knowledge.",
+      "after": "Place evidence inside chapters, carry completed findings into overview, distinguish preview from proven finding and preserve active next focus.",
+      "root_cause": "Navigation should integrate the story. A physical return can be the wrong conceptual state.",
+      "playbook": "03-story",
+      "heading": "Route-first depth architecture",
+      "rule": "Plan visits, not just destinations. On each return articulate what was learned; never present a preview as a proven result. Use no hub if linear route is sufficient.",
+      "verification": "Follow normal and interruption paths; compare each recap with visited evidence.",
+      "verification_kind": "manual + route structure",
+      "visual": "08-route.png",
+      "source_ids": [
+        "A02",
+        "A05",
+        "G06",
+        "G07",
+        "G11",
+        "G22"
+      ]
+    },
+    {
+      "id": "E09",
+      "title": "A short route must be independently complete",
+      "evidence": "P01 pp1–7 → P02 pp1–9 → P03; current Fieldwork example; A03",
+      "provenance": "Documented product showcase feedback; later original example",
+      "before": "In the long version, before/after UI and required evidence were split across pages; the first chapter preview alone could not support the promised short talk.",
+      "after": "Combine essential comparison on entry, put deeper diagnostic and engineering evidence in its chapter, distinguish quick/deep modes, give intermediate return.",
+      "root_cause": "Time is not slide count. Depth is controlled by decision-relevant questions, not the existence of Zoom.",
+      "playbook": "03-story",
+      "heading": "Route-first depth architecture",
+      "rule": "Test the minimum complete route without reading deeper material. Deep mode earns its space through named consequential questions and clear exits.",
+      "verification": "Walk planned 30 s, 2 min, 5 min routes; audit coverage, links, return flags and time budget. Desktop runtime still required.",
+      "verification_kind": "manual + route/OOXML checks",
+      "visual": "08-route.png",
+      "source_ids": [
+        "A03",
+        "P01",
+        "P02",
+        "P03"
+      ]
+    },
+    {
+      "id": "E10",
+      "title": "Reveal the evidence before the conclusion",
+      "evidence": "G10 p15 → G11 p15; G22 pp22–25; A01,A02",
+      "provenance": "Documented agent QA repair, final snapshot observation",
+      "before": "QA found an improvement arrow appearing before its endpoint. A set of simultaneous changes could also invite per-change attribution.",
+      "after": "Reveal related interventions first, then outcome and limitation together. Use separate pages if return or comparison needs stable states.",
+      "root_cause": "The state must support the words now spoken, not a claim that only appears next.",
+      "playbook": "05-powerpoint",
+      "heading": "Choose operations after meaning",
+      "rule": "An arrow cannot announce an unseen endpoint. Choose click, new physical slide or Zoom from actual meaning, dwell and revisit needs.",
+      "verification": "Inspect every supported state and synchronized speech; validate target existence and check reveal ordering.",
+      "verification_kind": "manual + artifact anchors",
+      "visual": "07-evidence.png",
+      "source_ids": [
+        "A01",
+        "A02",
+        "G10",
+        "G11",
+        "G22"
+      ]
+    },
+    {
+      "id": "E11",
+      "title": "Narrow edits must preserve the story",
+      "evidence": "G22 → G23; A01 pp3,5–6; L08,L09",
+      "provenance": "Documented numbering repair; later regression fixture",
+      "before": "The archive found stale full-deck and section numbering; one note discussed the previous stage after another stage was shown.",
+      "after": "Repair counters in physical order, use an unoccupied location where animation labels appear; audit notes separately rather than silently rewriting them.",
+      "root_cause": "A whole-deck rebuild for a local edit can break authored timing and playback.",
+      "playbook": "06-qa",
+      "heading": "Root-cause iteration and regression",
+      "rule": "Freeze scope, diff actual file, recheck dependent notes, numbering, thumbnail, location and routing; disclose unresolved note mismatch.",
+      "verification": "Run footer mutation and artifact comparison; visually check dynamic collisions.",
+      "verification_kind": "manual + literal artifact checks",
+      "visual": "09-local.png",
+      "source_ids": [
+        "A01",
+        "G22",
+        "G23",
+        "L08",
+        "L09"
+      ]
+    },
+    {
+      "id": "E12",
+      "title": "Same material, different audience priorities",
+      "evidence": "G12 → G13 → G22 (branches, not proven direct ancestry); A04,A06; P01–P03",
+      "provenance": "Explicit briefs and archive comparison; inferred generalization",
+      "before": "Fixed chapter count, mandatory Zoom or fixed physical page budget would mishandle a compact linear brief or an explanatory sequence.",
+      "after": "Compact linear branch prioritizes scoring; low-density branch uses more states and Q&A; interactive final separates explanation and evidence; decision showcase uses depth.",
+      "root_cause": "Intent controls strategy and time allocation; no visual technique is universal.",
+      "playbook": "01-intent",
+      "heading": "Minimum complete communication",
+      "rule": "Define the audience decision/understanding, explicitly protected scope and shortest adequate path before choosing page count, animation or Zoom.",
+      "verification": "Compare listener requirements, local budget and complete coverage; measured rehearsal not inferred.",
+      "verification_kind": "manual + budget checks",
+      "visual": "08-route.png",
+      "source_ids": [
+        "A04",
+        "A06",
+        "G12",
+        "G13",
+        "G22",
+        "P01",
+        "P02",
+        "P03"
+      ]
+    }
+  ]
+}

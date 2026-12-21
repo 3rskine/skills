@@ -32,3 +32,5 @@ Given a game record with an unknown player identity, explain how a model can rep
 The [signal-classification teaching deck](README.md) is an original synthetic analogue of these communication problems, with editable diagrams, distinct visual vocabulary, staged learning/use, and a neutral-query prediction followed by a reveal. It is not a reproduction of the original Go competition slides.
 
 The [Fieldwork proposal](../product-proposal/README.md) demonstrates a different application of the same principles: complete decision coverage at three speaking depths. Use the appropriate narrative rather than imposing a management proposal structure on a research presentation.
+
+For the full trace of anonymized source snapshots, documented failures and human-supervised comparisons, see the [Evolution Showcase](../evolution/README.md).
