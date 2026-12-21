@@ -2,7 +2,7 @@
 name: icon-flowchart
 description: Design, redraw or review standalone architecture diagrams, data flows, decision paths, recovery and metric diagrams for websites, READMEs, papers, Word or slides. Produce editable SVG and PNG. 製作或重畫獨立架構圖、流程圖、系統拓樸、分支、回復與雙指標圖解。使用者說 icon、/icon 或 icon-flowchart 時適用。
 metadata:
-  version: '1.4.0'
+  version: '1.4.1'
 ---
 # Icon Flowchart · 架構圖與流程圖
 
@@ -22,7 +22,7 @@ Use only this installation's examples and supplied references. **Freeze who send
 
 1. Trace an actual input, the normal path, each exception and any return. If the exact case is bundled, disclose reuse and recheck each edge.
 2. Check an authorized professional icon library first. Generate a missing asset with an image tool if necessary. Never fabricate pictograms with drawing code.
-3. Render the editable SVG, PNG and equal-width comparison. Open the pair, hide color and check arrows and labels at the intended size. Redraw failed originals or drafts. Report any missing verification. Keep standalone requests standalone.
+3. Render the editable SVG, PNG and equal-width comparison. Open the pair, hide color and check arrows and labels at the intended size. Keep a valid original on a tie or loss. Check spacing and technical terms in context. Repair or redraw failed figures and retest. Report any missing verification. Keep standalone requests standalone.
 
 依指定語言交付，未指定就跟隨使用者。先開指南中最相近的**實圖**和 JSON。中英文共用相同結構，逐條核對角色、方向、數字、單位和條件，各自排版與驗收。
 
@@ -32,6 +32,6 @@ Use only this installation's examples and supplied references. **Freeze who send
 
 1. 用一筆輸入走過正常、失敗、回復與退回。題目已收進範例時，說明沿用範圍並重查每條線。
 2. 先上專業圖庫查找並確認授權。缺合適素材才用生圖工具，禁止用程式拼圖示。
-3. 產出 SVG、PNG 與等寬對照，實際打開，以交付尺寸和去色情境檢查。舊圖或新稿未達標都要重畫。說明未驗部分。只要一張圖時直接交圖。
+3. 產出 SVG、PNG 與等寬對照，實際打開，以交付尺寸和去色情境檢查。合格舊圖勝出或平手就保留。實際嵌入後驗留白與專業名詞，未達標則修補或重畫再驗。說明未驗部分。只要一張圖時直接交圖。
 
 For audits preserve the source. 只要求稽核時保留原件。 [Examples](README.md) · [範例](README.zh-TW.md)

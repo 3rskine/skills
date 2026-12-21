@@ -2,6 +2,14 @@
 
 # Can the reader trace one real case?
 
+## Compare the original with the proposed figure
+
+1. **Keep the stronger accurate figure.** Protect the original. Compare each figure with its replacement and any approved baseline at equal delivery width. Hide surrounding prose. Trace the same input, boundary, failure and return. Can readers still identify the sender, the condition and the next state? For a metric chart, can they still locate zero, signed values and units? Reject factual errors first. Keep a valid original if it wins or ties. Repair a local defect locally. Redraw when a required answer is missing or the revision clearly improves retrieval without losing another answer.
+2. **Check spacing in the actual destination.** Record the smallest label size, closest gap between unrelated elements and widest empty lane as a share of figure width. Inspect any overlap, clipped arrow, smaller type, loss of separation or empty lane growth of five percentage points or more. Treat this as a review trigger. Preserve channels needed for returns and separation between alternative paths. Reroute or wrap before reducing type. Recheck at the embedded size and in grayscale.
+3. **Check terms against the source.** Match node IDs and edge endpoints across languages. Verify full names, abbreviations, units, signs, equality and scope in visible labels, legends, captions and alternative text. A shared gateway must remain shared. For a rule that retries below 10 dB, trace 9, 10 and 11 dB. Only 9 retries. A change to ≤ or dBm changes the claim. Route checks alone cannot verify that meaning.
+
+Record the selected version, lookup answer, measurements, source and retest in working notes. Inspect both exports after changes. With no original, compare the first draft with the revision. Report unverified items explicitly.
+
 ## Start with the reader's task
 
 State the one fact or decision that should register first. Study a transferable choice such as a shared baseline, whitespace, type contrast or color role. Recompose with your own material and record the source and tradeoff. Never paste a designer's finished page as the background. Use photos for context, charts for verification and explicit labels for generated illustrations.
