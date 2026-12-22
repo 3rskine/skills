@@ -93,4 +93,5 @@ Calibrated example:
 4. Is every claim at its true strength (contrast, 即使, 可能)?
 5. Can someone who did not take part understand the point without inferring it? Conclusion and cause before evidence?
 6. Does each mechanism start with its purpose, walk a concrete example with a contrast case, and line up with the code?
-7. Typos and homophones (放部下 → 放不下, 名面上 → 名義上).
+7. Is each item one full sentence of 20–40 characters with a precise term and a visual anchor (bold, ①②③, table)? No paragraphs, no stubs.
+8. Typos and homophones (放部下 → 放不下, 名面上 → 名義上).
