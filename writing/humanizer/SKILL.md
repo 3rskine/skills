@@ -66,7 +66,26 @@ Applies to on-screen text and to answering the user's questions about code alike
 5. **Align code and prose**: show the whole block once, mark steps (①②③) in its comments, and walk the example in the same order.
 6. **If it still fails, change the approach**, not the wording: switch to a simpler method or a different picture instead of restating the same explanation.
 
-## 8. Checklist before delivering
+## 8. Length: the middle, with anchors
+
+Too long (paragraphs the reader skips) and too short (keyword stubs the reader cannot decode) both fail. Aim for the middle:
+
+- **One full sentence per item**, about 20–40 characters: name the point, then give the reason or the number. Not a paragraph, not a two-word stub.
+- **Precise terms over vague verbs**: 「搜尋時間最壞不是 O(1)」, not 「每次都要花時間找」; 「重複 free 造成未定義行為」, not 「歸還錯了會弄壞管理」; 「標頭 8 B 和對齊補齊 8 B」, not 「多用了一些」.
+- **Every longer sentence carries a visual anchor**: a bold keyword (**外部碎片**), a step marker (① ② ③), or a table column. The eye finds the point before reading the sentence.
+- **Lists of parallel items go in a table** with a short label column (缺點) and a one-sentence explanation column (說明).
+- **Each section opens with a transition** that says which question it answers (「② 極限：如果大小不同…」), so the reader knows why the next part exists.
+
+Calibrated example:
+
+| # | 缺點 | 說明 |
+|---|---|---|
+| ① | **空間開銷** | 借 32 B 實際占 48 B，多出的是**標頭 8 B** 和**對齊補齊 8 B** |
+| ③ | **搜尋時間** | 要先找到大小合適的空位，最壞**不是 O(1)**，每次耗時也無法預測 |
+
+> **② 極限**：如果大小不同、又不能搬動已借出的資料，**② 碎片就無法完全消除**，這是 Robson 在 1971 年證明的。
+
+## 9. Checklist before delivering
 
 1. Who reads this? Remove anything meant for the presenter or operator.
 2. Any "你", chatty verbs, or "我們" where a neutral phrasing works?
