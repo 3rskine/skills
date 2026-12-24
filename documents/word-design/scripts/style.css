@@ -1,0 +1,52 @@
+/* G(n)=跟著頁面放大  B(n)=內文，放大幅度三分之一  K(n)=程式碼。由 magazine.py 展開；全大寫代號是字型堆疊、色票與頁首。 */
+@page{size:A4;margin:18mm 15mm 16mm;@bottom-center{content:counter(page);font:9pt "Microsoft JhengHei";color:#5f6368}}
+@page cover{margin:0;@bottom-center{content:none}}
+PAGES
+*{box-sizing:border-box} html{-webkit-print-color-adjust:exact}
+body{font:12pt/1.55 "Microsoft JhengHei",EMOJI,sans-serif;color:#202124;margin:0;--g:1}
+.sheet{width:180mm;height:262mm;overflow:hidden;break-after:page;break-inside:avoid}.ch:last-of-type .sheet:last-child{break-after:auto}
+.in{height:100%;display:flex;flex-direction:column;justify-content:flex-start;font-size:B(12)}.in.sp{justify-content:space-between}.in>*{flex:none}
+.chh{display:flex;align-items:center;gap:14pt;background:var(--c);color:#fff;border-radius:8pt;padding:G(11) 18pt;margin-bottom:G(12)}
+.chh .no{font:900 G(46)/1 NUM}.chh h1{font:900 G(25)/1.25 HEAD;margin:0;color:#fff;word-break:keep-all;overflow-wrap:anywhere}.chh p{margin:1pt 0 0;font-size:B(12)}
+h2{font:900 G(18)/1.3 HEAD;color:var(--c);margin:G(15) 0 G(7);padding-left:9pt;border-left:6pt solid var(--c)}
+.in>h2:first-child,.in>h3:first-child,.in>figure:first-child,.in>.box:first-child,.in>.cols:first-child,.in>.run:first-child{margin-top:0}
+h3{font:bold G(14.5)/1.35 HEAD;color:var(--c);margin:G(10) 0 G(5)}
+h4{font:bold G(13)/1.35 HEAD;margin:0 0 2pt}
+p{margin:3pt 0 B(6)} strong{color:var(--ink)} ul{margin:3pt 0;padding-left:16pt} li{margin:B(2.5) 0}
+.lead{font-size:G(14);line-height:1.6;margin:0 0 G(9)}.lead strong{font-size:1.14em;color:var(--c)}
+.pull{margin:G(12) 0;padding:G(10) 0 G(10) 16pt;border-left:6pt solid var(--c);background:linear-gradient(90deg,var(--s),#fff)}
+.pull b,.pull span,h1,h2,h3,h4{text-wrap:balance}.pull b{display:block;word-break:keep-all;overflow-wrap:break-word;font:900 G(22)/1.3 HEAD;color:var(--c)}.pull span{font-size:B(12.5);color:#444}
+code{font-family:Consolas,"Microsoft JhengHei",EMOJI;font-size:.92em;background:#f1f3f4;border-radius:3pt;padding:0 3pt;color:#1a569e}
+.cols{display:grid;gap:14pt;margin:G(7) 0;align-items:start}.cols>div{min-width:0}.cols>div>:first-child{margin-top:0}
+.cards{display:grid;gap:9pt;margin:G(7) 0}
+.card{--c:#5f7da8;--s:#f3f6fb;background:var(--s);border-top:3.5pt solid var(--c);border-radius:4pt;padding:G(7) 10pt G(8);font-size:B(11);line-height:1.5;min-width:0}
+PALETTE
+.cols .card+.card{margin-top:G(8)}.cards .card+.card,.steps .card+.card,.flow .card+.card{margin-top:0}
+.card.c{text-align:center}.big{font:900 G(32)/1.12 NUM;color:var(--c);margin-bottom:3pt;white-space:nowrap}.big .num{font-size:calc(var(--z)*1pt);letter-spacing:-.02em}.big small{font:bold 12pt HEAD}
+.steps{display:grid;gap:9pt;align-items:end;margin:G(8) 0 G(12)}
+.steps .card{padding-bottom:calc((8pt + var(--k)*15pt)*var(--g))}
+.flow{display:grid;gap:16pt;margin:G(7) 0}.flow .card{position:relative;text-align:center;padding-left:5pt;padding-right:5pt}
+.flow .card:not(:last-child)::after{content:"➜";position:absolute;right:-14pt;top:40%;color:var(--c);font-size:12pt}
+.req{list-style:none;padding:0;margin:0;counter-reset:r}.req li{counter-increment:r;display:flex;gap:9pt;align-items:center;padding:G(5.5) 0;border-bottom:.75pt solid #dadce0;margin:0;font-size:B(12)}
+.req li::before{content:counter(r);flex:none;width:21pt;height:21pt;border-radius:50%;background:var(--c);color:#fff;font:bold 12pt/21pt NUM;text-align:center}
+.layer{list-style:none;margin:0;padding:0}.layer li{background:var(--s);border-radius:4pt;margin:0 0 5pt;padding:G(5) 10pt;font-size:B(11);display:grid;grid-template-columns:62pt 1fr;gap:6pt}.layer em{font-style:normal;color:#444}
+.tb{border-collapse:collapse;width:100%;margin:G(7) auto;font-size:B(11);line-height:1.45}.tb th,.tb td{padding:G(5) 9pt;border-bottom:.75pt solid #d5dbe3;vertical-align:middle}.tb th{background:var(--c);color:#fff;text-align:center}.tb td:first-child{text-align:center;font-weight:bold;color:var(--ink)}.tb tr:nth-child(even){background:var(--s)}
+.so{text-align:center;color:#5f6368;font-size:G(15);line-height:1.2}.cols .so+.card{margin-top:0}
+figure{margin:G(8) 0}figure img{width:min(100%,calc(var(--w)*var(--g)));display:block}figcaption{font-size:B(11.5);color:#444;margin-top:4pt;padding-left:8pt;border-left:2.5pt solid #c9d6ea}
+.aside{background:#fff8e8;border-radius:6pt;padding:G(6) 16pt G(8);margin-top:G(12)}.cbody>.aside{margin:0 0 9mm}.aside h3{color:#8a5a00;margin-top:3pt}
+.box{border:.75pt solid #d5dbe3;border-radius:5pt;margin:G(6) 0;overflow:hidden;background:#fafbfc}
+.bt{display:flex;justify-content:space-between;align-items:baseline;gap:8pt;padding:G(4) 10pt;background:#edf0f4;font:bold G(12)/1.4 HEAD}.bt i{font:9pt Consolas,"Microsoft JhengHei";color:#5f6368;white-space:nowrap}
+.out{background:#eef5fd;border-color:#a9c6ea;border-left:5pt solid #1a569e;margin:3pt 0 G(10)}.out .bt{background:#dbe9fa;font-size:G(13)}.out .bt b,.out .bt strong{color:var(--ink)}
+pre{margin:0;padding:G(5) 10pt G(6);font:K(10)/calc(1.12 + .28*var(--g)) Consolas,"Microsoft JhengHei",EMOJI,monospace;white-space:normal;word-break:break-word}
+.out pre{font-size:K(11);color:#0d2f5e;font-weight:600}.hl{background:transparent}.hl span{font-style:normal!important}.ln{white-space:pre-wrap}
+.cols pre{font-size:10pt}.cols .bt,.cols .out .bt{font-size:11.5pt}.cols .out pre{font-size:10.5pt}
+.cjkw{font-family:"Microsoft JhengHei",EMOJI;letter-spacing:.1em}
+.cmd{margin:2pt 0 2pt 10pt;color:#6b737c}.cmd pre{font-size:9pt!important;padding:0}
+.cover{page:cover;height:297mm;display:flex;flex-direction:column}
+.hero{background:var(--hero);color:#fff;padding:20mm 18mm 11mm}.hero .k{font-size:12pt;letter-spacing:2pt;opacity:.85}.hero h1{font:900 48pt/1.2 HEAD;line-height:1.2;margin:4pt 0 6pt;color:#fff}.hero p{font-size:16pt;margin:0}
+.stat{display:grid;gap:12pt;margin-top:16pt}.stat div{border-top:1.5pt solid #8fb4e6;padding-top:6pt;font-size:11pt}.stat b{display:block;font:900 38pt/1.15 NUM}
+.cbody{padding:9mm 18mm 0;flex:1;min-height:0;display:flex;flex-direction:column}.cbody .cards{margin:0 0 7mm}.cbody h2{margin-top:0;font-size:22pt}
+.toc{flex:1;min-height:0;display:flex;flex-direction:column;padding-bottom:9mm}.toc a{flex:0 1 66pt;display:grid;grid-template-columns:24pt 1fr 26pt;align-items:baseline;align-content:center;gap:8pt;padding:5pt 0;border-bottom:.75pt solid #d5dbe3;color:inherit;text-decoration:none}.toc .n{font:900 24pt NUM;color:var(--c)}.toc b{font:bold 15pt HEAD;margin-right:10pt}.toc span{font-size:11pt;color:#555}.toc .pg{font:bold 18pt NUM;text-align:right;color:var(--c)}
+
+/* 程式碼上色（pygments 類別） */
+.hl-k,.hl-kt,.hl-kd,.hl-kr{color:#0033b3;font-weight:600}.hl-kt{color:#871094}.hl-cp,.hl-cpf{color:#1b6e2d}.hl-nf,.hl-fm,.hl-nc{color:#1a569e}.hl-s,.hl-s1,.hl-s2,.hl-se,.hl-sa,.hl-sd{color:#4a6fa5}.hl-mi,.hl-mf,.hl-mh{color:#098658}.hl-c1,.hl-cm,.hl-cs{color:#4d8796}

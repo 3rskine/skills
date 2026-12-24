@@ -1,0 +1,60 @@
+"""示範圖以外的每一種元件。執行：python demo.py [輸出資料夾]"""
+import sys
+from pathlib import Path
+sys.stdout.reconfigure(encoding='utf-8')
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+from magazine import *
+
+LINEAR = '''/*
+ * 【循序搜尋】從第一格開始逐一比對
+ *   a      已排序的陣列
+ *   n      資料筆數
+ *   回傳   找到的位置，找不到回傳 -1
+ */
+int linear(const int *a, int n, int key)
+{
+    for (int i = 0; i < n; i++)
+        if (a[i] == key) return i;
+    return -1;
+}'''
+BINARY = '''/*
+ * 【二分搜尋】每次看中間那一格，丟掉不可能的一半
+ *   [lo, hi)   key 還可能在的範圍
+ */
+int binary(const int *a, int n, int key)
+{
+    int lo = 0, hi = n;
+    while (lo < hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (a[mid] == key) return mid;
+        if (a[mid] < key) lo = mid + 1;
+        else              hi = mid;
+    }
+    return -1;
+}'''
+
+d = Doc('二分搜尋', '排版示範', '📖 查字典不會從第一頁開始翻', hero='#0f4c4f', ink='#0b3b3e',
+        stats=[('O(n)', '循序搜尋的最壞情況'), ('O(log n)', '二分搜尋的最壞情況'), ('20 次', '一百萬筆最多比對幾次')],
+        summary=[('問題是什麼', '資料一多，**逐一比對**就會越來越慢'), ('怎麼做到', '資料先排序，每次**丟掉一半**'), ('代價是什麼', '資料必須**保持排序**')],
+        cover_extra=aside('這份範例', '示範 word-design 圖以外的每一種元件；大字句全份只用一次。'))
+d.chapter('問題：逐一比對', '📖 從第一頁開始翻', 'red',
+    lead('要找的資料在最後一格，前面每一格都**白看一次**。'),
+    row(card('', 'n ＝ 1,000', 'red', num('1,000', '次')), card('', 'n ＝ 1,000,000', 'red', num('1,000,000', '次'))),
+    code(LINEAR, 'linear：從頭看到尾', 'search.c'),
+    pull('資料多一倍，時間也多一倍', '最壞情況要比對 n 次，所以是 O(n)'))
+d.chapter('做法：每次丟掉一半', '📖 翻到中間，再決定往前或往後', 'teal',
+    lead('陣列已經排序，看**中間那一格**就知道答案在哪一半。'),
+    flow(card('① 看中間', '取 mid', 'teal', center=True), card('② 比大小', '和 key 比較', 'teal', center=True), card('③ 丟一半', '縮小 lo、hi', 'teal', center=True)),
+    code(BINARY, 'binary：範圍每圈少一半', 'search.c'),
+    cols(p('**為什麼不會漏掉？** 被丟掉的那一半，每一格都比 key 小，或都比 key 大。'), card('✗ 沒有排序', '丟掉的那一半可能就有答案', 'red'), card('✓ 已經排序', '丟掉的那一半一定沒有', 'green'), w='1.4fr 1fr 1fr'),
+    PG,
+    sec('比較：圈數差多少', 'green'),
+    steps(card('循序搜尋', 'O(n)', 'red', num('1,000,000', '次')), card('二分搜尋', 'O(log n)', 'green', num(20, '次'))),
+    cols(sub('使用前要確認') + checklist('資料**已經排序**', '可以用**編號直接跳到**某一格', '重複的 key 要回傳哪一個'),
+         sub('範圍怎麼縮小') + layers(('第 1 次', '剩 500,000 筆'), ('第 2 次', '剩 250,000 筆'), ('第 20 次', '最多剩 1 筆'))),
+    p('2 的 20 次方是 1,048,576，已經超過一百萬，所以**最多比對 20 次**。'),
+    table(['比較', '循序搜尋', '二分搜尋'], [['最壞時間', 'O(n)', 'O(log n)'], ['資料要先排序', '不用', '**必須**']], '30% 35% 35%'),
+    aside('延伸：什麼時候不適合', '資料**常常插入、刪除**時，維持排序的代價可能比搜尋省下的時間更多，這時可以改用平衡樹或雜湊表。'))
+
+folder = Path(sys.argv[1] if len(sys.argv) > 1 else '.')
+sys.exit(0 if d.build(folder / 'demo.pdf', must_contain=LINEAR + '\n' + BINARY) else 1)
