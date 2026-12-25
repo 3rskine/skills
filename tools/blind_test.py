@@ -143,7 +143,9 @@ def main():
     p.add_argument('--old', type=Path); p.add_argument('--new', type=Path); p.add_argument('--out', type=Path, required=True)
     p.add_argument('--backend', choices=['codex', 'gemini'], default='codex'); p.add_argument('--model'); p.add_argument('--effort', default='medium')
     p.add_argument('-j', '--jobs', type=int, default=3)
-    a = p.parse_args(); a.model = a.model or {'codex': 'gpt-6.2-sol', 'gemini': 'gemini-4-neon-medium'}[a.backend]; spec = json.loads(a.cases.read_text(encoding='utf-8-sig'))
+    a = p.parse_args(); a.model = a.model or {'codex': 'gpt-6.2-sol', 'gemini': 'gemini-4-neon-medium'}[a.backend]
+    if re.search(r'carbon|^gemini-pro-orchestrator$', a.model, re.I): p.error('禁用 Gemini Carbon（含以它執行的 gemini-pro-orchestrator），請改用 gpt-6.2-sol 或 gemini-4-neon-medium')
+    spec = json.loads(a.cases.read_text(encoding='utf-8-sig'))
     if a.step == 'generate':
         if not (a.old and a.new): p.error('generate 需要 --old 和 --new')
         generate(spec, a)
