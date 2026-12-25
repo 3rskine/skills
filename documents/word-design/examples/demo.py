@@ -55,6 +55,15 @@ d.chapter('做法：每次丟掉一半', '📖 翻到中間，再決定往前或
     p('2 的 20 次方是 1,048,576，已經超過一百萬，所以**最多比對 20 次**。'),
     table(['比較', '循序搜尋', '二分搜尋'], [['最壞時間', 'O(n)', 'O(log n)'], ['資料要先排序', '不用', '**必須**']], '30% 35% 35%'),
     aside('延伸：什麼時候不適合', '資料**常常插入、刪除**時，維持排序的代價可能比搜尋省下的時間更多，這時可以改用平衡樹或雜湊表。'))
+d.chapter('延伸：找第一個位置', '📖 同一個字有好幾條，要翻到最前面那條', 'purple',
+    prose('**為什麼要另外處理？** 資料裡有重複的 key 時，二分搜尋會停在其中任何一個。如果題目要的是第一個出現的位置，停下來的那一格不一定正確。',
+          '**怎麼改？** 找到相同的 key 時先不回傳，把右邊界移到 mid 繼續往左找。範圍縮到剩一格時，留下的就是第一個大於等於 key 的位置。',
+          '**代價是什麼？** 每次都要縮到剩一格才停，所以少了提早結束的機會，但最壞情況仍然是 O(log n)。',
+          '**怎麼確認沒有錯？** 用全部相同、全部不同、key 比所有資料都小、key 比所有資料都大這四種陣列測試，邊界錯誤通常會出現在這裡。'),
+    row(card('提早停', '一般二分搜尋', 'blue', num('1～20', '次')), card('縮到剩一格', '找第一個位置', 'purple', num('20', '次'))),
+    sec('參考資料'),
+    refs('[1] D. E. Knuth, *The Art of Computer Programming, Vol. 3: Sorting and Searching*, 2nd ed., Addison-Wesley, 1998.',
+         '[2] T. H. Cormen et al., *Introduction to Algorithms*, 4th ed., MIT Press, 2022.'))
 
 folder = Path(sys.argv[1] if len(sys.argv) > 1 else '.')
-sys.exit(0 if d.build(folder / 'demo.pdf', must_contain=LINEAR + '\n' + BINARY) else 1)
+sys.exit(0 if d.build(folder / 'demo.pdf', source=LINEAR + '\n' + BINARY, must_contain=LINEAR + '\n' + BINARY) else 1)
