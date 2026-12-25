@@ -2,12 +2,16 @@
 
 # 架構圖、Word 報告與 PowerPoint 簡報
 
-把技術流程、書面報告和現場簡報做成可查證、可編輯的成品。每一套都能獨立安裝。三套一起使用時，以同一份來源為準，按各媒介的閱讀方式重新編排。
+**Agent 請先讀 [AGENTS.md](AGENTS.md)**：怎麼判斷要抓哪幾套技能、更新前要做的盲測與紀錄，以及如何對規則提出質疑。
+
+把技術流程、書面報告和現場簡報做成可查證、可編輯的成品。每一套都能獨立安裝。幾套一起使用時，以同一份來源為準，按各媒介的閱讀方式重新編排。
 
 | 你要交付的東西 | 使用哪一套 | 可以直接看什麼 |
 |---|---|---|
 | 架構圖、流程圖、技術文件插圖 | [icon-flowchart](visuals/icon-flowchart/README.zh-TW.md) | [復線補傳](visuals/icon-flowchart/examples/coast/README.zh-TW.md) · [圖書預約兩版](visuals/icon-flowchart/examples/library.zh-TW.md) · [檢索回路](visuals/icon-flowchart/examples/retrieval.png) |
 | 草稿重整、技術報告、Word 和 PDF | [word-report](documents/word-report/README.zh-TW.md) | [初稿與成稿](documents/word-report/examples/coast/README.zh-TW.md) · [可編輯 DOCX](documents/word-report/examples/coast/coast.docx) · [PDF](documents/word-report/examples/coast/coast.pdf) |
+| 雜誌感的 PDF、作業成果、說明手冊 | [word-design](documents/word-design/SKILL.md) | [演進與未通過的嘗試](documents/word-design/evolution/README.md) |
+| 繁體中文潤稿，讓沒參與過程的人也看得懂 | [humanizer](writing/humanizer/SKILL.md) | [改寫案例](writing/humanizer/evolution/README.md) |
 | 短講、提案、研究說明與多路徑簡報 | [ppt-storytelling-pro](presentations/ppt-storytelling-pro/README.zh-TW.md) | [一分鐘前後對照](presentations/ppt-storytelling-pro/examples/seats/README.zh-TW.md) · [四頁可編輯 PPTX](presentations/ppt-storytelling-pro/examples/coast/coast.pptx) · [多路徑導覽](presentations/ppt-storytelling-pro/examples/product-proposal/README.zh-TW.md) |
 
 每個技能只安裝一次。可用繁中或英文下指令，也可另外指定交付語言。要求雙語時，保留同一組證據、數值及單位，逐版驗證。
@@ -54,6 +58,8 @@ mkdir -p ~/.codex/skills
 cp -r skills/visuals/icon-flowchart ~/.codex/skills/
 cp -r skills/documents/word-report ~/.codex/skills/
 cp -r skills/presentations/ppt-storytelling-pro ~/.codex/skills/
+cp -r skills/documents/word-design ~/.codex/skills/
+cp -r skills/writing/humanizer ~/.codex/skills/
 ```
 
 用 `$icon-flowchart`、`$word-report` 或 `$ppt-storytelling-pro` 指定工作。套件、字型和執行指令見各自的 README。[跨技能驗證步驟](VERIFY.zh-TW.md)包含重製與目視驗收。

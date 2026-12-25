@@ -2,14 +2,18 @@
 
 # Skills for diagrams, reports and presentations
 
+**Agents: start with [AGENTS.md](AGENTS.md).** It covers which skills to install, how updates are blind-tested and recorded, and how to challenge a rule.
+
 [Architecture diagrams](visuals/icon-flowchart/) · [Word reports](documents/word-report/) · [PowerPoint storytelling](presentations/ppt-storytelling-pro/) · [Verification](VERIFY.md) · [Paired trials](TRIALS.md)
 
-Install one skill or all three. Each understands English and Traditional Chinese. Choose the language of the deliverable independently of the language of your instructions. Ask for both to get two matched editions with the same evidence and units.
+Install one skill or several. The diagram, Word and PowerPoint skills understand English and Traditional Chinese; word-design and humanizer are written for Chinese deliverables. Choose the language of the deliverable independently of the language of your instructions. Ask for both to get two matched editions with the same evidence and units.
 
 | Deliverable | Skill | See an actual result |
 |---|---|---|
 | Architecture, data flow or operating procedure | [icon-flowchart](visuals/icon-flowchart/) | [Offline queue](visuals/icon-flowchart/examples/coast/README.md) · [Library hold](visuals/icon-flowchart/examples/library.md) · [Routing and return](visuals/icon-flowchart/examples/community.md) |
 | An editable report and matching PDF | [word-report](documents/word-report/) | [First export and revision](documents/word-report/examples/coast/README.md) · [Word](documents/word-report/examples/coast/coast.en.docx) · [PDF](documents/word-report/examples/coast/coast.en.pdf) |
+| A magazine-style PDF for coursework, manuals or showcases | [word-design](documents/word-design/SKILL.md) (Chinese) | [How it evolved, including a rejected version](documents/word-design/evolution/README.md) |
+| Traditional Chinese text that outsiders can follow | [humanizer](writing/humanizer/SKILL.md) | [Rewriting cases](writing/humanizer/evolution/README.md) |
 | A decision briefing, lesson or interactive proposal | [ppt-storytelling-pro](presentations/ppt-storytelling-pro/) | [One-minute revision](presentations/ppt-storytelling-pro/examples/seats/README.md) · [Editable slides](presentations/ppt-storytelling-pro/examples/coast/coast.en.pptx) · [Guided routes](presentations/ppt-storytelling-pro/examples/product-proposal/README.md) |
 
 [All six bilingual deck examples](presentations/ppt-storytelling-pro/README.md) · [Number-line lesson](presentations/ppt-storytelling-pro/examples/lesson/README.md) · [Interactive proposal](presentations/ppt-storytelling-pro/examples/product-proposal/README.md)
@@ -52,6 +56,8 @@ mkdir -p ~/.codex/skills
 cp -r skills/visuals/icon-flowchart ~/.codex/skills/
 cp -r skills/documents/word-report ~/.codex/skills/
 cp -r skills/presentations/ppt-storytelling-pro ~/.codex/skills/
+cp -r skills/documents/word-design ~/.codex/skills/
+cp -r skills/writing/humanizer ~/.codex/skills/
 ```
 
 Invoke `$icon-flowchart`, `$word-report` or `$ppt-storytelling-pro`. Every install has a single skill entry. Use the language link on a guide to change editions. File names, commands and JSON keys are shared. [Check both editions](VERIFY.md) after modifying this repository.
