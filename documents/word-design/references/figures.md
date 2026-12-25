@@ -1,5 +1,7 @@
 # 圖與連環圖
 
+論文截圖看 [papers.md](papers.md)，3D 示意圖看 [3d.md](3d.md)。
+
 **流程圖交給 icon-flowchart。** 給它這段定稿、要呈現的關係、印出寬度 510pt，以及最小字的像素；拿回 PNG 或 SVG 用 `fig(path, 圖說, px=最小字像素)` 放進來。`build()` 會換算印出後的字級，低於 9pt 就 FAIL。
 
 - **PDF 播不了 GIF。** 把動畫改成連環圖：挑 2～4 個關鍵格，不放完整過程。動畫留在網頁或 notebook。

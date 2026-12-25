@@ -2,7 +2,7 @@
 
 放不下的內容自動加頁，不縮字也不裁切。用法見 examples/demo.py。需要：markdown、pygments、pymupdf、pillow、Google Chrome（或 Edge）。
 """
-import base64, html, io, math, mimetypes, os, re, shutil, subprocess, tempfile, unicodedata, zipfile
+import base64, html, io, math, mimetypes, os, re, shutil, subprocess, sys, tempfile, unicodedata, zipfile
 from pathlib import Path
 
 import fitz, markdown
@@ -12,6 +12,7 @@ from pygments.lexers import get_lexer_by_name
 from pygments.token import STANDARD_TYPES
 
 HERE = Path(__file__).parent
+D3 = '--3d' in sys.argv      # 3D 示意圖的開關：預設關，執行時加 --3d，或在程式裡 use3d()
 PG = '<!--pg-->'   # 指定在這裡換頁。不寫也可以：放不下時引擎會自動加頁
 EMOJI = '"Segoe UI Emoji","Noto Color Emoji"'
 CJK = '"Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC","PingFang TC"'      # Windows／Linux／macOS 都有對應的黑體
@@ -26,8 +27,19 @@ WIDE = re.compile(r'[\u2e80-\u9fff\uf900-\ufaff\uff00-\uff60\u3000-\u303f]+')
 
 
 # ---------- 元件（文字都吃 Markdown 的 **粗體** 與 `code`） ----------
+_UNIT = (r'mm/h|km/h|km|cm|mm|m|kg|g|dBm|dBi|dB|ms|µs|ns|s|hr|h|kWh|Wh|W|V|N|Pa|[KMGT]?Hz|[KMG]bps|[KMG]?B|pt|px|'
+         r'小時|分鐘|秒|美元|元|個百分點|個月|個|台|天|週|次|人|處|座|種|%|筆|張|段|倍|頁|章|列|套|站|度|條|年|月|日|跳|款|項|字|行|村')
+_BIND = re.compile(rf'(?<![\w.])[+\-−≥≤]?\$?\d[\d,.]*(?:%?[–~]\d[\d,.]*)? ?(?:{_UNIT})(?![A-Za-z])|(?<![\w.–/])[A-Z](?:[–/][A-Z])+(?![\w])|(?<![\w.])\d[\d,.]*[–~]\d[\d,.]*|(?<!\w)[A-Z]\.\d+-\d+|(?:第|圖|表|問題|Ch|Band|Port|Fig\.) ?\d+(?: ?[章頁節列])?')
+def _bind(h):
+    """數字和單位、圖號不拆成兩行；程式碼不動。"""
+    out, code = [], False
+    for x in re.split(r'(<[^>]+>)', h):
+        if x.startswith('<'): code = x == '<code>' or (code and x != '</code>')
+        elif not code: x = _BIND.sub(r'<span class="nb">\g<0></span>', x)
+        out.append(x)
+    return ''.join(out)
 def m(s):
-    h = markdown.markdown(re.sub(r'([①-⑳]) +', '\\1\u00a0', s.strip()))      # 編號不單獨成一行
+    h = _bind(markdown.markdown(re.sub(r'([①-⑳]) +', '\\1\u00a0', s.strip())))      # 編號不單獨成一行
     return h[3:-4] if h.count('<p>') == 1 and h.startswith('<p>') and h.endswith('</p>') else h
 
 def sec(t, color=''):
@@ -61,16 +73,65 @@ def num(v, unit=''):
 def card(title='', body='', color='', big='', center=False):
     return (f'<div class="card {color}{" c" if center else ""}">' + (f'<div class="big">{big}</div>' if big else '')
             + (f'<h4>{m(title)}</h4>' if title else '') + (f'<div>{m(body)}</div>' if body else '') + '</div>')
-def row(*cards): return _same(f'<div class="cards" style="grid-template-columns:repeat({len(cards)},1fr)">' + ''.join(cards) + '</div>', len(cards))
+def _group(kind, cards, shape, n=None):
+    c = ''.join(x.replace('<div class="card', f'<div style="--k:{k}" class="card', 1) for k, x in enumerate(cards))
+    return _same(f'<div class="{kind}{"" if shape == "auto" else " " + shape}" data-shape="{shape}" style="--n:{len(cards)}">{c}</div>', len(cards))
+def row(*cards, shape='auto'):
+    """並排卡片。shape='auto' 由引擎看空間決定：row 一排、grid 兩排（oo/oo）、stack 一張一列；也可以指定，另有 stair 斜著往下排。"""
+    return _group('cards', cards, shape)
 def steps(*cards):
     """階梯：越後面越高，用在逐步變好的比較。"""
-    return _same(f'<div class="steps" style="grid-template-columns:repeat({len(cards)},1fr)">'
-            + ''.join(c.replace('<div class="card', f'<div style="--k:{k}" class="card', 1) for k, c in enumerate(cards)) + '</div>', len(cards))
-def flow(*cards): return f'<div class="flow" style="grid-template-columns:repeat({len(cards)},1fr)">' + ''.join(cards) + '</div>'
+    return _group('steps', cards, 'row')
+def flow(*cards, shape='auto'):
+    """箭頭卡片。auto：空間夠又放不順時，改成斜著往下的階梯（stair）。"""
+    return _group('flow', cards, shape)
+def icon(name):
+    """Tabler 圖示（assets/tabler，MIT）。找不到會列出可用的名稱。"""
+    f = HERE.parent / 'assets/tabler' / f'{name}.svg'
+    assert f.exists(), f'沒有圖示 {name}，可用：' + ' '.join(x.stem for x in f.parent.glob('*.svg'))
+    s = re.sub(r'<!--.*?-->', '', f.read_text(encoding='utf-8'), flags=re.S)
+    return re.sub(r'<svg[^>]*>', '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">', s, count=1).strip()
+def points(*items):
+    """帶視覺錨點的說明。item＝(錨點, 主題, 內文)；錨點是圖示名稱，或 '=48 Mbps' 這種內文裡最關鍵的數字。取代一整塊的 prose。"""
+    o = ''
+    for a, t, b in items:
+        if a.startswith('='):
+            v = re.match(r'=(\S+)(?: +(.+))?$', a); w = _w(v[1]); k = f'<div class="an" style="--z:{min(24, 54 / max(w, 1) / .6):.1f}"><b>{html.escape(v[1])}</b>' + (f'<small>{v[2]}</small>' if v[2] else '') + '</div>'
+        else: k = f'<div class="an i">{icon(a)}</div>'
+        o += f'<div class="pt">{k}<div class="tx"><h4>{m(t)}</h4><p>{m(b)}</p></div></div>'
+    return f'<div class="points">{o}</div>'
+def bars(*rows, unit='', best=None):
+    """橫條比較，從 0 開始。row＝(名稱, 數值, 說明)；best 是要強調的那一列（從 0 數），其餘用灰色。"""
+    x = lambda v: float(str(v).replace(',', '')); top = max(x(v) for _, v, _ in rows)
+    room = max(62, max(len(str(v)) for _, v, _ in rows) * 9.6 + _w(unit) * 4.6 + 10)      # 替最長的數字留位置
+    return '<div class="bars">' + ''.join(
+        f'<div class="br{" on" if k == best else ""}"><span>{m(a)}</span><div style="padding-right:{room:.0f}pt"><i style="width:{x(v) / top * 100:.1f}%"></i><b>{v}<small> {unit}</small></b></div><em>{m(t)}</em></div>'
+        for k, (a, v, t) in enumerate(rows)) + '</div>'
 def checklist(*items): return '<ol class="req">' + ''.join(f'<li><span>{m(x)}</span></li>' for x in items) + '</ol>'
 def layers(*pairs): return '<ul class="layer">' + ''.join(f'<li><b>{m(a)}</b><em>{m(b)}</em></li>' for a, b in pairs) + '</ul>'
 def so(): return '<div class="so">↓</div>'
 def aside(title, body): return f'<div class="aside"><h3>{m(title)}</h3>{m(body) if chr(10) in body.strip() else "<p>" + m(body) + "</p>"}</div>'
+def share(*parts, unit='', total=None):
+    """組成條：一個總量由哪幾塊組成，長度照比例。part＝(名稱, 數值, 顏色)；total 是右端要寫的總量。"""
+    x = lambda v: float(str(v).replace(',', '')); s = sum(x(v) for _, v, _ in parts); f = str
+    u = '' if total and len(parts) > 5 else f'<small> {unit}</small>'      # 項目多時，單位只寫在合計
+    assert total is None or abs(s - x(total)) < .011 * s, f'組成條加起來是 {s:g}，和總量 {total} 不合'
+    return ('<div class="split"><div class="sb">' + ''.join(f'<i class="{c}" style="flex:{x(v) / s * 100:.2f}"></i>' for _, v, c in parts) + '</div><div class="sl">'
+            + ''.join(f'<div class="{c}"><b>{f(v)}{u}</b><div>{m(a)}</div></div>' for a, v, c in parts)
+            + (f'<div class="sum"><b>{f(total)}<small> {unit}</small></b>合計</div>' if total else '') + '</div></div>')
+def shot(path, caption, source, license, marks=(), page=None, box=None, px=None, width=100, dpi=300):
+    """論文或文件的截圖。path 是 PDF 時用 page（從 1 數）和 box（x0,y0,x1,y1，佔整頁的比例）裁切。
+    marks：[(x0,y0,x1,y1,'①')]，佔圖的比例，畫成紅框；編號會壓到圖上的字時，最後加 'r' 改放右上角。source、license 必填；做法見 references/papers.md。"""
+    assert source and license, '截圖一定要寫出處與授權'
+    p_ = Path(path)
+    if p_.suffix.lower() == '.pdf':
+        q = fitz.open(p_)[page - 1]; R = q.rect; b = box or (0, 0, 1, 1)
+        raw = q.get_pixmap(dpi=dpi, clip=fitz.Rect(R.width * b[0], R.height * b[1], R.width * b[2], R.height * b[3])).tobytes('png')
+    else: raw = p_.read_bytes()
+    size = Image.open(io.BytesIO(raw)).size
+    h = _img(raw, 'image/png', size, f'{caption}<br>截圖出處：{source}，{license}' + ('；紅框與編號為本報告加註。' if marks else '。'), f'{width}%', px)
+    o = ''.join(f'<u style="left:{x0 * 100:.1f}%;top:{y0 * 100:.1f}%;width:{(x1 - x0) * 100:.1f}%;height:{(y1 - y0) * 100:.1f}%"><b{" class=r" if at else ""}>{t}</b></u>' for x0, y0, x1, y1, t, *at in marks)
+    return re.sub(r'(<img[^>]*>)', lambda x: f'<div class="shot">{x[1]}{o}</div>', h, count=1)
 def fig(path, caption='', width=100, px=None):
     """px：圖檔裡最小的字是幾像素，用來算印出後幾 pt；SVG 會自動讀。"""
     raw = Path(path).read_bytes(); t = mimetypes.guess_type(str(path))[0] or 'image/png'
@@ -80,6 +141,13 @@ def fig(path, caption='', width=100, px=None):
         px = px or min((float(x) for x in re.findall(r'font-size[=:]\s*"?([\d.]+)', s)), default=None)
     else: size = Image.open(io.BytesIO(raw)).size
     return _img(raw, t, size, caption, f'{width}%', px)
+def use3d(on=True):
+    global D3; D3 = on
+def fig3d(scene, caption, width=100, size=(1200, 560), alt=''):
+    """3D 示意圖。scene 是場景檔（.js，寫法見 references/3d.md）。開關關著時回傳 alt（預設什麼都不放），所以重要資訊一定要在內文裡。"""
+    if not D3: return alt
+    import scene3d
+    with tempfile.TemporaryDirectory() as t: f = Path(t) / 's.png'; px = scene3d.render(scene, f, *size); return fig(f, caption, width, px)
 def _img(raw, t, size, caption, w, px=None):
     a = f' data-px="{px}" data-w="{size[0]:g}"' if px else ''
     return (f'<figure style="--w:{w}"><img width="{size[0]:g}" height="{size[1]:g}"{a} src="data:{t};base64,{base64.b64encode(raw).decode()}">'
@@ -112,7 +180,8 @@ def table(head, rows, w=''):
 
 def _lines(text, lang):
     """逐行輸出，折行時凸排到原縮排 +2；中文一字佔兩格，註解的欄位才會對齊。"""
-    toks = lex(text, get_lexer_by_name(lang, stripnl=False, ensurenl=False)) if lang else [(None, text)]
+    toks = list(lex(text + '\n', get_lexer_by_name(lang, stripnl=False, ensurenl=False))) if lang else [(None, text)]      # 有結尾換行，最後一行的註解才認得出來
+    if lang: toks[-1] = (toks[-1][0], toks[-1][1][:-1])
     rows = [[]]
     for t, v in toks:
         for k, part in enumerate(v.split('\n')):
@@ -142,15 +211,54 @@ FIT = r"""<script>
 const $=(e,s)=>[...e.querySelectorAll(s)], box=x=>x.getBoundingClientRect(), G0=PACE;
 const H=document.querySelector('.sheet').clientHeight-3;
 const h=e=>{e.style.height='auto';const v=box(e).height;e.style.height='';return v};
-const wide=e=>e.scrollWidth>e.clientWidth+1||$(e,'.cards .card,.steps .card,.box,.cols>div').some(x=>x.scrollWidth>x.clientWidth+1);
+const wide=e=>e.scrollWidth>e.clientWidth+1||$(e,'.cards .card,.steps .card,.box,.cols>div,.pt .tx,.tb td').some(x=>x.scrollWidth>x.clientWidth+1);
 const key=x=>x.matches('h2,h3,.chh');            // 標題要跟著後面的內容
+// ---- 標題只在詞和詞之間換行：在詞界插 <wbr>，配合 keep-all
+const seg=new Intl.Segmenter('zh-Hant',{granularity:'word'});
+const texts=e=>{const w=document.createTreeWalker(e,4),a=[];while(w.nextNode())if(w.currentNode.data.trim())a.push(w.currentNode);return a};
+$(document,'h1,h2,h3,h4,th,.pull b,.tb td:first-child,.br>span,.card>div:not(.big),.stat div>span').forEach(e=>{
+  if(e.matches('.card>div,.stat div>span')){if(getComputedStyle(e).textAlign!='center'&&!e.closest('.cover')) return; e.classList.add('bal')} e.classList.add('kw');   // 置中的短句：只在詞界換行，而且各行長度相近
+  texts(e).forEach(t=>{ if(t.parentNode.closest('.nb,code')) return;
+    const W=[...seg.segment(t.data)].map(x=>x.segment), o=[]; W.forEach((w,i)=>{
+      const a=W[i-1]; if(a=='/'&&/^[A-Za-z]{2}/.test(w)&&(W[i-2]||'').length>3) o.push(document.createElement('wbr')); if(i&&!(w.length==1&&!W.slice(i+1).join('').trim())&&!(a.length==1&&/[（「『《]$/.test(W[i-2]||''))&&!/^[，。、；：！？）」』】》\/\s…%的了嗎呢吧性化者]/.test(w)&&!/[（「『【《\/\s]$/.test(a)&&!/^[和與或在從到不再更最未可為是用要]$/.test(a)&&!(a.length==1&&w.length==1)&&(/[\u4e00-\u9fff）」：，、。]/.test(a+w))) o.push(document.createElement('wbr')); o.push(w)});
+    t.replaceWith(...o)});
+  const at=e.matches('.pull b')?'，':'：'; if(e.matches('.chh h1,h2,h3,.pull b')&&e.textContent.slice(0,-1).includes(at)&&[...e.childNodes].some(x=>x.nodeType==3&&x.data.endsWith(at))){      // 標題在冒號（標語在逗號）前後各自成塊
+    const A=document.createElement('span'),B=document.createElement('span'); A.className=B.className='ib'; let d=A; [...e.childNodes].forEach(x=>{d.append(x); if(x.nodeType==3&&x.data.endsWith(at)) d=B}); e.replaceChildren(A,B)}
+});
+$(document,'.card code').forEach(x=>{if(x.textContent.length<15) x.classList.add('nb')});
+// ---- 有 <br> 的格子：每段各自成一塊，才能分別檢查最後一行
+$(document,'td,.card>div:not(.big),figcaption').forEach(e=>{ if(![...e.childNodes].some(x=>x.nodeName=='BR')) return;
+  let d=document.createElement('div'); const o=[d]; [...e.childNodes].forEach(x=>{ if(x.nodeName=='BR'){d=document.createElement('div');o.push(d)} else d.append(x)});
+  o.forEach(x=>x.className='seg'); e.replaceChildren(...o)});
+function lines(e){                                // 量出每一行的左右界
+  const L=[],g=document.createRange(); texts(e).forEach(t=>{g.selectNodeContents(t); for(const q of g.getClientRects()){ if(q.width<.5) continue;
+    const a=L[L.length-1], mid=(q.top+q.bottom)/2; if(a&&mid>a.t&&mid<a.b&&q.left>=a.l-2){a.r=Math.max(a.r,q.right);a.t=Math.min(a.t,q.top);a.b=Math.max(a.b,q.bottom)} else L.push({l:q.left,r:q.right,t:q.top,b:q.bottom})}}); return L}
+function runt(e){                                 // 最後一行是不是只剩幾個字
+  const L=lines(e); if(L.length<2) return null; const f=parseFloat(getComputedStyle(e).fontSize), W=Math.max(...L.map(x=>x.r-x.l)), z=L[L.length-1];
+  const w=z.r-z.l-(/[，。；：、！？）」]\s*$/.test(e.textContent)?f*.9:0); return w<(W<9*f?1.9*f:Math.max(3.3*f,W*.14))?{n:L.length,w:w/f,W}:null}
+const TEXT='p,.lead,.tx,.seg,td,li,figcaption,.card>div:not(.big),.pull span,.refs span,.br em,h1,h2,h3,h4,th';
+const leaf=e=>!$(e,TEXT).length&&!e.closest('.toc')&&e.textContent.trim();
+function tidy(e){                                 // 先收緊字距少一行，再放寬字距，最後縮窄欄寬，讓最後一行有伴
+  const a=runt(e); if(!a) return 0; const S=e.style, old=[S.letterSpacing,S.paddingRight,S.paddingLeft], good=n=>{const b=lines(e).length;return b<a.n||(n&&b==a.n&&!runt(e))}, em=getComputedStyle(e).fontSize;
+  if(!e.matches('h1,h2,h3,h4,th')){
+    for(let k=1;k<=7;k++){S.letterSpacing=-k*.004+'em'; if(good(0)&&!runt(e)) return 1}
+    for(let k=1;k<=6;k++){S.letterSpacing=k*.005+'em'; if(good(1)) return 1} }
+  S.letterSpacing=old[0]; const c=getComputedStyle(e), mid=c.textAlign=='center', R=parseFloat(c.paddingRight), Q=parseFloat(c.paddingLeft), u=parseFloat(em)*.25;
+  for(let k=1;k*u<a.W*.3;k++){ if(mid){S.paddingLeft=Q+k*u/2+'px';S.paddingRight=R+k*u/2+'px'} else S.paddingRight=R+k*u+'px'; if(lines(e).length>a.n) break; if(!runt(e)) return 1}
+  [S.letterSpacing,S.paddingRight,S.paddingLeft]=old; return -1}
+function shrink(E,min){                           // 一組標題一起縮一點點，能放成一行就放成一行
+  E=E.filter(x=>x.textContent.trim()); const one=()=>E.every(x=>lines(x).length<2); if(!E.length||one()) return; const z=E.map(x=>parseFloat(getComputedStyle(x).fontSize));
+  for(let k=1;k>=min;k-=.01){E.forEach((x,i)=>x.style.fontSize=z[i]*k+'px'); if(one()) return} E.forEach(x=>x.style.fontSize='')}
+function oneRow(e){for(let g=16;g>=5&&e.lastElementChild.offsetTop>e.firstElementChild.offsetTop;g--) e.style.columnGap=g+'pt'}      // 組成條的說明：縮小間距，讓合計留在同一行
+function ugly(G){let s=0; $(G,'h4').forEach(x=>{if(lines(x).length>1)s+=3}); $(G,'.card>div:not(.big),.seg').forEach(x=>{if(!leaf(x))return; if(runt(x))s+=2; s+=Math.max(0,lines(x).length-4)}); return s}
+const SHAPES={cards:n=>n==3?['row','stack']:n>3?['row','grid','stack']:['row'],flow:n=>['row','stair']};
 $(document,'.big').forEach(b=>{                  // 窄欄放不下大數字：同一組一起縮，大小才一致
   const all=$(b.closest('.cards,.steps,.cols')||b.parentNode,'.num');
   for(let k=0;k<20&&b.scrollWidth>b.clientWidth+1;k++) all.forEach(x=>x.style.setProperty('--z',x.style.getPropertyValue('--z')*.93))});
 function bits(x){                                 // 可以從中間切開的元件：切成哪些小塊
   if(x.matches('table.tb')) return [...x.rows].slice(1);
   if(x.matches('.box')) return [...x.querySelector('pre').children];
-  if(x.matches('.prose,.refs,.req,.layer')) return [...x.children];
+  if(x.matches('.prose,.refs,.req,.layer,.points,.bars')) return [...x.children];
   if(x.matches('.tx')) return x.children.length==1&&x.firstChild.matches('ul,ol')?[...x.firstChild.children]:[...x.children];
   return [];
 }
@@ -161,12 +269,12 @@ function atoms(e){
     if(b.length<2) return {full,key:key(x),n:0};
     const hs=b.map(y=>[...y.getClientRects()].reduce((s,r)=>s+r.height,0)+1), sum=hs.reduce((s,v)=>s+v,0);
     const head=x.matches('table.tb')?box(x.rows[0]).height+12:x.matches('.box')?box(x.firstChild).height+16:6;
-    const least=x.matches('table.tb')?2:x.matches('.box')?4:1;
+    const least=x.matches('table.tb,.req')?2:x.matches('.box')?4:1;
     return {full,key:false,n:b.length,head,least,hs:hs.map(v=>v*Math.max(1,full-head)/sum)}});
   e.style.height=''; return A;
 }
-function breaks(A,L){                              // 每頁最多 L 高，回傳換頁位置 [第幾塊, 塊內第幾小塊]，least 是最空那頁的高
-  const out=[]; let u=0,n=0; out.least=1e9; const next=(i,k)=>{out.push([i,k]);out.least=Math.min(out.least,u);u=0;n=0};
+function breaks(A,L){                              // 由前往後塞滿，每頁最多 L 高，回傳換頁位置 [第幾塊, 塊內第幾小塊]
+  const out=[]; let u=0,n=0; const next=(i,k)=>{out.push([i,k]);u=0;n=0};
   const first=a=>a.n?Math.min(a.full,a.head+a.hs.slice(0,a.least).reduce((s,v)=>s+v,0)):a.full;
   A.forEach((a,i)=>{
     if(a.key){ let j=i,s=0; while(A[j]&&A[j].key) s+=A[j++].full; if(A[j]) s+=first(A[j]); if(u+s>L&&n) next(i,0); u+=a.full; return }
@@ -179,8 +287,17 @@ function breaks(A,L){                              // 每頁最多 L 高，回�
       if(k-k0<a.least){ if(n||(u&&k0)){next(i,k0);continue} k=Math.min(a.n,k0+a.least); if(k==a.n){u+=s;n++;break} }
       u+=a.head+a.hs.slice(k0,k).reduce((s,v)=>s+v,0); next(i,k); k0=k;
     }});
-  out.least=Math.min(out.least,u); return out;
+  return out;
 }
+function even(A,L,cuts){                           // 頁數不變，試過所有換頁位置，讓每頁一樣滿（動態規劃，空白越多罰得越重）
+  const P=[[0,0]]; A.forEach((a,i)=>{ if(i&&!A[i-1].key) P.push([i,0]); for(let k=a.least;a.n&&k<=a.n-a.least;k++) P.push([i,k])}); P.push([A.length,0]);
+  const part=(a,x,y)=>x==0&&y==a.n?a.full:a.head+a.hs.slice(x,y).reduce((s,v)=>s+v,0);
+  const tall=([i,x],[j,y])=>{let s=0; for(let q=i;q<=j&&q<A.length;q++){ if(q==j&&!y) break; const a=A[q]; s+=a.n?part(a,q==i?x:0,q==j?y:a.n):a.full} return s};
+  let D=P.map((_,b)=>b?null:{c:0,w:[]});
+  for(let p=0;p<=cuts;p++){ const N=P.map(()=>null);
+    D.forEach((d,a)=>{ if(d) for(let b=a+1;b<P.length;b++){ if(p==cuts&&b<P.length-1) continue; const u=tall(P[a],P[b]); if(u>L) break; const c=d.c+(1-u/L)**3; if(!N[b]||c<N[b].c) N[b]={c,w:[...d.w,P[b]]} }});
+    D=N }
+  const z=D[P.length-1]; return z&&z.w.slice(0,-1)}
 function cut(x,k){                                 // 把第 k 小塊以後的內容移到新的一塊
   const y=x.cloneNode(true); bits(x).slice(k).forEach(z=>z.remove()); bits(y).slice(0,k).forEach(z=>z.remove());
   const b=y.matches('.box')&&y.querySelector('.bt b'); if(b&&!b.textContent.endsWith('（續）')) b.append('（續）');
@@ -191,22 +308,31 @@ const grown=[];
 $(document,'.sheet').forEach((p,i)=>{
   const e=p.firstChild; e.style.setProperty('--g',GMIN); if(h(e)<=H) return;
   const A=atoms(e), B=breaks(A,H); if(!B.length) return;
-  let C=B; for(let k=30;k<100;k++){const X=breaks(A,H*k/100); if(X.length==B.length&&X.least>C.least) C=X}   // 頁數不變，挑最空那頁最滿的分法
+  const C=even(A,H,B.length)||B;
   const ch=[...e.children]; grown.push([i+2,C.length+1].join('+'));
   C.reverse().forEach(([j,k])=>{ let x=k?cut(ch[j],k):ch[j]; const q=p.cloneNode(false), f=e.cloneNode(false); q.append(f); p.after(q); while(x){const z=x.nextSibling;f.append(x);x=z} });
 });
-$(document,'.sheet').forEach(p=>{const e=p.firstChild, ok=g=>{e.style.setProperty('--g',g);return h(e)<=H&&!wide(e)};
-  let lo=GMIN,hi=GMAX;for(let k=0;k<14;k++){const g=(lo+hi)/2;ok(g)?lo=g:hi=g}
-  const good=ok(lo),left=H-h(e);
+let fixed=0; const still=[], turned=[], dense=[];
+$(document,'.sheet').forEach((p,pi)=>{const e=p.firstChild, ok=g=>{e.style.setProperty('--g',g);return h(e)<=H&&!wide(e)};
+  const fit=()=>{let lo=GMIN,hi=GMAX;for(let k=0;k<14;k++){const g=(lo+hi)/2;ok(g)?lo=g:hi=g} return {lo,good:ok(lo),left:(H-h(e))/H}};
+  let F=fit(); const cost=(G,F,g0)=>ugly(G)+Math.max(0,F.left-.08)*30+Math.max(0,(g0-F.lo)/g0)*18+(F.good?0:1e3);
+  $(e,'[data-shape=auto]').forEach(G=>{ const kind=G.classList[0], g0=F.lo; let best=['row',cost(G,F,g0),F];     // 換排法：字少折行、少留白的那種勝出
+    for(const s of SHAPES[kind](G.children.length).slice(1)){G.classList.add(s); const X=fit(), c=cost(G,X,g0); G.classList.remove(s); if(c<best[1]-1) best=[s,c,X]}
+    if(best[0]!='row'){G.classList.add(best[0]); turned.push((pi+2)+':'+best[0])} F=fit()});
+  const lo=F.lo,good=F.good;
+  $(e,'.cards,.steps,.flow').forEach(G=>shrink($(G,'h4'),.86)); $(e,'.sl').forEach(oneRow); $(e,'.bt b').forEach(x=>shrink([x],.78)); $(e,'table.tb').forEach(t=>[...t.rows[0].cells].forEach(x=>shrink([x],.86))); $(e,'h2,h3,.pt h4').forEach(x=>runt(x)&&shrink([x],.85));
+  $(e,TEXT).filter(leaf).forEach(x=>{const k=tidy(x); if(k>0)fixed++; if(k<0) still.push((pi+2)+'|'+x.textContent.trim().slice(-9))});
+  const left=H-h(e); let run=0,most=0; [...e.children].forEach(x=>{ if(x.matches('.tx,.prose,.lead')){run+=x.textContent.replace(/\s/g,'').length; most=Math.max(most,run)} else if(!key(x)) run=0}); if(most>320) dense.push((pi+2)+':'+most);
   if(good&&left<H*.14){const s=[...e.children].slice(1).filter(x=>!key(x.previousElementSibling)), d=Math.min(34,left/s.length);   // 餘白分到各區塊之間，標題不離開內容
     s.forEach(x=>x.style.marginTop=parseFloat(getComputedStyle(x).marginTop)+d+'px')}
   p.dataset.fit=[lo.toFixed(2),(left/H*100).toFixed(0),good?'ok':wide(e)?'wide':'tall'].join();
   $(e,'img[data-px]').forEach(x=>x.dataset.pt=(+x.dataset.px*box(x).width/+x.dataset.w*.75).toFixed(1))});
 $(document,'.sheet').forEach((p,i)=>{const s=p.parentNode; if(!s.dataset.pg) s.dataset.pg=i+2});
 $(document,'.toc a').forEach(x=>x.querySelector('.pg').textContent=document.querySelector(x.getAttribute('href')).dataset.pg);
-document.body.dataset.grown=grown.join();
+Object.assign(document.body.dataset,{grown:grown.join(),fixed,still:still.join('\t'),turned:turned.join(),dense:dense.join()});
 const c=document.querySelector('.cover');
 for(let g=1;g>.7&&(c.scrollHeight>c.clientHeight+2||$(c,'.stat div').some(x=>x.scrollWidth>x.clientWidth+1));g-=.02) c.style.setProperty('--g',g);
+$(c,'.stat div>span,.card>div,p').filter(leaf).forEach(x=>{if(tidy(x)>0)fixed++}); document.body.dataset.fixed=fixed;
 c.dataset.cover=c.scrollHeight>c.clientHeight+2?'tall':'ok';
 </script>"""
 
@@ -296,7 +422,7 @@ class Doc:
             body += f'<section class="ch c{k} {c}" id="c{k}">' + ''.join(
                 f'<div class="sheet"><div class="in">{(head if j == 0 else "") + x}</div></div>' for j, x in enumerate(sheets)) + '</section>'
         w = max(_w(self.title) / 2, 1); big = 48 if w <= 10.2 else 490 / w if w <= 15.5 else 42      # 11～15 個字縮成一行，不從詞的中間斷開
-        stat = f'<div class="stat" style="grid-template-columns:repeat({len(self.stats)},1fr)">' + ''.join(f'<div><b>{a}</b>{m(b)}</div>' for a, b in self.stats) + '</div>' if self.stats else ''
+        stat = f'<div class="stat" style="grid-template-columns:repeat({len(self.stats)},1fr)">' + ''.join(f'<div><b>{a}</b><span>{m(b)}</span></div>' for a, b in self.stats) + '</div>' if self.stats else ''
         cover = (f'<div class="cover"><div class="hero"><div class="k">{self.kicker}</div><h1 style="--h:{big:.1f}">{self.title}</h1><p>{m(self.subtitle)}</p>{stat}</div>'
                  f'<div class="cbody">{row(*[card(a, b) for a, b in self.summary]) if self.summary else ""}<h2>{self.toc}</h2><div class="toc">{toc}</div>{self.cover_extra}</div></div>')
         return (f'<!DOCTYPE html><html lang="zh-Hant"><meta charset="utf-8"><title>{html.escape(self.title)}</title><style>{self._css()}</style>'
@@ -345,6 +471,9 @@ class Doc:
         claims += [(f'第 {k} 頁', t) for k, t in pulls]
         dull = [str(k) for k, s in pages if len(_plain(_text(s))) > 700 and not re.search(r'<img|class="(card|flow|steps|box|refs|tb|layer)', s)]
         if dull: note.append(f'第 {"、".join(dull)} 頁整頁都是文字：流程交給 icon-flowchart 畫成圖，比較改成 table，關鍵數字拉成 card')
+        for x in (re.search(r'data-dense="([^"]*)"', dom) or [0, ''])[1].split(','):
+            if x:
+                k, c = x.split(':'); (bad if int(c) > 600 else note).append(f'第 {k} 頁有連續 {c} 字沒有視覺錨點：改成 points、bars、share，或在旁邊放圖')
         # 目錄、書籤、章節比例
         toc, k, secs = [], 2, dom.split('<section ')
         for i, (t, *_) in enumerate(self.ch, 1):
@@ -387,6 +516,9 @@ class Doc:
             f = pdf.with_name(f'{pdf.stem}_check{s // 8 + 1}.png'); S.save(f); sheets.append(str(f))
         print(f'{pdf.name}：{n} 頁，最小字 {size:.1f}pt'); print('每頁 放大倍率/留白%：', ' '.join(f'p{k}={g}/{l}' for k, (g, l, _) in enumerate(fits, 2)))
         grown = re.search(r'data-grown="([^"]+)"', dom)
+        turned = re.search(r'data-turned="([^"]+)"', dom); fixed = re.search(r'data-fixed="(\d+)"', dom); still = re.search(r'data-still="([^"]+)"', dom)
+        print(f'少字成行：修好 {fixed[1] if fixed else 0} 處' + ('，剩下 ' + '、'.join('第 {} 頁「…{}」'.format(*x.split('|', 1)) for x in html.unescape(still[1]).split('\t')) if still else '，沒有剩下的'))
+        if turned: print('換了排法的卡片：', '、'.join('第 {} 頁 {}'.format(*x.split(':')) for x in turned[1].split(',')))
         if grown: print('自動加頁：', '、'.join('第 {} 張紙→{} 頁'.format(*x.split('+')) for x in grown[1].split(',')))
         print('要逐句核對的說法（和內頁的數字、限制有沒有矛盾）：', *(f'{a}　{b}' for a, b in claims), sep='\n  ')
         if omit: print('沒有放進去的內容：', *(f'{a}　{b}' for a, b in omit.items()), sep='\n  ')
