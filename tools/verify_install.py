@@ -13,7 +13,9 @@ from stat import S_ISLNK
 from urllib.request import urlopen
 from zipfile import ZipFile, BadZipFile
 
-FOLDERS=('visuals/icon-flowchart','documents/word-report','presentations/ppt-storytelling-pro')
+FOLDERS=('visuals/icon-flowchart','documents/word-report','presentations/ppt-storytelling-pro',
+         'documents/word-design','writing/humanizer')
+BILINGUAL=FOLDERS[:3]
 LIMIT=128*1024**2
 
 
@@ -43,14 +45,14 @@ def checked_archive(blob, ref):
                         raise ValueError('Duplicate archive path '+key)
                     index[key.casefold()]=(key,sha256(z.read(a)).hexdigest())
     for folder in FOLDERS:
-        for doc in ('SKILL.md','guide.md','guide.zh-TW.md'):
+        for doc in ('SKILL.md','guide.md','guide.zh-TW.md') if folder in BILINGUAL else ('SKILL.md',):
             name=folder.split('/')[-1]+'/'+doc
             if name.casefold() not in index:
                 raise ValueError('Incomplete public archive. Missing '+name)
     return dict(index.values())
 
 
-def local_files(directory, after=False):
+def local_files(directory, after=False, folders=FOLDERS):
     """Fail closed on redirected paths, including junctions under the skill root."""
     directory=directory.absolute()
     if not directory.is_dir() or directory.resolve()!=directory:
@@ -71,14 +73,19 @@ def local_files(directory, after=False):
                 result[rel]=sha256(p.read_bytes()).hexdigest()
         else:
             raise ValueError('Missing or unsupported path '+p.name)
-    for folder in FOLDERS:
+    for folder in folders:
         visit(directory/folder.split('/')[-1])
     return result,sorted(caches)
 
 
-def verify(directory, blob, ref, after=False):
-    expected=checked_archive(blob,ref)
-    got,caches=local_files(directory,after)
+def verify(directory, blob, ref, after=False, skills=None):
+    names=[f.split('/')[-1] for f in FOLDERS]
+    if skills and set(skills)-set(names):
+        raise ValueError('Unknown skill '+', '.join(sorted(set(skills)-set(names))))
+    chosen=tuple(f for f,n in zip(FOLDERS,names) if not skills or n in skills)
+    keep={f.split('/')[-1] for f in chosen}
+    expected={k:v for k,v in checked_archive(blob,ref).items() if k.split('/')[0] in keep}
+    got,caches=local_files(directory,after,chosen)
     different=sorted(k for k in expected.keys()|got.keys() if expected.get(k)!=got.get(k))
     return dict(status='MISMATCH' if different else 'MATCH',ref=ref,
                 archive_sha256=sha256(blob).hexdigest(),differences=different,
@@ -92,6 +99,7 @@ def main():
     parser.add_argument('--ref',required=True,help='Full 40-character SHA for 3rskine/skills')
     parser.add_argument('--archive',type=Path,help='Use a saved codeload ZIP instead of downloading it')
     parser.add_argument('--after',action='store_true',help='Report generated Python caches separately after a run')
+    parser.add_argument('--skill',action='append',help='Check only this skill; repeat for more. Default: all')
     parser.add_argument('--record',type=Path,help='Write a new manifest outside the installation')
     args=parser.parse_args()
     try:
@@ -102,7 +110,7 @@ def main():
         else:
             with urlopen('https://codeload.github.com/3rskine/skills/zip/'+args.ref,timeout=60) as response:
                 blob=response.read(LIMIT+1)
-        report=verify(args.installation,blob,args.ref,args.after)
+        report=verify(args.installation,blob,args.ref,args.after,args.skill)
         if args.record:
             if args.record.resolve().is_relative_to(args.installation.resolve()):
                 parser.error('Keep verification records outside the installation')

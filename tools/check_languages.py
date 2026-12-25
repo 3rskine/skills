@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 IC = ROOT / 'visuals/icon-flowchart'
 WO = ROOT / 'documents/word-report'
 PP = ROOT / 'presentations/ppt-storytelling-pro'
+MONO = (ROOT / 'documents/word-design', ROOT / 'writing/humanizer')  # Chinese-only skills
 CJK = re.compile('[\u3400-\u9fff]')
 LINK = re.compile(r'!?\[[^\]\n]*\]\(([^)\n]+)\)')
 
@@ -39,13 +40,21 @@ def physical_files():
             yield p
 
 
+def single(p):
+    """Maintenance records and Chinese-only skills have no English twin."""
+    parts = p.relative_to(ROOT).parts
+    return (p.name in ('AGENTS.md', 'CLAUDE.md') or parts[0] == 'maintain' or any(p.is_relative_to(d) for d in MONO)
+            or p.parent in (IC, WO) and p.name == 'CHANGELOG.md' or p.is_relative_to(IC / 'evolution') or p.is_relative_to(WO / 'evolution'))
+
+
 def docs():
     files = set(physical_files())
     names = {p.relative_to(ROOT).as_posix() for p in files}
     dirs = {parent.relative_to(ROOT).as_posix() for p in files
             for parent in p.parents if parent.is_relative_to(ROOT)}
     entries = {p for p in files if p.name == 'SKILL.md'}
-    require(entries == {x / 'SKILL.md' for x in (IC, WO, PP)}, 'Unexpected active skill set')
+    require(entries == {x / 'SKILL.md' for x in (IC, WO, PP, *MONO)}, 'Unexpected active skill set')
+    entries = {p for p in entries if not single(p)}
     for entry in entries:
         s = read(entry)
         meta = s.split('---', 2)[1]
@@ -55,7 +64,7 @@ def docs():
         ui = read(entry.parent / 'agents/openai.yaml')
         require('$' + name in ui and CJK.search(ui), 'Missing launcher for ' + name)
     count = targets = 0
-    pages = sorted(p for p in files if p.suffix == '.md')
+    pages = sorted(p for p in files if p.suffix == '.md' and not single(p))
     for page in pages:
         body = read(page)
         if page not in entries:

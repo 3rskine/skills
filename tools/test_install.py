@@ -19,6 +19,7 @@ with tempfile.TemporaryDirectory() as d:
                 out.writestr('skills-'+commit+'/'+path+'/'+name,name)
     blob=data.getvalue()
     assert verify(root,blob,commit)['status']=='MATCH'
+    assert verify(root,blob,commit,skills=['humanizer'])['files']==4
     extra=folder/'unlisted.png'
     extra.write_bytes(b'extra')
     assert verify(root,blob,commit)['status']=='MISMATCH'
