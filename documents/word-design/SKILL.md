@@ -1,8 +1,8 @@
 ---
 name: word-design
-description: 雜誌類型報告的排版，輸出 PDF。Lays out a finished text as a magazine-style PDF (cover, coloured chapters, big numbers, cards, mixed columns, automatic page breaks) and checks that no sentence, number or term from the source is lost. Use for 雜誌感、有美術設計的報告、作業成果、demo 文件、說明手冊、活動或作品介紹, or when the user says 排版太死板、太無聊、像雜誌一樣. Formal or editable Word/DOCX reports belong to word-report.
+description: 雜誌類型報告的排版，輸出 PDF。Lays out a finished text as a magazine-style PDF (cover, coloured chapters, big numbers, cards, icons and visual anchors, annotated paper screenshots, optional 3D illustrations, automatic page breaks) and checks that no sentence, number or term from the source is lost. Use for 雜誌感、有美術設計的報告、作業成果、demo 文件、說明手冊、活動或作品介紹, or when the user says 排版太死板、太無聊、像雜誌一樣. Formal or editable Word/DOCX reports belong to word-report.
 metadata:
-  version: '1.1.0'
+  version: '1.2.0'
 ---
 
 # word-design · 雜誌類型報告排版
@@ -30,7 +30,7 @@ metadata:
 ## 流程
 
 1. **定稿。** 把原稿的全部內容整理成一份 `定稿.md`（含圖說、表格、程式、文獻），文字交給 humanizer。完成：定稿裡有原稿的每一段，讀者與用途也已確認。
-2. **畫圖。** 找出定稿裡有三個以上步驟、分支或元件的段落，交給 icon-flowchart。完成：每一段都有圖，或寫下不用畫的理由。
+2. **畫圖與找證據。** 有三個以上步驟、分支或元件的段落，交給 icon-flowchart。靠別人的研究撐起來的句子，照 [references/papers.md](references/papers.md) 挑 2～4 張論文截圖。使用者要 3D 時，照 [references/3d.md](references/3d.md) 做 1～3 張。完成：每一段都有圖，或寫下不用畫的理由。
 3. **定封面與章節。** 三個大數字、三張摘要卡（問題／做法／證據或代價）、每章一句說明。有題目、評分或規格時，第一章放**要求對照表**（要求／對應做法／第幾章）。一章超過 8 頁就拆成兩章、換顏色；拆完把內文裡的章號、圖號、表號一起更新。完成：只看封面和第一章，就知道每項要求做到了沒。
 4. **排版。** 複製 [examples/demo.py](examples/demo.py) 改內容，依下表選元件，照定稿的順序放。`PG` 只用在「這裡一定要從新的一頁開始」。
 5. **印到通過。** `d.build('成品.pdf', source='定稿.md', original='原稿.docx', must_contain=程式碼與輸出)`。它逐句比對定稿、逐數字比對原稿，並檢查溢出、留白、大字句、字級、字型和圖內文字。完成：印出「通過」。
@@ -41,12 +41,26 @@ metadata:
 
 ## 依內容選元件
 
+**先挑出讀者會回頭查的內容，再排其他段落。** 這些內容要有固定的位置，不能只寫在整段文字或卡片內文裡：
+
+1. **同類的數值有兩項以上**（各項費用、規格、期限、各組結果）：用 `table`，合計也列出來。前後比較可以改用並排的大數字。
+2. **單一門檻或結果**（低於 2 mm 要更換）：用 `card(big=num(…))`，標題寫這個數字代表什麼。
+3. **要逐項確認的條件**：用 `checklist`，一項一條。
+4. **操作步驟**：每一步寫完整，數值留在那一步；步驟會用到的對照表放在同一章。
+
+剩下的說明段落才用 `points`、`cols` 或 `prose`。
+
 | 內容 | 元件 |
 |---|---|
-| 三段以上的說明長文 | `prose(段, 段, …)` 雙欄，每段用粗體主題開頭 |
+| 幾段各有主題的說明 | `points((錨點, 主題, 內文), …)` 左邊放圖示或關鍵數字；錨點寫 `'wifi'`（圖示名稱，見 `assets/tabler/`）或 `'=48 Mbps'` |
+| 只有推理、抓不出錨點的長文 | `prose(段, 段, …)` 雙欄，每段用粗體主題開頭 |
 | 圖和說明互相對照 | `cols(p(…), fig(…), w='1fr 1.3fr')`；圖裡字多就讓圖占滿全寬 |
 | 流程圖、架構圖 | `fig(圖檔, 圖說, px=圖裡最小字的像素)` |
 | 一個要記住的數字 | `card(big=num(…))`，2～4 個用 `row` 並排 |
+| 同一種量比大小 | `bars((名稱, 數值, 說明), …, unit='小時', best=0)` |
+| 一個總量由哪幾塊組成 | `share((名稱, 數值, 顏色), …, unit='kg', total='16.52')` |
+| 論文或法規的原圖當證據 | `shot(PDF, 圖說, source=…, license=…, page=…, box=…, marks=…)` |
+| 高低、遮蔽、前後這類空間關係 | `fig3d(場景.js, 圖說)`，**預設關閉**，加 `--3d` 才會出現 |
 | 一版比一版好 | `steps` 階梯，配大數字 |
 | 三四個短步驟 | `flow` 箭頭卡片 |
 | 對與錯、改前改後 | `cols` 左右各一張 `card`，紅／綠 |
@@ -66,6 +80,9 @@ metadata:
 ## 設計規則
 
 - **節奏**：單欄和雙欄交錯，每頁至少有一個圖、表、卡片或大數字。連續兩頁長得一樣，就換一種排法。
+- **視覺錨點**：連續 300 字以內要有一個圖、圖示、大數字、表格或卡片，讓眼睛先抓到重點再讀句子。錨點取自內文，同一頁不重複同一個數字。`build()` 超過 320 字會提醒，超過 600 字 FAIL。
+- **最後一行不留單字**：引擎會自動調字距、欄寬和換行位置，數字和單位、「第 3 章」、「A–F」也不拆開。印出「剩下」的那幾處，用增刪一兩個字或換欄寬解決。
+- **卡片排法跟著空間變**：`row`、`flow` 預設 `shape='auto'`，引擎會比較一排、2×2、直疊和階梯，選字少折行、留白少的那一種。內容有先後或遞進時，指定 `shape='stair'`。
 - **字級拉開**：特大（數字）、大（章名、大字句）、大中（小節）、中（導言）、中小（內文）、小（程式、檔名），每頁至少出現四階，最小 9pt，圖裡的字也一樣。
 - **大字要有鋪陳**：先講過程，再放大過程導出的那一句，而且同一頁還沒說過它。全份每 10 頁最多一句。
 - **導言短**：`lead` 放一兩句，其餘放 `prose`；粗體只給關鍵詞和數字。
@@ -78,5 +95,7 @@ metadata:
 
 ## 需要時再讀
 
+- 要放論文、法規或標準的截圖：[references/papers.md](references/papers.md)
+- 使用者要 3D 示意圖：[references/3d.md](references/3d.md)
 - 有流程、動畫、GIF 或要自己畫圖：[references/figures.md](references/figures.md)
 - 要改引擎或樣式、`build()` 一直 FAIL：[references/engine.md](references/engine.md)
