@@ -2,7 +2,7 @@
 name: word-design
 description: 雜誌類型報告的排版，輸出 PDF。Lays out a finished text as a magazine-style PDF (cover, coloured chapters, big numbers, cards, icons and visual anchors, annotated paper screenshots, optional 3D illustrations, automatic page breaks) and checks that no sentence, number or term from the source is lost. Use for 雜誌感、有美術設計的報告、作業成果、demo 文件、說明手冊、活動或作品介紹, or when the user says 排版太死板、太無聊、像雜誌一樣. Formal or editable Word/DOCX reports belong to word-report.
 metadata:
-  version: '1.2.0'
+  version: '1.2.1'
 ---
 
 # word-design · 雜誌類型報告排版
@@ -16,9 +16,10 @@ metadata:
 | 雜誌類型報告的排版（PDF） | **word-design**，就是這裡 |
 | 正式書面報告的排版（Word 檔、固定範本、公文、學術、投標） | **word-report** |
 | 把流程、架構、決策、因果段落畫成流程圖 | **icon-flowchart**（沒安裝時照 [references/figures.md](references/figures.md) 自己畫） |
+| 折線、散布、分布、雷達，或要對照座標軸讀數的長條圖 | **data-chart**；簡單的橫條和組成條直接用這裡的 `bars`、`share` |
 | 任何文字改成使用者的風格 | **humanizer** |
 
-順序是 humanizer 定稿 → icon-flowchart 畫圖 → 這裡排版。排版時**文字照定稿放**，只決定分組、順序和元件；覺得哪句不好，就回 humanizer 改定稿，再重排。正式和雜誌兩邊都說得通時，先問使用者要哪一種。
+順序是 humanizer 定稿 → icon-flowchart、data-chart 畫圖 → 這裡排版。排版時**文字照定稿放**，只決定分組、順序和元件；覺得哪句不好，就回 humanizer 改定稿，再重排。正式和雜誌兩邊都說得通時，先問使用者要哪一種。
 
 ## 資訊保留
 

@@ -2,6 +2,12 @@
 
 版本號在 2026-12-25 回頭補上；1.0.0 之前的修改沒有留存。每一版的完整內容都在標籤 `word-design/<版本>`。規則見 [maintain/UPDATING.md](https://github.com/3rskine/skills/blob/main/maintain/UPDATING.md)，代表性的改變見 [evolution/README.md](evolution/README.md)。
 
+## 1.2.1（2026-12-26）
+
+- **改了什麼**：分工表加上 data-chart：有座標軸的數據圖交給它，簡單橫條與組成條留在這裡。
+- **為什麼**：新增了數據圖技能，兩邊都能畫長條，要寫清楚界線。
+- **盲測**：免做。只新增「哪些圖交給另一套技能」的說明，這套技能自己的做法沒有改變；data-chart 另有自己的盲測。
+
 ## 1.2.0（2026-12-25）
 
 - **改了什麼**：
