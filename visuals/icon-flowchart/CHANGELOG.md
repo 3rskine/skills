@@ -2,6 +2,12 @@
 
 2026-12-25 依 commit 紀錄回頭整理。規則見 [maintain/UPDATING.md](https://github.com/3rskine/skills/blob/main/maintain/UPDATING.md)，代表性的改變見 [evolution/README.md](evolution/README.md)。
 
+## 1.4.2（2026-12-26）
+
+- **改了什麼**：用途說明寫明統計圖交給 data-chart。
+- **為什麼**：「metric diagrams／雙指標圖解」指的是說明兩個指標怎麼算的概念圖，容易被當成數據圖。
+- **盲測**：免做。只新增「哪些圖交給另一套技能」的說明，這套技能自己的做法沒有改變；data-chart 另有自己的盲測。
+
 ## 1.4.1（2026-12-21）
 
 - **改了什麼**：合格的舊圖勝出或平手就保留；放進實際版面後再查留白與專業名詞（`e434293`）。

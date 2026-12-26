@@ -1,8 +1,8 @@
 ---
 name: icon-flowchart
-description: Design, redraw or review standalone architecture diagrams, data flows, decision paths, recovery and metric diagrams for websites, READMEs, papers, Word or slides. Produce editable SVG and PNG. 製作或重畫獨立架構圖、流程圖、系統拓樸、分支、回復與雙指標圖解。使用者說 icon、/icon 或 icon-flowchart 時適用。
+description: Design, redraw or review standalone architecture diagrams, data flows, decision paths, recovery and metric diagrams for websites, READMEs, papers, Word or slides. Produce editable SVG and PNG. Statistical charts belong to data-chart. 製作或重畫獨立架構圖、流程圖、系統拓樸、分支、回復與雙指標圖解；折線、長條、散布等統計圖交給 data-chart。使用者說 icon、/icon 或 icon-flowchart 時適用。
 metadata:
-  version: '1.4.1'
+  version: '1.4.2'
 ---
 # Icon Flowchart · 架構圖與流程圖
 
