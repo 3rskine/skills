@@ -18,7 +18,7 @@
 | 折線、長條、散布、分布、雷達等數據圖 | [data-chart](visuals/data-chart/SKILL.md) | 畫的是步驟、角色或系統怎麼運作時用 icon-flowchart；讀者要逐格查的留在表格；雜誌版面裡的簡單橫條和組成條，直接用 word-design 的元件 |
 | 可編輯的 Word、正式書面報告、固定範本 | [word-report](documents/word-report/SKILL.md) | 可以活潑、只交 PDF 時用 word-design |
 | 雜誌感的 PDF、作業成果、說明手冊 | [word-design](documents/word-design/SKILL.md) | 需要 Word 檔或公文格式時用 word-report |
-| 簡報、講稿、投影片 | [ppt-storytelling-pro](presentations/ppt-storytelling-pro/SKILL.md) | 只有單張圖時用 icon-flowchart 或 data-chart |
+| 簡報、講稿、投影片，或不做投影片的演講、現場示範與答辯 | [ppt-storytelling-pro](presentations/ppt-storytelling-pro/SKILL.md) | 只有單張圖時用 icon-flowchart 或 data-chart |
 | 繁體中文文字太像 AI、看不懂、要潤稿 | [humanizer](writing/humanizer/SKILL.md) | 英文文字不在範圍內 |
 
 1. 用上表選出候選，再讀每套 `SKILL.md` 開頭的 `description` 確認。這張表和 `description` 不一致時，以 `description` 為準。

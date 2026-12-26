@@ -1,6 +1,6 @@
 ---
 name: ppt-storytelling-pro
-description: Plan, create, audit and improve editable PowerPoint presentations, evidence-based stories, short briefings, teaching decks, speaker notes and interactive Zoom routes. 規劃、製作、修改、重建及驗收 PPTX 簡報、提案、課程、研究說明、講稿及互動導覽。
+description: Plan, create, audit and improve editable PowerPoint presentations, evidence-based stories, short briefings, teaching decks, speaker notes and interactive Zoom routes. Also plan talks without slides, such as live demos, notebook walkthroughs, speeches and Q&A. 規劃、製作、修改、重建及驗收 PPTX 簡報、提案、課程、研究說明、講稿及互動導覽；也處理不做簡報的演講、現場示範、Notebook 或產品 demo、口頭報告與答辯。
 metadata:
   version: '1.0.0'
   methodology: Logic-First Presentation (LFP)

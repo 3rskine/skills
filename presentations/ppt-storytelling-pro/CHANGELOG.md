@@ -2,6 +2,14 @@
 
 # Changelog
 
+## 1.0.0 (2026-12-27) — Selected for talks and demos without slides
+
+- **Changed:** Only the `SKILL.md` description. The workflow is unchanged and the version stays 1.0.0.
+- **Why:** It named PowerPoint only, so agents skipped it for live demos, speeches and defense preparation.
+- **Blind test:** Passed. On seven fresh requests without slides, selection rose from 0 to 7, with no false selections on unrelated requests. The existing workflow beat no skill 3–0 on such tasks. See the [record (Chinese)](evals/blind-2026-12-27.md).
+- **Not improved:** How the deliverables are made.
+- **Tried and rejected:** A separate talk-only playbook with two entries lost to the original, 0 wins, 3 losses and 1 tie. It is kept at tag `ppt-storytelling-pro/2026-12-27-rc.1`.
+
 ## 1.0.0 — Unified official baseline
 
 - Added an anonymized archive inventory, 12 evidence-to-rule cases, nine original visual comparisons, bilingual summaries, canonical six-layer rules and regression checks. The official metadata is normalized to 1.0.0 at the maintainer’s request, without removing the previously developed features or rewriting Git history. Historical labels below identify development milestones, not additional active releases.
