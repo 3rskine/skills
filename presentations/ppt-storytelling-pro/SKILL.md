@@ -1,13 +1,18 @@
 ---
 name: ppt-storytelling-pro
-description: Plan, create, audit and improve editable PowerPoint presentations, evidence-based stories, short briefings, teaching decks, speaker notes and interactive Zoom routes. 規劃、製作、修改、重建及驗收 PPTX 簡報、提案、課程、研究說明、講稿及互動導覽。
+description: Plan, create, audit and improve editable PowerPoint presentations, evidence-based stories, short briefings, teaching decks, speaker notes and interactive Zoom routes. Also plan talks without slides, such as live demos, notebook walkthroughs, speeches and Q&A. 規劃、製作、修改、重建及驗收 PPTX 簡報、提案、課程、研究說明、講稿及互動導覽；也處理不做簡報的演講、現場示範、Notebook 或產品 demo、口頭報告與答辯。
 metadata:
   version: '1.0.0'
   methodology: Logic-First Presentation (LFP)
 ---
 # PPT Storytelling Pro · 簡報敘事與製作
 
-**Start by reading one complete guide. 先讀一份完整指南。**
+**Choose the entry first. 先選入口。**
+
+| 要交付什麼 · Deliverable | 讀什麼 · Read |
+|---|---|
+| 只有講法：演講、現場示範、口頭報告、答辯 · Talk only | [中文](playbooks/talk.zh-TW.md) or [English](playbooks/talk.md)。做完就交付，以下的簡報流程不適用 · Then deliver. The slide workflow below does not apply |
+| 簡報檔，或修改、稽核簡報 · Slides | 先讀一份完整指南，照以下流程 · One complete guide, then the workflow below |
 
 For maintenance, follow [AGENTS.md](AGENTS.md): the official version stays 1.0.0. For real historical errors and corrections, consult the [downloadable evolution archive](examples/evolution/decks/README.md).
 

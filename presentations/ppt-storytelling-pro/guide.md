@@ -48,7 +48,8 @@ Easy for the audience to absorb, easy for the speaker to explain, worth remember
 
 | Request | Required work |
 |---|---|
-| Outline/script | L1–L3 and content QA; no deck unless requested. |
+| Speech, live demo or spoken report without slides | The [talk playbook](playbooks/talk.md) only. |
+| Deck outline/script | L1–L3 and content QA; no deck unless requested. |
 | New deck/major redesign | L1–L6; build one integrated Presentation Plan, then actual artifact. |
 | Audit/compare | Start L6 with actual sources, deck, notes and routes; diagnose root layers, do not make unrequested edits. |
 | Local edit | Freeze protected content, use L5–L6; trace impact on states, notes, thumbnails and routes. |
