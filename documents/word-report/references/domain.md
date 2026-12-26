@@ -12,6 +12,8 @@ Identify the audience, purpose, fixed template, research question or decision, e
 
 ## Select the right evidence
 
+When data-chart is installed, draw data charts with it, then check the exported figure in Word against the rules here.
+
 Use zero-based bars for magnitude, target ticks on the same axis and exact figures nearby. Use real time spacing for trends, a timeline for events and a Gantt view for intervals. Use a histogram or boxplot for distributions, a scatterplot and sample size for associations. For one-factor changes show an ablation against a common baseline. Do not attribute a multi-variable effect to one factor.
 
 For a confusion matrix identify actual and predicted axes, counts and normalization. Define intervals around effect estimates without inventing error bounds. In a waterfall, the opening plus signed changes must equal the close. Only add shares with a common, non-overlapping population. Retain native tables for precise lookup. Connect only supported endpoints.

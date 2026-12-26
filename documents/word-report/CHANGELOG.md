@@ -2,6 +2,12 @@
 
 2026-12-25 依 commit 紀錄回頭整理。規則見 [maintain/UPDATING.md](https://github.com/3rskine/skills/blob/main/maintain/UPDATING.md)，代表性的改變見 [evolution/README.md](evolution/README.md)。
 
+## 1.4.1（2026-12-26）
+
+- **改了什麼**：圖表選擇一節補上：已安裝 data-chart 時由它畫數據圖，放進 Word 後仍在這裡驗收。
+- **為什麼**：原本只有選圖規則，沒有說明由哪一套技能畫。
+- **盲測**：免做。只新增「哪些圖交給另一套技能」的說明，這套技能自己的做法沒有改變；data-chart 另有自己的盲測。
+
 ## 1.4.0（2026-12-21）
 
 - **改了什麼**：

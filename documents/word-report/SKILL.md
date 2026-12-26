@@ -2,7 +2,7 @@
 name: word-report
 description: Create, edit, redesign and verify editable Word reports, DOCX and matching PDF. Includes MECE, templates, page layout, diagrams and before/after review. 用於整理、美化、撰寫及驗收 Word 報告與正式文件，包含範本填寫、合併修訂、證據盤點、舊圖擇優與重畫、逐頁圖表及排版驗收。
 metadata:
-  version: '1.4.0'
+  version: '1.4.1'
 ---
 # Word Report · 報告設計與驗收
 
