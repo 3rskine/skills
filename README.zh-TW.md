@@ -9,6 +9,7 @@
 | 你要交付的東西 | 使用哪一套 | 可以直接看什麼 |
 |---|---|---|
 | 架構圖、流程圖、技術文件插圖 | [icon-flowchart](visuals/icon-flowchart/README.zh-TW.md) | [復線補傳](visuals/icon-flowchart/examples/coast/README.zh-TW.md) · [圖書預約兩版](visuals/icon-flowchart/examples/library.zh-TW.md) · [檢索回路](visuals/icon-flowchart/examples/retrieval.png) |
+| 折線、長條、散布、分布、雷達等數據圖 | [data-chart](visuals/data-chart/SKILL.md) | [各種圖的示範](visuals/data-chart/examples/preview.png) · [演進與未通過的候選版](visuals/data-chart/evolution/README.md) |
 | 草稿重整、技術報告、Word 和 PDF | [word-report](documents/word-report/README.zh-TW.md) | [初稿與成稿](documents/word-report/examples/coast/README.zh-TW.md) · [可編輯 DOCX](documents/word-report/examples/coast/coast.docx) · [PDF](documents/word-report/examples/coast/coast.pdf) |
 | 雜誌感的 PDF、作業成果、說明手冊 | [word-design](documents/word-design/SKILL.md) | [演進與未通過的嘗試](documents/word-design/evolution/README.md) |
 | 繁體中文潤稿，讓沒參與過程的人也看得懂 | [humanizer](writing/humanizer/SKILL.md) | [改寫案例](writing/humanizer/evolution/README.md) |
@@ -56,6 +57,7 @@
 git clone https://github.com/3rskine/skills
 mkdir -p ~/.codex/skills
 cp -r skills/visuals/icon-flowchart ~/.codex/skills/
+cp -r skills/visuals/data-chart ~/.codex/skills/
 cp -r skills/documents/word-report ~/.codex/skills/
 cp -r skills/presentations/ppt-storytelling-pro ~/.codex/skills/
 cp -r skills/documents/word-design ~/.codex/skills/

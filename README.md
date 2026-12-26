@@ -6,11 +6,12 @@
 
 [Architecture diagrams](visuals/icon-flowchart/) · [Word reports](documents/word-report/) · [PowerPoint storytelling](presentations/ppt-storytelling-pro/) · [Verification](VERIFY.md) · [Paired trials](TRIALS.md)
 
-Install one skill or several. The diagram, Word and PowerPoint skills understand English and Traditional Chinese; word-design and humanizer are written for Chinese deliverables. Choose the language of the deliverable independently of the language of your instructions. Ask for both to get two matched editions with the same evidence and units.
+Install one skill or several. The diagram, Word and PowerPoint skills understand English and Traditional Chinese; word-design, data-chart and humanizer are written for Chinese deliverables. Choose the language of the deliverable independently of the language of your instructions. Ask for both to get two matched editions with the same evidence and units.
 
 | Deliverable | Skill | See an actual result |
 |---|---|---|
 | Architecture, data flow or operating procedure | [icon-flowchart](visuals/icon-flowchart/) | [Offline queue](visuals/icon-flowchart/examples/coast/README.md) · [Library hold](visuals/icon-flowchart/examples/library.md) · [Routing and return](visuals/icon-flowchart/examples/community.md) |
+| Line, bar, scatter, distribution and radar charts | [data-chart](visuals/data-chart/SKILL.md) (Chinese) | [Chart samples](visuals/data-chart/examples/preview.png) · [How it evolved, including a rejected candidate](visuals/data-chart/evolution/README.md) |
 | An editable report and matching PDF | [word-report](documents/word-report/) | [First export and revision](documents/word-report/examples/coast/README.md) · [Word](documents/word-report/examples/coast/coast.en.docx) · [PDF](documents/word-report/examples/coast/coast.en.pdf) |
 | A magazine-style PDF for coursework, manuals or showcases | [word-design](documents/word-design/SKILL.md) (Chinese) | [How it evolved, including a rejected version](documents/word-design/evolution/README.md) |
 | Traditional Chinese text that outsiders can follow | [humanizer](writing/humanizer/SKILL.md) | [Rewriting cases](writing/humanizer/evolution/README.md) |
@@ -54,6 +55,7 @@ Copy the complete directories under `~/.codex/skills/` or `~/.claude/skills/`. M
 git clone https://github.com/3rskine/skills
 mkdir -p ~/.codex/skills
 cp -r skills/visuals/icon-flowchart ~/.codex/skills/
+cp -r skills/visuals/data-chart ~/.codex/skills/
 cp -r skills/documents/word-report ~/.codex/skills/
 cp -r skills/presentations/ppt-storytelling-pro ~/.codex/skills/
 cp -r skills/documents/word-design ~/.codex/skills/

@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 IC = ROOT / 'visuals/icon-flowchart'
 WO = ROOT / 'documents/word-report'
 PP = ROOT / 'presentations/ppt-storytelling-pro'
-MONO = (ROOT / 'documents/word-design', ROOT / 'writing/humanizer')  # Chinese-only skills
+MONO = (ROOT / 'documents/word-design', ROOT / 'writing/humanizer', ROOT / 'visuals/data-chart')  # Chinese-only skills
 CJK = re.compile('[\u3400-\u9fff]')
 LINK = re.compile(r'!?\[[^\]\n]*\]\(([^)\n]+)\)')
 

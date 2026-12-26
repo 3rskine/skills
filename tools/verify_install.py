@@ -14,7 +14,7 @@ from urllib.request import urlopen
 from zipfile import ZipFile, BadZipFile
 
 FOLDERS=('visuals/icon-flowchart','documents/word-report','presentations/ppt-storytelling-pro',
-         'documents/word-design','writing/humanizer')
+         'documents/word-design','writing/humanizer','visuals/data-chart')
 BILINGUAL=FOLDERS[:3]
 LIMIT=128*1024**2
 
