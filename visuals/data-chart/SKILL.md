@@ -2,7 +2,7 @@
 name: data-chart
 description: 數據圖的選圖、繪製與驗收，輸出印刷可用的 SVG 和 PNG。Draws line, bar, dot, scatter, box, histogram, heatmap and radar charts for reports, magazine-style PDFs and slides, with a stated conclusion, units and data provenance. Use for 折線圖、長條圖、散布圖、雷達圖、分布、趨勢、比較數據、把表格畫成圖、重畫看不清楚的數據圖. Flowcharts and architecture belong to icon-flowchart; a table that readers look up cell by cell stays a table.
 metadata:
-  version: '1.0.0'
+  version: '1.0.1'
 ---
 
 # data-chart · 數據圖
@@ -16,7 +16,7 @@ metadata:
 2. **定結論句。** 一句完整的話，含對象、方向和**最關鍵的數字**，例如「東側魚池 4/6 溶氧只有 4.1，低於下限；加開水車一週後量到 5.9」。讀者要做選擇時，直接寫建議哪一個和勝出的差距。這句就是 `title`。只寫數據撐得住的強度：沒有對照組就不寫「造成」，差距在誤差內就寫「看不出差別」，中間沒有紀錄就寫「某日量到」，不寫「開始」或「恢復」。`sub` 補上倍數、差值或圖例說明，不重複標題。
 3. **選圖。** 依下表選「讀者要做的比較」。一張圖只回答一個問題；兩個問題就放兩個面板。
 4. **畫。** 複製 [examples/demo.py](examples/demo.py) 裡最接近的一段來改。參數見 [references/api.md](references/api.md)。
-5. **印到通過，再看圖。** 修到印出「通過」，然後**打開 `_check.png`**，照「看圖檢查」逐條看，有問題就改完重跑。
+5. **印到通過，再看圖。** 修到印出「通過」，然後**打開 `_check.png`**，照「看圖檢查」逐條看，有問題就改完重跑。印出「只有 SVG」時代表這個環境開不了 Chrome：在能開的地方執行 `python scripts/chart.py 圖.svg`，做不到就在交付時說明還沒看過圖。
    完成：最後一版每一條都成立。
 
 ## 選圖

@@ -2,6 +2,14 @@
 
 每一版的完整內容都在標籤 `data-chart/<版本>`。規則見 [maintain/UPDATING.md](https://github.com/3rskine/skills/blob/main/maintain/UPDATING.md)，代表性的改變見 [evolution/README.md](evolution/README.md)。
 
+## 1.0.1（2026-12-27）
+
+- **改了什麼**：Chrome 無法啟動時照樣交出全部 SVG，並說明還沒檢查；之後可以用 `python scripts/chart.py 圖.svg` 單獨匯出 PNG 和檢查。暫存檔改放在輸出資料夾。
+- **為什麼**：在 Codex 的 Windows 沙盒裡，系統暫存資料夾和 Chrome 都不能用，1.0.0 畫到第一張圖就會中斷。
+- **盲測**：免做。能開 Chrome 的環境成品不變，10 張示範圖的 SVG 逐位元相同，20 張 PNG 逐像素相同。
+- **沒有改善或變差的地方**：沙盒裡仍然不能看圖，要在沙盒外補做檢查。
+- **試過但沒有採用**：同時加入「引擎沒有的圖怎麼畫」指南（1.1.0-rc.1，對 1.0.0 是 1 勝 1 敗 1 平）。
+
 ## 1.0.0（2026-12-26）
 
 - **改了什麼**：新技能。把數據畫成折線、長條、點圖、散布、箱形、直方、熱度、雷達圖與對照表，輸出 SVG 和 PNG，並在瀏覽器裡量文字重疊、超出、壓線與字級。
@@ -15,4 +23,5 @@
 
 ## 未發布的候選版本
 
+- **1.1.0-rc.1（2026-12-27）**：盲測未通過，和 1.0.0 打平。摘要見 [evolution/blind/1.1.0-rc.1.md](evolution/blind/1.1.0-rc.1.md)，內容在標籤 `data-chart/1.1.0-rc.1`。
 - **1.0.0-rc.1（2026-12-26）**：盲測未通過，摘要見 [evolution/blind/1.0.0-rc.1.md](evolution/blind/1.0.0-rc.1.md)，內容在標籤 `data-chart/1.0.0-rc.1`。

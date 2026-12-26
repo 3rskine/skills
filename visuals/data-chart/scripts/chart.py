@@ -3,7 +3,7 @@
 單位就是印出來的 pt：w=510 是 A4 版心全寬，字級 9 就是 9pt。放簡報用 w=960、scale=1.7。
 每個圖種回傳一個面板，交給 figure() 排版、加上標題與資料來源，再輸出。用法見 examples/demo.py。
 """
-import base64, datetime, json, math, os, re, shutil, subprocess, sys, tempfile
+import base64, datetime, json, math, os, re, shutil, subprocess, sys
 from html import escape
 from pathlib import Path
 
@@ -594,11 +594,27 @@ def figure(out, panels, title='', sub='', source='', kind='', w=510, h=None, rat
     if BODY * scale < 9: S.bad.append(f'印出來只有 {BODY*scale:.1f}pt，低於 9pt：scale 至少 1')
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{W*scale:.1f}pt" height="{H*scale:.1f}pt" viewBox="0 0 {W:.1f} {H:.1f}" role="img" font-family="{FONT}"><title>{label}</title><rect width="100%" height="100%" fill="#fff"/>{body}</svg>'
     out.parent.mkdir(parents=True, exist_ok=True); f = out.with_suffix('.svg'); f.write_text(svg, encoding='utf-8')
-    px, py = math.ceil(W * scale * 4 / 3), math.ceil(H * scale * 4 / 3); C = [chrome(), '--headless=new', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files']
-    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
-        def shot(name, html, a, b, z, *x): g = Path(d) / name; g.write_text('<meta charset="utf-8"><style>*{margin:0}svg,img{display:block}</style><body>' + html, encoding='utf-8'); return subprocess.run([*C, f'--user-data-dir={d}/u', f'--window-size={a},{b}', f'--force-device-scale-factor={z}', *x, g.as_uri()], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=120).stdout
-        dom = shot('p.html', svg + PROBE, px + 40, py + 40, 1, '--dump-dom'); m = re.search(r'<pre id="out">(.*?)</pre>', dom, re.S)
-        S.bad += json.loads(m[1].replace('&lt;', '<').replace('&gt;', '>').replace('&amp;', '&')) if m else ['瀏覽器量測失敗，請重跑一次']
-        shot('a.html', svg, px, py, 3, f'--screenshot={out.with_suffix(".png").resolve()}'); im = 'data:image/png;base64,' + base64.b64encode(out.with_suffix('.png').read_bytes()).decode()
-        shot('b.html', f'<div style="display:flex;gap:16px"><img src="{im}" width="{px}"><img src="{im}" width="{px}" style="filter:grayscale(1)"></div>', px * 2 + 16, py, 1.5, f'--screenshot={out.with_name(out.stem + "_check.png").resolve()}')
-    print(f'{f.name}：{W*scale:.0f}×{H*scale:.0f} pt，最小字 {BODY*scale:.1f} pt'); [print('  提醒：' + t) for t in S.warn]; print('FAIL\n' + '\n'.join('  - ' + t for t in dict.fromkeys(S.bad)) if S.bad else '通過（還要打開 _check.png 看一遍）'); return not S.bad
+    fine = check(f)
+    [print('  提醒：' + t) for t in S.warn]; own = list(dict.fromkeys(S.bad))
+    if own: print('FAIL\n' + '\n'.join('  - ' + t for t in own))
+    return bool(fine and not own)
+
+
+def check(svg):
+    """匯出 PNG 與 _check.png，並量測重疊、超出、壓線。Chrome 起不來（例如在沙盒裡）時只留 SVG，回傳 None。"""
+    f = Path(svg); t = f.read_text(encoding='utf-8'); W, H = (float(re.search(rf'<svg[^>]*? {k}="([\d.]+)pt"', t)[1]) for k in ('width', 'height')); small = min(map(float, re.findall(r'font-size="([\d.]+)"', t)), default=0) * W / float(re.search(r'viewBox="0 0 ([\d.]+)', t)[1])
+    px, py = math.ceil(W * 4 / 3), math.ceil(H * 4 / 3); d = f.resolve().parent / f'.chart-{os.getpid()}'; d.mkdir(exist_ok=True); png = f.with_suffix('.png').resolve(); png.unlink(missing_ok=True)
+    print(f'{f.name}：{W:.0f}×{H:.0f} pt，最小字 {small:.1f} pt')
+    try:
+        C = [chrome(), '--headless=new', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files', f'--user-data-dir={d}/u']
+        def shot(name, html, a, b, z, *x): g = d / name; g.write_text('<meta charset="utf-8"><style>*{margin:0}svg,img{display:block}</style><body>' + html, encoding='utf-8'); return subprocess.run([*C, f'--window-size={a},{b}', f'--force-device-scale-factor={z}', *x, g.as_uri()], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=120).stdout
+        m = re.search(r'<pre id="out">(.*?)</pre>', shot('p.html', t + PROBE, px + 40, py + 40, 1, '--dump-dom'), re.S)
+        if m: shot('a.html', t, px, py, 3, f'--screenshot={png}')
+        if not m or not png.exists(): print(f'只有 SVG，還沒檢查：這裡無法啟動 Chrome。請在沙盒外執行 python {Path(__file__).name} {f.name}，會匯出 PNG 並列出重疊與超出'); return None
+        im = 'data:image/png;base64,' + base64.b64encode(png.read_bytes()).decode()
+        shot('b.html', f'<div style="display:flex;gap:16px"><img src="{im}" width="{px}"><img src="{im}" width="{px}" style="filter:grayscale(1)"></div>', px * 2 + 16, py, 1.5, f'--screenshot={png.with_name(f.stem + "_check.png")}')
+    finally: shutil.rmtree(d, ignore_errors=True)
+    bad = json.loads(m[1].replace('&lt;', '<').replace('&gt;', '>').replace('&amp;', '&')); print('FAIL\n' + '\n'.join('  - ' + q for q in bad) if bad else '版面通過（還要打開 _check.png 看一遍）'); return not bad
+
+
+if __name__ == '__main__': sys.stdout.reconfigure(encoding='utf-8'); sys.exit(0 if all([check(a) for a in sys.argv[1:]]) else 1)
