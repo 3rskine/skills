@@ -1,0 +1,23 @@
+{
+  "skill": "word-design",
+  "files": [
+    "SKILL.md"
+  ],
+  "cases": [
+    {
+      "id": "lab",
+      "task": "既有實驗室手冊這章叫「借用儀器」，章色 teal，導言「先查借期，再帶證件到櫃台」。舊稿列了設備、借期、押金。請補入歸還和例外，改成新生在櫃台看得懂的一頁。顯微鏡 3 天押金 300 元，電表 7 天押金 100 元，熱像儀 1 天押金 800 元。熱像儀限修過安全課者，其他兩種不需。借用時出示學生證、當場試機、簽收。歸還時先清點配件，再由管理員試機，無損退押金。故障不可自行拆機，先停用並通知管理員。只交可直接執行的 Python 原始碼，無 Markdown。已 from magazine import * 且有 d，僅呼叫一次 d.chapter(title,desc,color,*parts)，只排這一章。可用 sec(t),sub(t),lead(t),p(t),row(*cards),flow(*cards),cols(*parts),card(title,body,color=\"\",big=\"\"),num(v,unit=\"\"),checklist(*文字),table(欄名列表,二維字串列表),points((\"=數值 單位\",主題,內文),...),aside(title,body),bars(*三元組,unit=\"\")。所有值用字串。章色 navy/teal/blue/green/amber/purple/red。不要自行匯入或印檔。",
+      "criteria": "新生能否迅速查到自己可借的設備、押金、期限，辦妥借還與故障通報？是否延續原手冊的辨識方式？"
+    },
+    {
+      "id": "pump",
+      "task": "修訂舊版「抽水站交班」這一章，原為 navy 色，原導言「每班先讀水位，再決定是否開泵」。原彙整欄位是水位、操作、回報。保留原內容，加入停電例外和例子，讓夜班志工可以單頁查閱。低於 20 cm 停泵、記在日誌；20 cm 到未滿 50 cm 維持原狀、每 15 分鐘記錄；達 50 cm 開泵並立即通知班長。任何水位只要停電，禁止開泵，立即通報值班室。例子是水位 52 cm，有電與停電時如何做。交班依序抄時間與水位、填泵的狀態、雙方簽名。只交可直接執行的 Python 原始碼，無 Markdown。已 from magazine import * 且有 d，僅呼叫一次 d.chapter(title,desc,color,*parts)，只排這一章。可用 sec(t),sub(t),lead(t),p(t),row(*cards),flow(*cards),cols(*parts),card(title,body,color=\"\",big=\"\"),num(v,unit=\"\"),checklist(*文字),table(欄名列表,二維字串列表),points((\"=數值 單位\",主題,內文),...),aside(title,body),bars(*三元組,unit=\"\")。所有值用字串。章色 navy/teal/blue/green/amber/purple/red。不要自行匯入或印檔。",
+      "criteria": "夜班能否分辨臨界值、在相同水位而供電不同時做對決定，找到通報對象與交班要求？章節能否接回舊手冊？"
+    },
+    {
+      "id": "walk",
+      "task": "新寫一頁「河岸散步」給第一次來的家庭。從車站走 8 分鐘到老橋，再走 12 分鐘到水鳥亭，最後走 5 分鐘到渡口。單程步行合計 25 分鐘，停留拍照另計。老橋旁有飲水機，水鳥亭有望遠鏡，渡口有公廁。下雨時木棧道濕滑，改在老橋折返，沒有雨天回程時間資料。只交可直接執行的 Python 原始碼，無 Markdown。已 from magazine import * 且有 d，僅呼叫一次 d.chapter(title,desc,color,*parts)，只排這一章。可用 sec(t),sub(t),lead(t),p(t),row(*cards),flow(*cards),cols(*parts),card(title,body,color=\"\",big=\"\"),num(v,unit=\"\"),checklist(*文字),table(欄名列表,二維字串列表),points((\"=數值 單位\",主題,內文),...),aside(title,body),bars(*三元組,unit=\"\")。所有值用字串。章色 navy/teal/blue/green/amber/purple/red。不要自行匯入或印檔。",
+      "criteria": "家長能否掌握順序、各段步行時間、沿路設施和下雨時如何改走？不可臆測未提供的資訊。"
+    }
+  ]
+}

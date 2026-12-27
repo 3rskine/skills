@@ -2,12 +2,21 @@
 name: word-design
 description: 雜誌類型報告的排版，輸出 PDF。Lays out a finished text as a magazine-style PDF (cover, coloured chapters, big numbers, cards, icons and visual anchors, annotated paper screenshots, optional 3D illustrations, automatic page breaks) and checks that no sentence, number or term from the source is lost. Use for 雜誌感、有美術設計的報告、作業成果、demo 文件、說明手冊、活動或作品介紹, or when the user says 排版太死板、太無聊、像雜誌一樣. Formal or editable Word/DOCX reports belong to word-report.
 metadata:
-  version: '1.2.1'
+  version: '1.3.0'
 ---
 
 # word-design · 雜誌類型報告排版
 
 做兩件事：把定稿排成好讀的雜誌，並且**資訊一項都不漏**。讓沒參與過程的人，翻開第一眼就知道結論、翻到任何一頁都知道自己在哪裡。
+
+## 先判斷是否在改舊稿
+
+**增修先找原生章節原始碼，保留舊 PDF。** 開始前打開 [錨點](evolution/anchors.png)、[維修指南](evolution/blind-bike-repair.png)、[借用指南](evolution/blind-tool-library.png)、[換行](evolution/last-line.png) 四組圖。比較哪一版更容易找答案，別照抄圖中失敗的做法。
+
+1. 記下原章名、章色、導言、讀者會查的表格欄位、頁碼與不可變更的頁面。延續原來的章號橫幅、字型、單位和圖示。先保留可查的數據與步驟，再把新增解釋放在旁邊。改成白話也要讓人一眼找到原來的數字。
+2. 在原 Doc.chapter 修改，沿用 magazine.py、style.css。只有 PDF 就從 examples/demo.py 重建需改章節。禁止另寫座標排版或在舊字上蓋白框重畫。PDF 工具限於擷取、合併、連結、書籤和驗證。保護封面時，原樣接回封面並驗證每個目的頁。
+3. 每個改動頁先選一個最重要的閱讀動作。查條件用表格，判斷能否操作用明確的准許／停止對照，照做用有方向的步驟。讓例外和它限制的數字緊鄰。讀者問「為什麼」時，把具體例子畫成前後對照或算式，避免把整頁改成相同段落。章色沿用，警告與正常狀態用文字和色彩雙重區分。
+4. 完成後用 [逐頁比較](references/revision.md)。原有資訊、閱讀順序、章節辨識、數據可查性、圖表清晰度、連結有一項倒退就修正重印。只驗未改頁或只看縮圖不算驗收。
 
 ## 分工
 
